@@ -432,3 +432,36 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
   color: var(--mute); font-size: 13.5px; font-weight: 600; padding: 8px; min-height: 40px; }
 .gate-close:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .gate-card { animation: none; } }
+
+/* ---- email capture (SITE-EMAIL-1): slim banner + finish section ---- */
+.hhk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+.hhk-banner { max-width: 1080px; margin: 14px auto 0; padding: 12px 18px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+  box-shadow: var(--soft-shadow); text-align: center; }
+.hhk-banner-text { margin: 0 0 10px; font-weight: 600; color: var(--ink);
+  font-size: 14.5px; }
+.hhk-capture-form { display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: center; }
+.hhk-capture-form input[type="email"] { flex: 1 1 220px; max-width: 340px;
+  min-height: 48px; padding: 0 16px; border-radius: 99px;
+  border: 1.5px solid var(--line); background: var(--paper);
+  color: var(--ink); font: inherit; font-size: 15px; }
+.hhk-capture-form input[type="email"]:focus { outline: 2px solid var(--accent);
+  outline-offset: 1px; }
+.hhk-capture-btn { min-height: 48px; padding: 0 22px; border: none;
+  border-radius: 99px; background: var(--accent); color: #fff;
+  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.hhk-capture-btn:hover { transform: translateY(-1px); }
+.hhk-capture-btn:disabled { opacity: .55; cursor: wait; transform: none; }
+.hhk-capture-msg { flex-basis: 100%; min-height: 20px; font-size: 13.5px;
+  font-weight: 600; color: var(--ink); }
+.hhk-privacy { margin: 8px auto 0; font-size: 12.5px; color: var(--mute);
+  max-width: 34em; }
+.hhk-capture { margin: 26px auto 0; max-width: 560px; padding: 24px 22px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+  box-shadow: var(--soft-shadow); text-align: center; }
+.hhk-capture h2 { margin: 0 0 8px; font-size: 21px; color: var(--ink); }
+.hhk-capture p { margin: 0 0 14px; color: var(--ink); font-size: 14.5px;
+  line-height: 1.55; }
+.hhk-capture .hhk-privacy { margin-top: 10px; }

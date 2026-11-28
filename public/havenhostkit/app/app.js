@@ -303,7 +303,18 @@
       '<div class="change"><button class="chip" data-go="0">Change cover or style</button>' +
       '<button class="chip" data-go="1">Edit my details</button></div>' +
       '<div class="summary"><details><summary>Check your details <span class="chev"></span></summary><div class="rows" id="rows"></div></details></div>' +
-      '<div class="tipnote"><b>A little tip</b>Print one copy for the binder and keep the PDF as your master. Changed the WiFi password? Come back, update it here and download a fresh book. Your answers will be waiting.</div>';
+      '<div class="tipnote"><b>A little tip</b>Print one copy for the binder and keep the PDF as your master. Changed the WiFi password? Come back, update it here and download a fresh book. Your answers will be waiting.</div>' +
+      '<div class="hhk-capture" id="hhk-capture">' +
+      '<h2>Free: the turnover checklist sample our hosts start with</h2>' +
+      '<p>The room by room checklist and the 15 minute quick turn, as a fillable PDF. We will email it to you, plus one short email a week on hosting systems. Unsubscribe any time.</p>' +
+      '<form class="hhk-capture-form" data-source="demo-finish" novalidate>' +
+      '<label class="hhk-sr" for="hhk-finish-email">Email address</label>' +
+      '<input id="hhk-finish-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>' +
+      '<button type="submit" class="hhk-capture-btn">Send me the free sample</button>' +
+      '<span class="hhk-capture-msg" role="status"></span>' +
+      '</form>' +
+      '<p class="hhk-privacy">We email the sample and a weekly hosting note. No spam, no selling your address, unsubscribe in every email.</p>' +
+      '</div>';
     // summary rows grouped by step, each with a jump-back
     let rows = "";
     screens.forEach((s, i) => {
