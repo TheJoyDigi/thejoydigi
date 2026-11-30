@@ -324,5 +324,14 @@
 <itunes:author>The Joy Digi</itunes:author>
 <itunes:duration>0:11:44</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Money, Mastered — Chapter 35: Building Your Own Market Dashboard</title>
+<description>Your phone buzzes, forty tabs stare back, and you still cannot say whether anything actually changed — this chapter turns that noise into one calm page that answers three questions in five minutes. Alex and Jordan build a four-panel market dashboard, from the macro regime and the yield curve down to breadth, volatility, and Bitcoin flows, with review rhythms, a one-sentence monthly regime call, and the traps that turn a good dashboard into confirmation bias with better graphics.</description>
+<pubDate>Mon, 30 Nov 2026 08:49:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/money-mastered/money-mastered-chapter-35-building-your-own-market-dashboard-2026-11-30.mp3" length="11134926" type="audio/mpeg"/>
+<guid isPermaLink="false">mm-ch35-2026-11-30</guid>
+<itunes:author>The Joy Digi</itunes:author>
+<itunes:duration>0:11:35</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
