@@ -451,5 +451,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:21</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 49: The Eighteen-Year-Old Firmware Flaw Claude Found</title>
+<description>How Claude found and helped patch an 18-year-old remote code execution flaw in EDK II server firmware, and why the fix will take months to reach machines</description>
+<pubDate>Mon, 30 Nov 2026 10:05:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep49-server-firmware-vulnerability.mp3" length="11942423" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep49-2026-11-30</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:12:26</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
