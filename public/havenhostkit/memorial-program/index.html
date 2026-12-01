@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="garden">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memorial Program Builder · Make a memorial service program</title>
+<meta name="description" content="Answer a few gentle questions and download a finished, printable memorial service program for someone you love.">
+<meta name="theme-color" content="#FAF7F1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span>M</span><span>P</span></div>
+    <div class="brand-text"><strong>Memorial Program Builder</strong><small>A gentle program maker</small></div>
+  </div>
+  <div class="progress" aria-live="polite">
+    <div class="progress-top">
+      <span id="progress-label">Choose a look</span>
+      <span id="progress-cheer" class="cheer">Take your time</span>
+    </div>
+    <div class="progress-track" id="progress-track"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="form-side">
+    <div id="stage" class="stage"></div>
+    <div class="actionbar" id="actionbar">
+      <button id="back" class="btn ghost" aria-label="Back"><span class="arrow-l" aria-hidden="true"></span><span class="lbl">Back</span></button>
+      <button class="peek" id="peek" aria-label="Open live preview"><span class="peek-thumb" id="peek-thumb"></span></button>
+      <button id="next" class="btn primary"><span id="next-label">Next</span><span class="arrow-r" aria-hidden="true"></span></button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p class="fineprint">Saved only in this browser, on this device. Your answers and photos are
+      never sent anywhere; only the access code you type is checked when you download.
+      Close the tab and come back whenever you are ready.</p>
+  </section>
+
+  <aside class="preview-side" id="preview-side" aria-label="Live preview">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="preview-head">
+      <div class="preview-title">Live preview</div>
+      <button class="sheet-close" id="sheet-close" aria-label="Close preview">Close</button>
+    </div>
+    <div class="preview-tabs" role="tablist">
+      <button data-page="cover" class="active" role="tab">Cover</button>
+      <button data-page="service" role="tab">The Service</button>
+      <button data-page="order" role="tab">Order of Service</button>
+    </div>
+    <div class="preview-frame"><div id="preview" class="preview"></div></div>
+    <p class="fineprint">Every page prints as a single US Letter sheet, ready to stack in order.</p>
+  </aside>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button class="gate-close" id="gate-close" aria-label="Close">Close</button>
+    <div class="eyebrow">HAVENHOSTKIT</div>
+    <h2 id="gate-title">Enter the access code from your email</h2>
+    <p class="gate-lede">Trying the builder is free, right through the finished program. Downloading your program asks for the personal access code from your purchase.</p>
+    <div class="input-wrap gate-input">
+      <input id="gate-code" type="text" placeholder="HHK-XXXXXX" autocomplete="off"
+        autocapitalize="characters" spellcheck="false" aria-label="Access code">
+    </div>
+    <p class="gate-error" id="gate-error" role="alert"></p>
+    <button class="btn primary gate-go" id="gate-unlock"><span class="lbl">Unlock my program</span></button>
+    <p class="gate-help">Bought it on Etsy? Your code is in the email we sent right after your order. No code yet? The offline copy inside your Etsy download works with no code at all.</p>
+  </div>
+</div>
+
+<script src="gate-config.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="fonts.js"></script>
+<script src="book-data.js"></script>
+<script src="fields-data.js"></script>
+<script src="sample-data.js"></script>
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
