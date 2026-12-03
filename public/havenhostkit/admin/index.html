@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://qfzbfuvjskwqttodongu.supabase.co; connect-src https://qfzbfuvjskwqttodongu.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF6F0">
+<title>Print orders · Pawprint Keepsakes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Signed out: the login card and nothing else. -->
+<main id="view-login" class="center-wrap" hidden>
+  <div class="card auth-card">
+    <p class="eyebrow">Pawprint Keepsakes</p>
+    <h1>Print orders</h1>
+    <p class="lede">Sign in to see orders and approve prints.</p>
+
+    <form id="login-form" class="stack" novalidate>
+      <label class="field">
+        <span>Email</span>
+        <input id="login-email" type="email" name="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn btn-primary" id="login-submit">Sign in</button>
+    </form>
+
+    <form id="forgot-form" class="stack" novalidate hidden>
+      <p class="hint">Enter the admin email and we will send a link to set a new password.</p>
+      <label class="field">
+        <span>Email</span>
+        <input id="forgot-email" type="email" name="email" autocomplete="username" required>
+      </label>
+      <button type="submit" class="btn btn-primary" id="forgot-submit">Send reset link</button>
+    </form>
+
+    <p id="login-msg" class="note" role="status" hidden></p>
+    <button type="button" class="link-btn" id="forgot-toggle">Forgot password</button>
+  </div>
+</main>
+
+<!-- Invite or recovery landing: set a password. -->
+<main id="view-setpw" class="center-wrap" hidden>
+  <div class="card auth-card">
+    <p class="eyebrow">Pawprint Keepsakes</p>
+    <h1>Set your password</h1>
+    <p class="lede">Choose a password of at least 10 characters. You will use it to sign in here.</p>
+    <form id="setpw-form" class="stack" novalidate>
+      <label class="field">
+        <span>New password</span>
+        <input id="setpw-password" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="field">
+        <span>Confirm password</span>
+        <input id="setpw-confirm" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <button type="submit" class="btn btn-primary" id="setpw-submit">Save password</button>
+    </form>
+    <p id="setpw-msg" class="note" role="status" hidden></p>
+  </div>
+</main>
+
+<!-- Signed in. -->
+<div id="view-dash" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-eyebrow">Pawprint Keepsakes</span>
+      <span class="brand-title">Print orders</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="attention-badge" class="badge" hidden></span>
+      <button type="button" class="btn btn-quiet" id="refresh-btn">Refresh</button>
+      <button type="button" class="btn btn-quiet" id="signout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <main class="dash" id="dash">
+    <section class="list-pane" aria-label="Orders">
+      <div class="filters" id="filters" role="tablist" aria-label="Filter orders"></div>
+      <p id="list-status" class="list-status" role="status"></p>
+      <ol id="order-list" class="order-list"></ol>
+      <p class="signed-in">Signed in as <span id="signed-in-email"></span></p>
+    </section>
+    <section class="detail-pane" id="detail" aria-label="Order detail" aria-live="polite"></section>
+  </main>
+</div>
+
+<script src="admin-config.js"></script>
+<script src="admin-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
