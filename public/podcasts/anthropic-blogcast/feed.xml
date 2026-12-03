@@ -460,5 +460,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:12:26</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 50: Finding Logic Bugs: Simple Code Review Beat the Fancy Tools</title>
+<description>Anthropic tested four ways to use LLMs to find logic bugs: agentic code review rediscovered 11 of 21 historical bugs blind while fuzzing and symbolic execution found none, and the same simple methods found real 0-days in Caliptra, macOS, the Rust compiler, and eBPF</description>
+<pubDate>Thu, 03 Dec 2026 10:04:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep50-finding-logic-bugs.mp3" length="9963805" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep50-2026-12-03</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:22</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
