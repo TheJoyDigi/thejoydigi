@@ -1,0 +1,338 @@
+/* Pawprint Keepsakes print admin: pure logic.
+
+   No DOM, no network, no clock reads except where a "now" is passed in.
+   Loaded by index.html as a plain script (window.PrintAdminCore) and by
+   the Node test suite (module.exports, or a vm sandbox with a fake
+   window). Every rule the dashboard shows lives here so it can be tested. */
+(function (root) {
+  "use strict";
+
+  var MINUTE = 60 * 1000;
+  var HOUR = 60 * MINUTE;
+  var STUCK_AFTER_MS = 30 * MINUTE;
+  var SLOW_REVIEW_AFTER_MS = 48 * HOUR;
+
+  // Columns read from print_orders. amount and etsy_created are JSON paths
+  // into the stored Etsy receipt; the rest of raw is never fetched.
+  var ORDER_COLUMNS = [
+    "id", "etsy_order_id", "created_at", "updated_at", "status", "variant",
+    "buyer_email", "ship_name", "pet_name", "pet_years", "photo_source",
+    "composed_file_path", "preview_file_path", "printify_order_id",
+    "printify_status", "tracking_number", "tracking_carrier", "tracking_url",
+    "error", "manual_touch", "manual_touch_reason", "reviewed_at",
+    "reviewed_by", "submitted_at", "shipped_at", "delivered_at", "claimed_at",
+    "amount:raw->grandtotal", "etsy_created:raw->create_timestamp"
+  ];
+
+  var STAGES = {
+    received: "Received",
+    extracted: "Received",
+    upscaled: "Upscaled",
+    composed: "Composed",
+    awaiting_review: "Awaiting approval",
+    approved: "Approved, sending",
+    submitting: "Approved, sending",
+    submitted: "Sent to Printify",
+    shipped: "Shipped",
+    delivered: "Delivered",
+    failed_extract: "Flagged",
+    needs_review: "Flagged",
+    failed_upscale: "Flagged",
+    failed_compose: "Flagged",
+    failed_submit: "Flagged"
+  };
+
+  var FLAGGED = ["failed_extract", "needs_review", "failed_upscale", "failed_compose", "failed_submit"];
+  var STUCK_STATUSES = ["received", "extracted", "upscaled", "composed", "approved", "submitting"];
+
+  var PRINTIFY = {
+    "on-hold": "Draft (on hold)",
+    "pending": "Pending",
+    "sending-to-production": "Sending to production",
+    "in-production": "In production",
+    "fulfilled": "Shipped",
+    "partially-fulfilled": "Shipped",
+    "canceled": "Canceled",
+    "had-issues": "Had issues"
+  };
+
+  function has(list, v) { return list.indexOf(v) !== -1; }
+
+  // Pipeline stage label for a status. Unknown statuses are shown as-is.
+  function stageLabel(status) {
+    if (status && Object.prototype.hasOwnProperty.call(STAGES, status)) return STAGES[status];
+    return status ? String(status) : "Unknown";
+  }
+
+  // A coarse tone for the stage chip: flagged, review, production, done, early.
+  function stageTone(status) {
+    if (has(FLAGGED, status)) return "flagged";
+    if (status === "awaiting_review") return "review";
+    if (status === "approved" || status === "submitting" || status === "submitted") return "production";
+    if (status === "shipped" || status === "delivered") return "done";
+    return "early";
+  }
+
+  function isFlaggedStatus(status) { return has(FLAGGED, status); }
+
+  function printifyStatusLabel(s) {
+    if (s === null || s === undefined || s === "") return "Not sent yet";
+    if (Object.prototype.hasOwnProperty.call(PRINTIFY, s)) return PRINTIFY[s];
+    return String(s);
+  }
+
+  function toMs(v) {
+    if (v === null || v === undefined || v === "") return NaN;
+    if (typeof v === "number") return v;
+    var t = Date.parse(v);
+    return isNaN(t) ? NaN : t;
+  }
+
+  function formatSpan(ms) {
+    var min = Math.floor(ms / MINUTE);
+    if (min < 120) return min + " min";
+    var h = Math.floor(ms / HOUR);
+    if (h < 48) return h + " hours";
+    return Math.floor(h / 24) + " days";
+  }
+
+  // Red flags for one row. Each flag: { level: "red" | "amber" | "info", code, text }.
+  // nowMs is injected so tests can move the clock.
+  function redFlags(row, nowMs) {
+    var flags = [];
+    if (!row) return flags;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    var status = row.status;
+    var age = now - toMs(row.updated_at);
+
+    if (status === "needs_review") {
+      var err = String(row.error || "");
+      flags.push({ level: "red", code: "needs_review",
+        text: /dpi gate/i.test(err) ? "Photo too weak to print" : "needs_review" });
+    } else if (has(FLAGGED, status)) {
+      flags.push({ level: "red", code: status, text: status });
+    }
+
+    if (has(STUCK_STATUSES, status) && age > STUCK_AFTER_MS) {
+      flags.push({ level: "red", code: "stuck",
+        text: "Stuck at " + stageLabel(status) + " for " + formatSpan(age) });
+    }
+
+    if (status === "awaiting_review" && age > SLOW_REVIEW_AFTER_MS) {
+      flags.push({ level: "amber", code: "slow_review", text: "Waiting for approval over 2 days" });
+    }
+
+    if (row.printify_status === "canceled") {
+      flags.push({ level: "red", code: "printify_canceled", text: "Printify canceled this order" });
+    } else if (row.printify_status === "had-issues") {
+      flags.push({ level: "red", code: "printify_issues", text: "Printify reports a problem with this order" });
+    }
+
+    if (row.manual_touch === true) {
+      flags.push({ level: "info", code: "manual_touch",
+        text: "Manual touch: " + (row.manual_touch_reason || "no reason recorded") });
+    }
+    return flags;
+  }
+
+  // Worst level among a row's flags: "red", "amber" or "" (info does not count).
+  function attentionLevel(row, nowMs) {
+    var flags = redFlags(row, nowMs);
+    var level = "";
+    for (var i = 0; i < flags.length; i++) {
+      if (flags[i].level === "red") return "red";
+      if (flags[i].level === "amber") level = "amber";
+    }
+    return level;
+  }
+
+  function needsAttention(row, nowMs) { return attentionLevel(row, nowMs) !== ""; }
+
+  var FILTERS = ["all", "attention", "review", "production", "shipped"];
+
+  // Rows for a filter chip, newest first; "attention" puts red rows on top.
+  function filterRows(rows, filter, nowMs) {
+    var list = (rows || []).slice().sort(function (a, b) { return orderDateMs(b) - orderDateMs(a); });
+    if (filter === "attention") {
+      var red = [], amber = [];
+      list.forEach(function (r) {
+        var lv = attentionLevel(r, nowMs);
+        if (lv === "red") red.push(r); else if (lv === "amber") amber.push(r);
+      });
+      return red.concat(amber);
+    }
+    if (filter === "review") return list.filter(function (r) { return r.status === "awaiting_review"; });
+    if (filter === "production") return list.filter(function (r) { return has(["approved", "submitting", "submitted"], r.status); });
+    if (filter === "shipped") return list.filter(function (r) { return r.status === "shipped" || r.status === "delivered"; });
+    return list;
+  }
+
+  function canApprove(row) { return !!row && row.status === "awaiting_review"; }
+
+  // Order date: the Etsy receipt time (unix seconds) when present, else created_at.
+  function orderDateMs(row) {
+    if (!row) return NaN;
+    var e = row.etsy_created;
+    if (typeof e === "string" && /^\d+$/.test(e)) e = Number(e);
+    if (typeof e === "number" && isFinite(e) && e > 0) return e * 1000;
+    return toMs(row.created_at);
+  }
+
+  function formatDate(v, timeZone) {
+    var ms = toMs(v);
+    if (isNaN(ms)) return "";
+    var opts = { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+    if (timeZone) opts.timeZone = timeZone;
+    return new Intl.DateTimeFormat("en-US", opts).format(new Date(ms));
+  }
+
+  // Etsy Money { amount, divisor, currency_code } to "$69.00".
+  function formatAmount(money) {
+    if (!money || typeof money !== "object") return "Not recorded";
+    var amount = Number(money.amount);
+    var divisor = Number(money.divisor) || 100;
+    if (!isFinite(amount)) return "Not recorded";
+    var value = amount / divisor;
+    var code = money.currency_code || "USD";
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(value);
+    } catch (e) {
+      return value.toFixed(2) + " " + code;
+    }
+  }
+
+  // A usable object path inside the bucket. Empty values and local paths
+  // from a dry run (starting with "/") are "not available".
+  function isStoragePath(p) {
+    if (typeof p !== "string") return false;
+    var s = p.trim();
+    if (!s || s.charAt(0) === "/" || s.charAt(0) === "\\") return false;
+    if (/^[a-z]+:/i.test(s)) return false;
+    if (s.split("/").indexOf("..") !== -1) return false;
+    return true;
+  }
+
+  function imagePaths(row) {
+    var src = row && row.photo_source && typeof row.photo_source === "object" ? row.photo_source.storage_path : null;
+    return {
+      photo: isStoragePath(src) ? src : null,
+      preview: isStoragePath(row && row.preview_file_path) ? row.preview_file_path : null,
+      full: isStoragePath(row && row.composed_file_path) ? row.composed_file_path : null
+    };
+  }
+
+  function ordersUrl(baseUrl) {
+    return String(baseUrl).replace(/\/+$/, "") + "/rest/v1/print_orders?select=" +
+      ORDER_COLUMNS.join(",") + "&order=created_at.desc&limit=200";
+  }
+
+  function decodePart(s) {
+    try { return decodeURIComponent(String(s).replace(/\+/g, " ")); } catch (e) { return String(s); }
+  }
+
+  // Parses the URL hash Supabase Auth redirects to after an invite or a
+  // password recovery link. Returns null when there is nothing auth related.
+  function parseAuthHash(hash, nowMs) {
+    var h = String(hash || "");
+    if (h.charAt(0) === "#") h = h.slice(1);
+    if (!h) return null;
+    var out = {};
+    h.split("&").forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf("=");
+      var k = decodePart(i === -1 ? pair : pair.slice(0, i));
+      out[k] = i === -1 ? "" : decodePart(pair.slice(i + 1));
+    });
+    if (out.error || out.error_description) {
+      return { kind: "error", error: out.error || "error",
+        errorCode: out.error_code || "", errorDescription: out.error_description || "" };
+    }
+    if (!out.access_token) return null;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    var expiresIn = Number(out.expires_in) || 3600;
+    var expiresAt = Number(out.expires_at) || Math.floor(now / 1000) + expiresIn;
+    var type = out.type || "";
+    return {
+      kind: type === "invite" || type === "recovery" ? "set_password" : "session",
+      type: type,
+      accessToken: out.access_token,
+      refreshToken: out.refresh_token || "",
+      expiresAt: expiresAt
+    };
+  }
+
+  // Reads a JWT payload without verifying it (display only; the server verifies).
+  function jwtPayload(token) {
+    var parts = String(token || "").split(".");
+    if (parts.length !== 3) return null;
+    var b = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var bits = 0, value = 0, bytes = [];
+    for (var i = 0; i < b.length; i++) {
+      var c = chars.indexOf(b.charAt(i));
+      if (c === -1) continue;
+      value = (value << 6) | c; bits += 6;
+      if (bits >= 8) { bits -= 8; bytes.push((value >> bits) & 255); }
+    }
+    var text = "";
+    for (var j = 0; j < bytes.length; j++) text += "%" + ("0" + bytes[j].toString(16)).slice(-2);
+    try { return JSON.parse(decodeURIComponent(text)); } catch (e) { return null; }
+  }
+
+  // Session from a /auth/v1/token response.
+  function sessionFromToken(res, nowMs) {
+    if (!res || !res.access_token) return null;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    var expiresAt = Number(res.expires_at) || Math.floor(now / 1000) + (Number(res.expires_in) || 3600);
+    var email = res.user && res.user.email ? res.user.email : ((jwtPayload(res.access_token) || {}).email || "");
+    return { accessToken: res.access_token, refreshToken: res.refresh_token || "", expiresAt: expiresAt, email: email };
+  }
+
+  function isAdminEmail(email, adminEmail) {
+    return !!email && !!adminEmail && String(email).trim().toLowerCase() === String(adminEmail).trim().toLowerCase();
+  }
+
+  // Milliseconds until the session should be refreshed (one minute early).
+  function refreshDelayMs(session, nowMs) {
+    if (!session || !session.expiresAt) return 0;
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    return Math.max(0, session.expiresAt * 1000 - 60 * 1000 - now);
+  }
+
+  function passwordProblem(pw, confirm) {
+    if (!pw || pw.length < 10) return "Use at least 10 characters.";
+    if (pw !== confirm) return "The two passwords do not match.";
+    return "";
+  }
+
+  var api = {
+    ORDER_COLUMNS: ORDER_COLUMNS,
+    FILTERS: FILTERS,
+    STUCK_AFTER_MS: STUCK_AFTER_MS,
+    SLOW_REVIEW_AFTER_MS: SLOW_REVIEW_AFTER_MS,
+    stageLabel: stageLabel,
+    stageTone: stageTone,
+    isFlaggedStatus: isFlaggedStatus,
+    printifyStatusLabel: printifyStatusLabel,
+    redFlags: redFlags,
+    attentionLevel: attentionLevel,
+    needsAttention: needsAttention,
+    filterRows: filterRows,
+    canApprove: canApprove,
+    orderDateMs: orderDateMs,
+    formatDate: formatDate,
+    formatAmount: formatAmount,
+    isStoragePath: isStoragePath,
+    imagePaths: imagePaths,
+    ordersUrl: ordersUrl,
+    parseAuthHash: parseAuthHash,
+    jwtPayload: jwtPayload,
+    sessionFromToken: sessionFromToken,
+    isAdminEmail: isAdminEmail,
+    refreshDelayMs: refreshDelayMs,
+    passwordProblem: passwordProblem
+  };
+
+  root.PrintAdminCore = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : this);
