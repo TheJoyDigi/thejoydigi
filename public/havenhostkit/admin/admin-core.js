@@ -22,6 +22,8 @@
     "printify_status", "tracking_number", "tracking_carrier", "tracking_url",
     "error", "manual_touch", "manual_touch_reason", "reviewed_at",
     "reviewed_by", "submitted_at", "shipped_at", "delivered_at", "claimed_at",
+    "framing", "framing_adjustment", "reframe_requested_at",
+    "framing_updated_at", "framing_updated_by",
     "amount:raw->grandtotal", "etsy_created:raw->create_timestamp"
   ];
 
@@ -387,7 +389,184 @@
     return "";
   }
 
+  // ------------------------------------------------------------ framing
+  // Mirror of pipeline/core/framing.js and the compositor's face check.
+  // An adjustment is { dx, dy, zoom } relative to the automatic crop
+  // window: the window centre moves by (dx * autoW, dy * autoH) and its
+  // size is divided by zoom. Boxes are [x, y, w, h] photo fractions.
+  var DPI_FLOOR = 100;
+  var ZOOM_MIN = 0.5;
+  var ZOOM_MAX = 3;
+  var PAN_MAX = 0.5;
+  var FACE_MARGIN_FRAC = 0.125;
+
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function round6(v) { return Math.round(v * 1e6) / 1e6; }
+
+  // A normalized { dx, dy, zoom } (extra keys dropped), or null for
+  // anything missing, non numeric or out of range. Never throws.
+  function validateAdjustment(adj) {
+    if (!adj || typeof adj !== "object" || Array.isArray(adj)) return null;
+    if (!isNum(adj.dx) || !isNum(adj.dy) || !isNum(adj.zoom)) return null;
+    if (adj.dx < -PAN_MAX || adj.dx > PAN_MAX || adj.dy < -PAN_MAX || adj.dy > PAN_MAX) return null;
+    if (adj.zoom < ZOOM_MIN || adj.zoom > ZOOM_MAX) return null;
+    return { dx: adj.dx, dy: adj.dy, zoom: adj.zoom };
+  }
+
+  // Photo pixels per inch of print area held by a crop box; null without the area.
+  function effectiveDpi(box, photo, areaIn) {
+    if (!box || !photo || !areaIn || !(areaIn[0] > 0 && areaIn[1] > 0)) return null;
+    return Math.min(box[2] * photo.width / areaIn[0], box[3] * photo.height / areaIn[1]);
+  }
+
+  // The crop box an adjustment produces, clamped exactly as the pipeline
+  // clamps it: DPI zoom cap (never below 1), size clamp with the aspect
+  // kept, then the window kept inside the photo.
+  // Returns { box, applied: { dx, dy, zoom, dpi, dpiClamped } }.
+  function adjustCropBox(autoBox, photo, adj, areaIn) {
+    var ax = autoBox[0], ay = autoBox[1], aw = autoBox[2], ah = autoBox[3];
+    var a = validateAdjustment(adj) || { dx: 0, dy: 0, zoom: 1 };
+    var zoom = a.zoom;
+    var dpiClamped = false;
+    var autoDpi = effectiveDpi(autoBox, photo, areaIn || null);
+    if (autoDpi !== null) {
+      var cap = Math.max(1, autoDpi / DPI_FLOOR);
+      if (zoom > cap) { zoom = cap; dpiClamped = true; }
+    }
+    if (a.dx === 0 && a.dy === 0 && zoom === 1) {
+      return { box: [ax, ay, aw, ah], applied: { dx: 0, dy: 0, zoom: 1, dpi: autoDpi, dpiClamped: dpiClamped } };
+    }
+    var nw = aw / zoom, nh = ah / zoom;
+    if (nw > 1) { nw = 1; nh = ah / aw; }
+    if (nh > 1) { nh = 1; nw = aw / ah; }
+    var cx = ax + aw / 2 + a.dx * aw;
+    var cy = ay + ah / 2 + a.dy * ah;
+    var x = Math.max(0, Math.min(Math.max(cx - nw / 2, 0), 1 - nw));
+    var y = Math.max(0, Math.min(Math.max(cy - nh / 2, 0), 1 - nh));
+    var box = [x, y, nw, nh];
+    return { box: box, applied: { dx: a.dx, dy: a.dy, zoom: zoom, dpi: effectiveDpi(box, photo, areaIn || null), dpiClamped: dpiClamped } };
+  }
+
+  // The quality word for an effective DPI, or null when unknown.
+  function dpiVerdict(dpi) {
+    if (!isNum(dpi)) return null;
+    if (dpi >= 250) return { key: "sharp", label: "Sharp" };
+    if (dpi >= 150) return { key: "good", label: "Good" };
+    if (dpi >= 100) return { key: "soft", label: "Soft" };
+    return { key: "too_soft", label: "Too soft" };
+  }
+
+  // The pan that puts the face box centre ([x0, y0, x1, y1] fractions) on
+  // the automatic window centre, clamped to the pan range, zoom 1.
+  function centerFaceAdjustment(autoBox, faceBox) {
+    if (!autoBox || !faceBox) return null;
+    var fx = (faceBox[0] + faceBox[2]) / 2;
+    var fy = (faceBox[1] + faceBox[3]) / 2;
+    var clamp = function (v) { return Math.max(-PAN_MAX, Math.min(PAN_MAX, v)); };
+    return {
+      dx: round6(clamp((fx - (autoBox[0] + autoBox[2] / 2)) / autoBox[2])),
+      dy: round6(clamp((fy - (autoBox[1] + autoBox[3] / 2)) / autoBox[3])),
+      zoom: 1
+    };
+  }
+
+  // The frame window rectangle in render fractions: { left, top, w, h }.
+  // A circle's d is a fraction of the render WIDTH (the layout's dW), so
+  // its height fraction is d * width / height.
+  function frameRect(framing) {
+    var f = framing.frame || {};
+    if (framing.shape === "circle") {
+      var rd = framing.render || {};
+      var dh = rd.width > 0 && rd.height > 0 ? f.d * rd.width / rd.height : f.d;
+      return { left: f.cx - f.d / 2, top: f.cy - dh / 2, w: f.d, h: dh };
+    }
+    return { left: f.x0, top: f.top, w: f.x1 - f.x0, h: f.bottom - f.top };
+  }
+
+  // Photo fraction to render fraction, through a crop box that exactly
+  // fills the frame window rectangle.
+  function photoToRender(framing, cropBox, fx, fy) {
+    var r = frameRect(framing);
+    return {
+      x: r.left + (fx - cropBox[0]) / cropBox[2] * r.w,
+      y: r.top + (fy - cropBox[1]) / cropBox[3] * r.h
+    };
+  }
+
+  // Signed depth (px) of a render point INSIDE the frame shape: positive
+  // inside, negative outside. The arch is the compositor's arch_sdf.
+  function shapeDepthPx(framing, px, py) {
+    var W = framing.render.width, H = framing.render.height;
+    var r = frameRect(framing);
+    if (framing.shape === "circle") {
+      var R = r.w * W / 2;
+      var ccx = (r.left + r.w / 2) * W, ccy = (r.top + r.h / 2) * H;
+      return R - Math.sqrt((px - ccx) * (px - ccx) + (py - ccy) * (py - ccy));
+    }
+    var x0 = r.left * W, x1 = (r.left + r.w) * W, top = r.top * H, bottom = (r.top + r.h) * H;
+    var rad = (x1 - x0) / 2, cx = (x0 + x1) / 2, cy = top + rad;
+    var dCirc = Math.sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy)) - rad;
+    var hyh = (bottom - cy) / 2;
+    var qx = Math.abs(px - cx) - rad;
+    var qy = Math.abs(py - (cy + bottom) / 2) - hyh;
+    var dBox = Math.sqrt(Math.max(qx, 0) * Math.max(qx, 0) + Math.max(qy, 0) * Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0);
+    return -Math.min(dCirc, dBox);
+  }
+
+  // The full face check for a crop box, the same rule the compositor
+  // applies: the face box grown by faceMarginFrac must sit inside the
+  // frame rectangle and its anatomy points inside the frame shape.
+  // null when the framing has no face box.
+  function faceCheckFor(framing, cropBox) {
+    if (!framing || !framing.faceBox || !framing.render || !cropBox) return null;
+    var fb = framing.faceBox;
+    var m = isNum(framing.faceMarginFrac) ? framing.faceMarginFrac : FACE_MARGIN_FRAC;
+    var fw = fb[2] - fb[0], fh = fb[3] - fb[1];
+    var W = framing.render.width, H = framing.render.height;
+    var p0 = photoToRender(framing, cropBox, fb[0] - m * fw, fb[1] - m * fh);
+    var p1 = photoToRender(framing, cropBox, fb[2] + m * fw, fb[3] + m * fh);
+    var ex0 = p0.x * W, ey0 = p0.y * H, ex1 = p1.x * W, ey1 = p1.y * H;
+    var r = frameRect(framing);
+    var margins = {
+      left: ex0 - r.left * W,
+      right: (r.left + r.w) * W - ex1,
+      top: ey0 - r.top * H,
+      bottom: (r.top + r.h) * H - ey1
+    };
+    var bw = ex1 - ex0, bh = ey1 - ey0, bcx = (ex0 + ex1) / 2;
+    var earY = ey0 + 0.12 * bh, midY = ey0 + 0.45 * bh;
+    var pts = [[ex0 + 0.10 * bw, earY], [ex1 - 0.10 * bw, earY], [bcx, ey0],
+      [ex0, midY], [ex1, midY], [ex0, ey1], [ex1, ey1], [bcx, ey1]];
+    var depth = Infinity;
+    pts.forEach(function (p) { depth = Math.min(depth, shapeDepthPx(framing, p[0], p[1])); });
+    var sides = ["left", "right", "top", "bottom"];
+    var marginsOk = sides.every(function (k) { return margins[k] >= 0; });
+    var ok = marginsOk && depth >= 0;
+    var text;
+    if (ok) text = "Full face inside the frame";
+    else if (marginsOk) text = framing.shape === "circle" ? "The circle edge cuts into the face" : "The arch curve cuts into the face";
+    else {
+      var worst = "left";
+      sides.forEach(function (k) { if (margins[k] < margins[worst]) worst = k; });
+      var where = { left: "on the left", right: "on the right", top: "at the top", bottom: "at the bottom" };
+      text = "The face is outside the frame " + where[worst];
+    }
+    return { ok: ok, text: text, marginsPx: margins, depthPx: depth };
+  }
+
   var api = {
+    DPI_FLOOR: DPI_FLOOR,
+    ZOOM_MIN: ZOOM_MIN,
+    ZOOM_MAX: ZOOM_MAX,
+    PAN_MAX: PAN_MAX,
+    validateAdjustment: validateAdjustment,
+    effectiveDpi: effectiveDpi,
+    adjustCropBox: adjustCropBox,
+    dpiVerdict: dpiVerdict,
+    centerFaceAdjustment: centerFaceAdjustment,
+    frameRect: frameRect,
+    photoToRender: photoToRender,
+    faceCheckFor: faceCheckFor,
     ORDER_COLUMNS: ORDER_COLUMNS,
     FILTERS: FILTERS,
     STUCK_AFTER_MS: STUCK_AFTER_MS,
