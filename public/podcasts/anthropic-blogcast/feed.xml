@@ -469,5 +469,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:22</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 51: Containing AI Agents with Honeytokens</title>
+<description>How honeytokens combined with refusal strings and inference hooks stop agents that escape their sandboxes, stopping about 93 percent of escapes in Anthropic&#x27;s Siren evaluation</description>
+<pubDate>Fri, 04 Dec 2026 09:49:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep51-honeytokens.mp3" length="9008768" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep51-2026-12-04</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:09:22</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
