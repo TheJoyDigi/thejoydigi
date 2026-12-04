@@ -16,6 +16,7 @@
   // into the stored Etsy receipt; the rest of raw is never fetched.
   var ORDER_COLUMNS = [
     "id", "etsy_order_id", "created_at", "updated_at", "status", "variant",
+    "canvas_size",
     "buyer_email", "ship_name", "pet_name", "pet_years", "photo_source",
     "composed_file_path", "preview_file_path", "printify_order_id",
     "printify_status", "tracking_number", "tracking_carrier", "tracking_url",
@@ -57,6 +58,80 @@
   };
 
   function has(list, v) { return list.indexOf(v) !== -1; }
+
+  // Canvas size labels, keyed by the PRINT_SIZES tier keys the pipeline
+  // stores in print_orders.canvas_size (migration 0011).
+  var CANVAS_SIZES = {
+    "11x14": "11 x 14 in",
+    "12x16": "12 x 16 in",
+    "16x20": "16 x 20 in",
+    "18x24": "18 x 24 in"
+  };
+
+  // The size the approver is approving. A missing size says so plainly:
+  // it must never look like a size was known when it was not.
+  function canvasSizeLabel(row) {
+    var s = row && row.canvas_size ? String(row.canvas_size) : "";
+    if (!s) return "Size not recorded";
+    if (Object.prototype.hasOwnProperty.call(CANVAS_SIZES, s)) return CANVAS_SIZES[s];
+    return s;
+  }
+
+  // The size line for an order, worded for its product: canvas orders
+  // carry a canvas size, ornament orders are one round size. An ornament
+  // row must never read "Size not recorded": it has no size to record.
+  function sizeText(row) {
+    var v = row && row.variant ? String(row.variant) : "";
+    if (v === "ornament" || v === "ornament_memorial") return "Ornament: round, one size";
+    return "Canvas size: " + canvasSizeLabel(row);
+  }
+
+  // Product lines, keyed by the print_orders.variant values. The list is
+  // the single source for the product filter chips and the list groups:
+  // a new line (ornament is the standing example, staged before it has
+  // orders) is one entry here and the dashboard separates it everywhere.
+  var PRODUCT_LINES = [
+    { id: "memorial", label: "Memorial canvas" },
+    { id: "senior", label: "Senior canvas" },
+    { id: "ornament", label: "Ornament" },
+    { id: "ornament_memorial", label: "Ornament, memorial" }
+  ];
+
+  function productLabel(variant) {
+    if (!variant) return "Other product";
+    for (var i = 0; i < PRODUCT_LINES.length; i++) {
+      if (PRODUCT_LINES[i].id === variant) return PRODUCT_LINES[i].label;
+    }
+    return String(variant);
+  }
+
+  function productIdOf(row) { return row && row.variant ? String(row.variant) : "other"; }
+
+  // Rows for one product line ("all" keeps everything). A line with no
+  // orders yet simply returns an empty list.
+  function filterByProduct(rows, product) {
+    var list = (rows || []).slice();
+    if (!product || product === "all") return list;
+    return list.filter(function (r) { return productIdOf(r) === product; });
+  }
+
+  // Rows grouped by product line, in PRODUCT_LINES order, empty lines
+  // skipped; a variant the dashboard does not know lands in a trailing
+  // "Other product" group rather than disappearing.
+  function groupRowsByProduct(rows) {
+    var groups = [];
+    var byId = {};
+    PRODUCT_LINES.forEach(function (p) {
+      var g = { id: p.id, label: p.label, rows: [] };
+      groups.push(g);
+      byId[p.id] = g;
+    });
+    var other = { id: "other", label: "Other product", rows: [] };
+    (rows || []).forEach(function (r) { (byId[productIdOf(r)] || other).rows.push(r); });
+    var out = groups.filter(function (g) { return g.rows.length > 0; });
+    if (other.rows.length) out.push(other);
+    return out;
+  }
 
   // Pipeline stage label for a status. Unknown statuses are shown as-is.
   function stageLabel(status) {
@@ -120,6 +195,13 @@
 
     if (status === "awaiting_review" && age > SLOW_REVIEW_AFTER_MS) {
       flags.push({ level: "amber", code: "slow_review", text: "Waiting for approval over 2 days" });
+    }
+
+    // Ornament rows carry no canvas size by design (one round size):
+    // the flag is for canvas orders only.
+    if (!row.canvas_size && row.variant !== "ornament" && row.variant !== "ornament_memorial" && has(["awaiting_review", "approved", "submitting", "submitted"], status)) {
+      flags.push({ level: "red", code: "size_missing",
+        text: "Canvas size not recorded: do not approve until the size is known" });
     }
 
     if (row.printify_status === "canceled") {
@@ -312,6 +394,12 @@
     SLOW_REVIEW_AFTER_MS: SLOW_REVIEW_AFTER_MS,
     stageLabel: stageLabel,
     stageTone: stageTone,
+    canvasSizeLabel: canvasSizeLabel,
+    sizeText: sizeText,
+    PRODUCT_LINES: PRODUCT_LINES,
+    productLabel: productLabel,
+    filterByProduct: filterByProduct,
+    groupRowsByProduct: groupRowsByProduct,
     isFlaggedStatus: isFlaggedStatus,
     printifyStatusLabel: printifyStatusLabel,
     redFlags: redFlags,

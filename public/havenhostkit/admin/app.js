@@ -79,6 +79,7 @@
   var lastLoadedAt = 0;
   var loadError = "";
   var filter = "all";
+  var productFilter = "all";
   var selectedId = null;
   var confirmFor = null;
   var approving = null;
@@ -188,7 +189,7 @@
     selectedId = confirmFor = approving = null;
     loadedOnce = false; loadError = "";
     // Leave no order data behind in the page once signed out.
-    ["order-list", "detail", "filters"].forEach(function (id) { clear($(id)); });
+    ["order-list", "detail", "filters", "product-filters"].forEach(function (id) { clear($(id)); });
     $("signed-in-email").textContent = "";
     $("list-status").textContent = "";
     $("attention-badge").hidden = true;
@@ -368,6 +369,29 @@
       b.addEventListener("click", function () { filter = f; renderAll(); });
       wrap.appendChild(b);
     });
+    renderProductFilters(now);
+  }
+
+  // One chip per product line, generated from Core.PRODUCT_LINES so a new
+  // line appears here on its own. Counts are within the current stage
+  // filter, so "Awaiting approval" plus a product is that product's
+  // approval queue.
+  function renderProductFilters(now) {
+    var wrap = $("product-filters");
+    if (!wrap) return;
+    clear(wrap);
+    var staged = Core.filterRows(rows, filter, now);
+    var ids = ["all"].concat(Core.PRODUCT_LINES.map(function (p) { return p.id; }));
+    ids.forEach(function (pid) {
+      var n = Core.filterByProduct(staged, pid).length;
+      var b = el("button", "filter");
+      b.type = "button";
+      b.setAttribute("aria-pressed", pid === productFilter ? "true" : "false");
+      b.appendChild(el("span", "", pid === "all" ? "All products" : Core.productLabel(pid)));
+      b.appendChild(el("span", "count", n));
+      b.addEventListener("click", function () { productFilter = pid; renderAll(); });
+      wrap.appendChild(b);
+    });
   }
 
   function stageChip(status) {
@@ -388,12 +412,12 @@
     else if (loadedOnce) status.textContent = "Updated " + new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date(lastLoadedAt)) + ". Refreshes every minute.";
     if (!loadedOnce) return;
 
-    var shown = Core.filterRows(rows, filter, now);
+    var shown = Core.filterByProduct(Core.filterRows(rows, filter, now), productFilter);
     if (!shown.length) {
-      list.appendChild(el("li", "empty", filter === "attention" ? "Nothing needs attention." : "No orders here yet."));
+      list.appendChild(el("li", "empty", filter === "attention" ? "Nothing needs attention." : productFilter !== "all" ? "No orders for this product yet." : "No orders here yet."));
       return;
     }
-    shown.forEach(function (r) {
+    function renderRow(r) {
       var level = Core.attentionLevel(r, now);
       var li = el("li");
       var b = el("button", "order-row" + (level ? " flag-" + level : ""));
@@ -405,7 +429,7 @@
       top.appendChild(el("span", "row-amount", Core.formatAmount(r.amount)));
       b.appendChild(top);
 
-      b.appendChild(el("span", "row-meta", (r.ship_name || "No name") + " · " + Core.formatDate(Core.orderDateMs(r))));
+      b.appendChild(el("span", "row-meta", (r.ship_name || "No name") + " · " + Core.formatDate(Core.orderDateMs(r)) + " · " + Core.sizeText(r)));
 
       var chips = el("span", "row-chips");
       chips.appendChild(stageChip(r.status));
@@ -423,7 +447,20 @@
       b.addEventListener("click", function () { select(r.id); });
       li.appendChild(b);
       list.appendChild(li);
-    });
+    }
+
+    // In the All products view the list is grouped under one section
+    // header per product line, so each product's orders (and its
+    // approval queue under the review filter) read separately. A single
+    // product view needs no header.
+    if (productFilter === "all") {
+      Core.groupRowsByProduct(shown).forEach(function (g) {
+        list.appendChild(el("li", "product-head", g.label + " (" + g.rows.length + ")"));
+        g.rows.forEach(renderRow);
+      });
+    } else {
+      shown.forEach(renderRow);
+    }
   }
 
   function select(id) {
@@ -552,6 +589,7 @@
     titles.appendChild(el("p", "eyebrow", "Etsy order " + (row.etsy_order_id || "")));
     titles.appendChild(el("h2", "", row.pet_name || "No pet name"));
     if (row.pet_years) titles.appendChild(el("p", "years", row.pet_years));
+    titles.appendChild(el("p", "size-line", Core.sizeText(row)));
     head.appendChild(titles);
     head.appendChild(stageChip(row.status));
     pane.appendChild(head);
@@ -581,11 +619,12 @@
 
     pane.appendChild(section("Customer", dl([
       ["Name", row.ship_name || "Not recorded"],
+      ["Size", Core.sizeText(row)],
       ["Email", row.buyer_email || "Not recorded"],
       ["Order date", Core.formatDate(Core.orderDateMs(row))],
       ["Amount paid", Core.formatAmount(row.amount)],
       ["Etsy order", row.etsy_order_id],
-      ["Product", row.variant === "senior" ? "Senior portrait" : row.variant === "memorial" ? "Memorial" : row.variant]
+      ["Product", Core.productLabel(row.variant)]
     ])));
 
     pane.appendChild(section("Pipeline", dl([
@@ -622,6 +661,7 @@
 
     if (can && confirmFor === row.id) {
       box.classList.add("approve-confirm");
+      box.appendChild(el("p", "approve-size", Core.sizeText(row)));
       box.appendChild(el("p", "approve-q", "Send to production? Printify will print and ship this canvas. This cannot be undone here."));
       var actions = el("div", "actions");
       var yes = el("button", "btn btn-primary", approving === row.id ? "Sending approval" : "Send to production");
