@@ -85,6 +85,10 @@
   function sizeText(row) {
     var v = row && row.variant ? String(row.variant) : "";
     if (v === "ornament" || v === "ornament_memorial") return "Ornament: round, one size";
+    if (v === "restoration") {
+      var form = row.print_form === "poster" ? "matte poster" : row.print_form === "canvas" ? "canvas" : "form not recorded";
+      return "Restoration: " + form + ", " + canvasSizeLabel(row);
+    }
     return "Canvas size: " + canvasSizeLabel(row);
   }
 
@@ -96,7 +100,8 @@
     { id: "memorial", label: "Memorial canvas" },
     { id: "senior", label: "Senior canvas" },
     { id: "ornament", label: "Ornament" },
-    { id: "ornament_memorial", label: "Ornament, memorial" }
+    { id: "ornament_memorial", label: "Ornament, memorial" },
+    { id: "restoration", label: "Family restoration" }
   ];
 
   function productLabel(variant) {
@@ -475,6 +480,11 @@
   // its height fraction is d * width / height.
   function frameRect(framing) {
     var f = framing.frame || {};
+    if (framing.shape === "rect") {
+      // Family restoration: the frame IS the fitted photo's placement
+      // rectangle on the canvas (fractions of the render).
+      return { left: f.x, top: f.y, w: f.w, h: f.h };
+    }
     if (framing.shape === "circle") {
       var rd = framing.render || {};
       var dh = rd.width > 0 && rd.height > 0 ? f.d * rd.width / rd.height : f.d;
