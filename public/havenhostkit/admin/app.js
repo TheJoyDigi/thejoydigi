@@ -710,7 +710,7 @@
   }
 
   function usableFraming(f) {
-    return !!f && typeof f === "object" && (f.shape === "arch" || f.shape === "circle") && !!f.frame &&
+    return !!f && typeof f === "object" && (f.shape === "arch" || f.shape === "circle" || f.shape === "rect") && !!f.frame &&
       !!f.render && f.render.width > 0 && f.render.height > 0 &&
       !!f.photo && f.photo.width > 0 && f.photo.height > 0 &&
       isBox(f.autoCrop) && f.autoCrop[2] > 0 && f.autoCrop[3] > 0;
@@ -757,7 +757,9 @@
   // The frame shape (inset by `inset` viewBox units) as an SVG element.
   function frameShape(g, inset, cls) {
     var n;
-    if (g.shape === "circle") {
+    if (g.shape === "rect") {
+      n = svgEl("rect", { x: g.x + inset, y: g.y + inset, width: Math.max(0, g.w - 2 * inset), height: Math.max(0, g.h - 2 * inset) });
+    } else if (g.shape === "circle") {
       n = svgEl("circle", { cx: g.x + g.w / 2, cy: g.y + g.h / 2, r: Math.max(0, g.w / 2 - inset) });
     } else {
       var x0 = g.x + inset, x1 = g.x + g.w - inset, bottom = g.y + g.h - inset;
@@ -947,8 +949,23 @@
       showSvg(snapH, !!drag && st.snapY && framingOverlays.guides);
 
       if (!faceBox) {
-        faceLine.textContent = "No face was detected in this photo, so the automatic face check cannot run. Judge the framing by eye.";
-        faceLine.className = "frame-line frame-muted";
+        if (f.edgeCheck) {
+          // Family restoration: no face check on this line; the guard is
+          // the edge check. Say plainly whether the framing keeps the
+          // whole photo or crops an edge, and by how much.
+          var ec = f.edgeCheck, cf = ec.croppedFrac || {};
+          var pct = function (v) { return String(Math.round((v || 0) * 1000) / 10) + "%"; };
+          if (ec.wholePhoto) {
+            faceLine.textContent = "Edge check: the whole photo sits inside the frame. Nothing is cropped.";
+            faceLine.className = "frame-line frame-pass";
+          } else {
+            faceLine.textContent = "Edge check: this framing crops the photo (left " + pct(cf.left) + ", right " + pct(cf.right) + ", top " + pct(cf.top) + ", bottom " + pct(cf.bottom) + "). Check nobody important sits at an edge.";
+            faceLine.className = "frame-line frame-fail";
+          }
+        } else {
+          faceLine.textContent = "No face was detected in this photo, so the automatic face check cannot run. Judge the framing by eye.";
+          faceLine.className = "frame-line frame-muted";
+        }
       } else {
         faceLine.textContent = chk.text;
         faceLine.className = "frame-line " + (chk.ok ? "frame-pass" : "frame-fail");
