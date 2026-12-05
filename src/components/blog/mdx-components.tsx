@@ -162,6 +162,17 @@ function Quote({ children }: { children?: React.ReactNode }) {
   return <blockquote>{children}</blockquote>;
 }
 
+/** OC Pack posts only: markdown images become captioned, sticker-framed photos. */
+export function OcPackImg({ src, alt }: { src?: string; alt?: string }) {
+  return (
+    <figure className="ocp-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt ?? ""} loading="lazy" />
+      {alt ? <figcaption>{alt}</figcaption> : null}
+    </figure>
+  );
+}
+
 export const mdxComponents: Record<string, React.ComponentType<any>> = {
   Ledger,
   LedgerRow,

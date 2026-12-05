@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Post, PostSummary } from "@/lib/posts";
 import BlogCard from "./blog-card";
 import SocialShare from "./social-share";
+import { OcPackEndBand } from "./oc-pack-chrome";
 
 const BOOK_URL = "https://www.thejoydigi.com/books/value-created";
 
@@ -22,6 +23,7 @@ export default function PostEnd({
 
   return (
     <div className="b-end">
+      {post.publication === "oc-pack" ? <OcPackEndBand /> : null}
       {chapter ? (
         <section className="b-route" aria-label="Listen to this chapter">
           <span className="xp-label">Hear it as a conversation</span>

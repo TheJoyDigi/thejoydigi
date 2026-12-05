@@ -103,8 +103,26 @@ export default function BlogIndex({
             <h2 className="b-h2">Latest</h2>
             {lead ? (
               <>
-                <article className="b-lead-story">
+                <article
+                  className={
+                    lead.publication === "oc-pack"
+                      ? "b-lead-story b-lead-story--ocp"
+                      : "b-lead-story"
+                  }
+                >
                   <div>
+                    {lead.publication === "oc-pack" ? (
+                      <p className="b-lead-story__chip">
+                        <Image
+                          src="/blog/oc-pack/monogram.jpg"
+                          alt=""
+                          width={36}
+                          height={36}
+                          className="b-lead-story__chip-logo"
+                        />
+                        <span className="b-lead-story__pub">The OC Pack</span>
+                      </p>
+                    ) : null}
                     <Link href={`/blog/${lead.publication}/${lead.slug}`} className="b-lead-story__link">
                       <span className="b-lead-story__title">{lead.title}</span>
                     </Link>
