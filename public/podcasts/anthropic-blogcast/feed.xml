@@ -487,5 +487,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:02</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 53: Measuring Capabilities to Pace the Frontier</title>
+<description>Jared Kaplan shares Anthropic&#x27;s pretraining loss curve and weighs the advantages and drawbacks of using loss to pace frontier AI.</description>
+<pubDate>Sun, 06 Dec 2026 09:49:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep53-measuring-capabilities-pacing-frontier.mp3" length="11019151" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep53-2026-12-06</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:11:28</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
