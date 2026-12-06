@@ -209,6 +209,7 @@ button, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .chip-printify { background: transparent; border: 1px solid var(--hair); color: var(--soft); font-weight: 500; }
+.chip-colorize { background: #FDF3E3; color: #8A5A12; border: 1px solid #ECD9AE; }
 .tone-review { background: var(--gold-tint); color: #7A5A22; }
 .tone-production { background: #E4ECF2; color: #2D4A60; }
 .tone-done { background: var(--green-tint); color: #1F4A3B; }
