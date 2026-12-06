@@ -447,6 +447,7 @@
       var chips = el("span", "row-chips");
       chips.appendChild(stageChip(r.status));
       chips.appendChild(printifyChip(r.printify_status));
+      if (Core.hasColorize(r)) chips.appendChild(el("span", "chip chip-colorize", "Colorize"));
       b.appendChild(chips);
 
       var flags = Core.redFlags(r, now).filter(function (f) { return f.level !== "info"; });
@@ -657,6 +658,7 @@
       ["Approved at", Core.formatDate(row.reviewed_at)],
       ["Sent to Printify", Core.formatDate(row.submitted_at)],
       ["Problem", row.error],
+      ["Colorize add-on", Core.hasColorize(row) ? "Yes: this print is made in color, over the faithful black and white restore" : ""],
       ["Manual touch", row.manual_touch ? (row.manual_touch_reason || "Yes, no reason recorded") : ""]
     ])));
 

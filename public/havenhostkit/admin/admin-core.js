@@ -16,7 +16,7 @@
   // into the stored Etsy receipt; the rest of raw is never fetched.
   var ORDER_COLUMNS = [
     "id", "etsy_order_id", "created_at", "updated_at", "status", "variant",
-    "canvas_size",
+    "canvas_size", "print_form",
     "buyer_email", "ship_name", "pet_name", "pet_years", "photo_source",
     "composed_file_path", "preview_file_path", "printify_order_id",
     "printify_status", "tracking_number", "tracking_carrier", "tracking_url",
@@ -24,6 +24,7 @@
     "reviewed_by", "submitted_at", "shipped_at", "delivered_at", "claimed_at",
     "framing", "framing_adjustment", "reframe_requested_at",
     "framing_updated_at", "framing_updated_by",
+    "colorize", "colorized_file_path",
     "amount:raw->grandtotal", "etsy_created:raw->create_timestamp"
   ];
 
@@ -85,11 +86,20 @@
   function sizeText(row) {
     var v = row && row.variant ? String(row.variant) : "";
     if (v === "ornament" || v === "ornament_memorial") return "Ornament: round, one size";
+    if (v === "colorize_addon") return "Add-on for a restoration order";
     if (v === "restoration") {
       var form = row.print_form === "poster" ? "matte poster" : row.print_form === "canvas" ? "canvas" : "form not recorded";
       return "Restoration: " + form + ", " + canvasSizeLabel(row);
     }
     return "Canvas size: " + canvasSizeLabel(row);
+  }
+
+  // The colorize add-on flag (migration 0017): set on a restoration
+  // order whose receipt also carried the add-on listing. Shown as a
+  // chip in the list and a fact in the detail, so the color step is
+  // never a surprise at the approval gate.
+  function hasColorize(row) {
+    return !!(row && row.colorize === true);
   }
 
   // Product lines, keyed by the print_orders.variant values. The list is
@@ -101,7 +111,8 @@
     { id: "senior", label: "Senior canvas" },
     { id: "ornament", label: "Ornament" },
     { id: "ornament_memorial", label: "Ornament, memorial" },
-    { id: "restoration", label: "Family restoration" }
+    { id: "restoration", label: "Family restoration" },
+    { id: "colorize_addon", label: "Colorize add-on" }
   ];
 
   function productLabel(variant) {
@@ -585,6 +596,7 @@
     stageTone: stageTone,
     canvasSizeLabel: canvasSizeLabel,
     sizeText: sizeText,
+    hasColorize: hasColorize,
     PRODUCT_LINES: PRODUCT_LINES,
     productLabel: productLabel,
     filterByProduct: filterByProduct,
