@@ -9,6 +9,8 @@ publication: "oc-pack"
 
 Looking for things to do with your dog in Orange County this weekend? Saturday and Sunday, December 5 to 6, 2026, line up unusually well: a holiday charity run that welcomes dogs, a one-day free adoption event, the county's best off-leash beach in sunny 67 to 69 degree weather, and a two-hour Santa Paws photo window on Sunday afternoon. Here is the short version first, then the details for each stop.
 
+*Cover photo: a Great Dane at the divided fence at Irvine Central Bark, via OC Drop (ocdrop.com), "Best Dog Parks in Orange County" guide. Editorial use with credit.*
+
 ## The quick answer
 
 - **Best Saturday morning:** the Jingle Bell Run at Angel Stadium in Anaheim. Registration opens at 7 a.m., the 5K and 10K start at 8:15 a.m., and leashed dogs are welcome.

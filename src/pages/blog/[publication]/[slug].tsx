@@ -66,8 +66,8 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
               <Image
                 src={post.coverImage}
                 alt={post.title}
-                width={1200}
-                height={800}
+                width={1600}
+                height={900}
                 sizes="(max-width: 768px) 100vw, 720px"
                 style={{ height: "auto" }}
                 priority
