@@ -35,9 +35,9 @@ Most Orange County beaches allow dogs only on a leash, or only in narrow early a
 
 December is the local's month here. Summer crowds are gone, weekday mornings are close to empty, and sunrise visits get the calmest water and the easiest parking of the year. If your dog is new to the ocean, that calm window is the right first trip: introduce the water slowly, never force a dog in, and keep fresh water handy so nobody drinks the salt water.
 
-![Taro the Shiba Inu at the entrance to Huntington Dog Beach](/posts/huntington-dog-beach/entrance.webp)
+![The Dog Beach stretch and Bolsa Chica from the air](/posts/huntington-dog-beach/aerial.webp)
 
-*Photo: Taro the Shiba Inu at the Huntington Dog Beach entrance, by _tar0_, CC BY 2.0, via Flickr. Cover photo: Huntington Dog Beach and Bolsa Chica from the air, by Dicklyon, CC BY-SA 4.0, via Wikimedia Commons.*
+*Cover photo: Taro the Shiba Inu at the Huntington Dog Beach entrance, by _tar0_, CC BY 2.0, via Flickr. Above: Huntington Dog Beach and Bolsa Chica from the air, by Dicklyon, CC BY-SA 4.0, via Wikimedia Commons.*
 
 ## The rules that actually get enforced
 

@@ -9,6 +9,8 @@ publication: "oc-pack"
 
 If you are asking how much does dog boarding cost in Orange County, you are probably staring at a trip on the calendar and a set of nightly rates that do not compare cleanly. One facility quotes a low overnight fee and charges daycare on top. Another quotes one higher number that already includes a full day of play. This guide lines up the published rate cards side by side, all checked on the same day, so you can budget a real total instead of a teaser price.
 
+*Cover photo: two boxers in a boarding kennel run, by Bobjgalindo, CC BY 4.0, via Wikimedia Commons.*
+
 ## The quick answer
 
 - **The typical all-inclusive night:** $73 to $90 at Orange County boarding facilities, with daytime play included in the rate.
