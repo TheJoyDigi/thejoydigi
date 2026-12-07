@@ -78,7 +78,8 @@ ranking per PROGRAM.md's quarterly refresh rule: 12 topics from the reserve
 chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
 2 posts per week, top of the ring first._
 
-1. How Do I Know If My Price Is Too Low? (Ch 23) — slug: is-my-price-too-low
+1. How Do I Know If My Price Is Too Low? (Ch 23) — slug: is-my-price-too-low **Published 2026-12-07**
+   (https://www.thejoydigi.com/blog/value-created/is-my-price-too-low).
    Target query: how to know if my prices are too low. A price is a message,
    not a verdict: cheap sales and zero pushback mean the market hears
    "unsure." Three signals the price is too low, plus one low-risk test:
@@ -188,5 +189,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-11-13: https://www.thejoydigi.com/blog/value-created/equity-vs-wages-why-do-owners-keep-what-workers-create (Ch 20) — Ring 3 #4 (systems, leverage, and compounding).
 - 2026-11-14: https://www.thejoydigi.com/blog/value-created/how-does-compounding-work-in-a-small-business (Ch 27) — Ring 3 #5 (systems, leverage, and compounding).
 - 2026-11-15: https://www.thejoydigi.com/blog/value-created/how-do-i-build-a-personal-system-for-creating-value (Ch 31) — Ring 3 #6 (systems, leverage, and compounding). Ring 3 complete.
+- 2026-12-07: https://www.thejoydigi.com/blog/value-created/is-my-price-too-low (Ch 23) — Ring 4 #1 (The Exchange). Ring 4 opens.
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
