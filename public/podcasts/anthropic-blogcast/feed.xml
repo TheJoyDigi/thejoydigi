@@ -496,5 +496,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:28</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 54: Nine Tech Giants Back the Move to Post-Quantum Cryptography</title>
+<description>Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle jointly back US guidance to accelerate migration to NIST post-quantum cryptography standards.</description>
+<pubDate>Mon, 07 Dec 2026 09:53:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep54-joint-statement-post-quantum-cryptography.mp3" length="10439442" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep54-2026-12-07</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:52</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
