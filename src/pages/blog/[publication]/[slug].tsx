@@ -1,5 +1,6 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import { MDXRemote } from "next-mdx-remote";
+import Image from "next/image";
 import Link from "next/link";
 import {
   getPostByPublicationAndSlug,
@@ -9,7 +10,9 @@ import {
   type PostSummary,
 } from "@/lib/posts";
 import { getPublication } from "@/lib/publications";
-import { mdxComponents } from "@/components/blog/mdx-components";
+import { mdxComponents, OcPackImg } from "@/components/blog/mdx-components";
+import { OcPackMasthead } from "@/components/blog/oc-pack-chrome";
+import { OC_FONT } from "@/components/podcast/oc-pack-brand";
 import ReadingProgress from "@/components/blog/reading-progress";
 import Toc from "@/components/blog/toc";
 import PostEnd from "@/components/blog/post-end";
@@ -24,19 +27,29 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
   if (!post) return null;
 
   const publication = getPublication(post.publication);
+  const isOcPack = post.publication === "oc-pack";
   const showToc = post.headings.length >= 3 && post.wordCount >= 700;
 
   return (
     <BlogLayout postData={post}>
-      <div className="blog-light">
+      <div
+        className={
+          isOcPack ? "blog-light pub-oc-pack " + OC_FONT.vars : "blog-light"
+        }
+      >
         <ReadingProgress targetId="post-body" />
         <header className="b-head">
           <Link href="/blog" className="b-back">
             ← All articles
           </Link>
-          <p className="b-kicker">
-            {publication ? publication.name : post.category}
-            {post.chapter ? (
+          {isOcPack ? <OcPackMasthead category={post.category} /> : null}
+          <p className={isOcPack ? "b-kicker b-kicker--ocp" : "b-kicker"}>
+            {isOcPack
+              ? post.category
+              : publication
+                ? publication.name
+                : post.category}
+            {!isOcPack && post.chapter ? (
               <span className="b-kicker__bug">Chapter {post.chapter.number}</span>
             ) : null}
           </p>
@@ -48,6 +61,19 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
             </span>
             <span>{post.readingTime} min read</span>
           </div>
+          {isOcPack ? (
+            <div className="ocp-hero">
+              <Image
+                src={post.coverImage}
+                alt={post.title}
+                width={1200}
+                height={800}
+                sizes="(max-width: 768px) 100vw, 720px"
+                style={{ height: "auto" }}
+                priority
+              />
+            </div>
+          ) : null}
         </header>
 
         <div className="b-grid">
@@ -61,7 +87,14 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
               </div>
             ) : null}
             <div id="post-body" className="post-prose">
-              <MDXRemote {...post.content} components={mdxComponents} />
+              <MDXRemote
+                {...post.content}
+                components={
+                  isOcPack
+                    ? { ...mdxComponents, img: OcPackImg }
+                    : mdxComponents
+                }
+              />
             </div>
             <PostEnd post={post} related={relatedPosts} />
           </article>

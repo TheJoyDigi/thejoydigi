@@ -307,6 +307,76 @@ a {
   .b-lead-story__cover { display: none; }
 }
 .b-pubs { margin: 20px 0 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; color: var(--b-text); }
+
+/* The OC Pack publication theme (scoped: .pub-oc-pack) */
+.pub-oc-pack {
+  --b-head: #6B3410; --b-gold: #1F6B5C; --b-gold-hi: #174F43;
+  --b-gold-bright: #FC7F46; --b-gold-bright-hi: #FEBB55;
+}
+.pub-oc-pack .b-title,
+.pub-oc-pack .post-prose h2,
+.pub-oc-pack .post-prose h3 {
+  font-family: var(--oc-display), "Titan One", system-ui, sans-serif; font-weight: 400; letter-spacing: 0;
+}
+.pub-oc-pack .post-prose blockquote { border-left-color: #FF6F61; }
+.pub-oc-pack .post-prose li::marker { color: #FC7F46; }
+.pub-oc-pack .post-prose a:focus-visible, .pub-oc-pack .b-back:focus-visible { outline-color: #1F6B5C; }
+
+.b-kicker--ocp {
+  display: inline-flex; background: #FC7F46; color: #6B3410; padding: 4px 12px;
+  border-radius: 999px; border: 2px solid #6B3410; font-weight: 800;
+}
+.ocp-mast {
+  display: flex; align-items: center; gap: 16px; margin: 24px 0 28px; padding: 14px 20px;
+  background: #FDE3A7; border: 3px solid #6B3410; border-radius: 1.5rem; box-shadow: 5px 5px 0 0 #6B3410;
+}
+.ocp-mast__logo, .ocp-endband__logo {
+  flex: none; border-radius: 9999px; border: 3px solid #6B3410; display: block; object-fit: cover;
+}
+.ocp-mast__logo { width: 72px; height: 72px; }
+.ocp-mast__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ocp-mast__name { font-family: var(--oc-display), "Titan One", system-ui, sans-serif; font-size: 1.6rem; line-height: 1.1; color: #6B3410; }
+.ocp-mast__tag { font-family: var(--oc-body), "Nunito", system-ui, sans-serif; font-weight: 700; color: rgba(107,52,16,0.82); }
+@media (max-width: 639px) {
+  .ocp-mast { gap: 12px; padding: 12px 14px; }
+  .ocp-mast__logo { width: 56px; height: 56px; }
+  .ocp-mast__name { font-size: 1.35rem; }
+}
+.ocp-hero { margin-top: 28px; }
+.ocp-hero img {
+  border: 3px solid #6B3410; border-radius: 1.5rem; box-shadow: 8px 8px 0 0 #6B3410;
+  width: 100%; height: auto; display: block;
+}
+.ocp-figure { margin: 2.5rem 0; }
+.ocp-figure img {
+  border: 3px solid #6B3410; border-radius: 1rem; box-shadow: 5px 5px 0 0 #6B3410;
+  width: 100%; height: auto; display: block;
+}
+.ocp-figure figcaption { margin-top: 14px; font-size: 0.9375rem; line-height: 1.55; color: rgba(107,52,16,0.82); text-align: center; }
+.ocp-endband {
+  margin: 0 0 48px; padding: 28px; background: #2E9CA6; color: #FFF4DA;
+  border: 3px solid #6B3410; border-radius: 1.5rem; box-shadow: 8px 8px 0 0 #6B3410;
+}
+.ocp-endband__head { display: flex; align-items: center; gap: 14px; }
+.ocp-endband__logo { width: 56px; height: 56px; }
+.ocp-endband__title { margin: 0; font-family: var(--oc-display), "Titan One", system-ui, sans-serif; font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: 0; color: #FFF4DA; }
+.ocp-endband__text { margin: 14px 0 18px; font-family: var(--oc-body), "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.5; color: #FFF4DA; }
+.ocp-endband__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; font-family: var(--oc-body), "Nunito", system-ui, sans-serif; font-weight: 800; font-size: 0.9375rem; }
+.ocp-endband__links a { color: #FFF4DA; text-decoration: underline; text-underline-offset: 3px; }
+.ocp-endband__links a:hover { color: #FEBB55; }
+.b-row--ocp { align-items: start; }
+.b-row__thumb { border-radius: 9999px; border: 2px solid #6B3410; display: block; }
+.b-row--ocp:hover .b-row__title { text-decoration-color: #FC7F46; }
+.b-row--ocp .b-row__arrow { color: #FC7F46; }
+.b-compact--ocp { border-top: 4px solid #2E9CA6; }
+.b-compact--ocp .b-compact__ch { color: #1F6B5C; }
+.b-lead-story--ocp .b-lead-story__chip { display: flex; margin: 0 0 12px; }
+.b-lead-story--ocp .b-lead-story__pub {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--oc-body), "Nunito", system-ui, sans-serif;
+  font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6B3410;
+}
+.b-lead-story--ocp .b-lead-story__chip { align-items: center; gap: 8px; }
+.b-lead-story__chip-logo { border-radius: 9999px; border: 2px solid #6B3410; display: block; }
 .logo {
   font-family: "Fredoka One", "Comic Sans MS", cursive;
 }
