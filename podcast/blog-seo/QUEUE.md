@@ -67,7 +67,99 @@ posts 3 and 1 rather than standing alone.
    (https://www.thejoydigi.com/blog/value-created/how-do-i-build-a-personal-system-for-creating-value).
 
 **Held back** (theory-heavy, student searchers): Ch 2, 8, 14, 21, 22, 23, 32.
-Reuse as supporting material inside posts above, not as posts.
+Reuse as supporting material inside posts above, not as posts. (2026-12-06:
+the reserve chapters now anchor Ring 4 below, reframed as founder search
+questions per the quarterly refresh; the supporting-material role stands
+for anything Ring 4 does not use.)
+
+**Ring 4: The Exchange (how value is perceived, stored, traded, and passed on)**
+_Queue refresh 2026-12-06, approved by Long the same day. Claude-directed
+ranking per PROGRAM.md's quarterly refresh rule: 12 topics from the reserve
+chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
+2 posts per week, top of the ring first._
+
+1. How Do I Know If My Price Is Too Low? (Ch 23) — slug: is-my-price-too-low
+   Target query: how to know if my prices are too low. A price is a message,
+   not a verdict: cheap sales and zero pushback mean the market hears
+   "unsure." Three signals the price is too low, plus one low-risk test:
+   raise it for the next five buyers and watch. Siblings: Ch 16 pricing post,
+   Ch 4 price vs value post.
+2. Should I Offer a Discount When Customers Buy More? (Ch 2) — slug: should-i-offer-volume-discounts
+   Target query: should I give volume discounts small business. The tenth
+   slice is worth less than the first, so willingness to pay falls with each
+   extra unit. Build tiers and bundles around that drop instead of cutting
+   blindly; when a discount costs more than it wins. Siblings: Ch 16, Ch 4.
+3. Should I Sell to a Different Market to Charge More? (Ch 23) — slug: sell-to-a-different-market-to-charge-more
+   Target query: how to charge more for the same product different customers.
+   The same fish sells for three shells in one village and eight in another.
+   Three questions to find where the same offer is already worth more: who
+   has the problem most acutely, and the fewest alternatives. Siblings:
+   Ch 15 capture post, Ch 11 attention post.
+4. When Should I Stop Adding Features to My Product? (Ch 2) — slug: when-to-stop-adding-features
+   Target query: when to stop adding features. The last unit decides the
+   decision, and so with features: run the marginal-value check before
+   building. Will this feature change what one customer would pay or do?
+   If not, stop. Siblings: Ch 30 choosing post, Ch 25 distribution post.
+5. Do I Need an Original Idea to Start a Business? (Ch 14) — slug: do-i-need-an-original-business-idea
+   Target query: do you need an original idea to start a business. Almost
+   nothing new is invented, only recombined (printing press, iPhone, Post-it,
+   cronut). The three combining rules plus a worked exercise: join two
+   existing things for one specific customer. Targets the "everything's been
+   done" doubt only, not the broader idea search. Siblings: Ch 6 idea post,
+   Ch 30 choosing post.
+6. Should I Outsource or Do It Myself as a Solo Founder? (Ch 21) — slug: outsource-or-do-it-myself
+   Target query: should I outsource or do it myself solo founder. Nobody
+   makes a whole pencil; specialization is how pencils get made. The 80
+   percent trade test: if someone can do it at 80 percent of your quality
+   for a fraction of the cost, trade for it. Siblings: Ch 18 systems post,
+   Ch 24 leverage post.
+7. What Should a Founder Never Outsource? (Ch 21) — slug: what-should-a-founder-never-outsource
+   Target query: what should a founder never outsource. Trade for everything
+   except the crown jewel: the one skill or relationship that makes the
+   business yours. Name yours, and see what leaks when it is handed off too
+   early. Siblings: Ch 17 moat post, Ch 18 systems post.
+8. How Do I Find a Mentor When I'm a Solo Founder? (Ch 8) — slug: find-a-mentor-solo-founder
+   Target query: how to find a mentor as a solo founder. Knowledge copies
+   for free and grows when shared; the fastest way to stockpile it is to
+   stand next to masters. A practical route: people a few steps ahead,
+   offer something small, ask for observation before advice, and a way to
+   tell whether the time is paying off. Siblings: Ch 31 system post,
+   Ch 12 trust post.
+9. How Do I Turn What I Learn Into a Business Asset? (Ch 8) — slug: turn-lessons-into-business-assets
+   Target query: how to turn lessons learned into business assets. Knowledge
+   never depletes, but memory does. A lightweight habit: write each lesson
+   down as a reusable note, template, or checklist, so experience becomes a
+   stock that compounds. Siblings: Ch 27 compounding post, Ch 31 system post.
+10. How Should a Small Business Store the Value It Creates? (Ch 22) — slug: how-small-business-stores-value
+    Target query: how should a small business store value profits. A catch
+    that rots by sunset was never really value. The freezer test applied to
+    cash, stock, unpaid invoices, and skills: will it still be worth
+    something when you need it? Principle only, no investment advice.
+    Siblings: Ch 20 equity post, Ch 27 compounding post.
+11. Should I Teach What I Know to Grow My Business? (Ch 32) — slug: should-i-teach-to-grow-my-business
+    Target query: should I teach what I know to grow my business. Knowledge
+    is the only asset you can give away and keep. Teaching builds trust and
+    surfaces your best customers; the student becomes the teacher's teacher.
+    What to teach, where the line is, how to tell it is working. Siblings:
+    Ch 28 give-first post, Ch 24 leverage post.
+12. How Do I Train Someone to Do What I Do? (Ch 32) — slug: train-someone-to-do-what-i-do
+    Target query: how to train someone to do what I do. The Kyoto
+    carpenter's hands live on in his apprentices. A simple apprenticeship
+    method: demonstrate, let them do it, correct, then hand over the
+    decision. Teaching a person, not documenting a process. Siblings:
+    Ch 18 systems post, Ch 24 leverage post.
+
+Editorial note (Claude, 2026-12-06): the first 24 posts cover building,
+trust, distribution, and systems. Ring 4 adds the missing layer: how a
+founder judges what something is worth (pricing and markets), what to trade
+away or keep, and how to store and pass on value (knowledge, money,
+teaching). Watch two overlaps: #5 stays on the "no original idea" doubt,
+not Ch 6's idea search; #12 stays on teaching a person, not Ch 18's process
+documentation. Rejected: "should I share my expertise for free" (duplicates
+Ch 28), the diamond-water paradox as a title (a student's question), and
+"what is money" (a head term big sites own). Post 10 is the stretchiest
+chapter tie; if its draft reads as financial advice, swap in a Ch 23 post,
+"how do I find where my customers gather."
 
 ## Published so far
 
