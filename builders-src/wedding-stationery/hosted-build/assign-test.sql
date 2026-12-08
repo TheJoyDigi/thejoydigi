@@ -1,0 +1,1 @@
+select pool_index, status, assigned_order_id from public.assign_next_code('TEST-WEDDING-VERIFY-001', 'wedding-verify@test.invalid');

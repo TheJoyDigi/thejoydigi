@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="heritage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Realtor Book Builder · Make your listing presentation</title>
+<meta name="description" content="Pick a look, answer a few quick questions, and download a finished, printable listing presentation and seller guide for your next listing appointment.">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span>R</span><span>B</span></div>
+    <div class="brand-text"><strong>Realtor Book Builder</strong><small>Listing presentation maker</small></div>
+  </div>
+  <div class="progress" aria-live="polite">
+    <div class="progress-top">
+      <span id="progress-label">Pick your look</span>
+      <span id="progress-cheer" class="cheer">Let's go</span>
+    </div>
+    <div class="progress-track" id="progress-track"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="form-side">
+    <div id="stage" class="stage"></div>
+    <div class="actionbar" id="actionbar">
+      <button id="back" class="btn ghost" aria-label="Back"><span class="arrow-l" aria-hidden="true"></span><span class="lbl">Back</span></button>
+      <button class="peek" id="peek" aria-label="Open live preview"><span class="peek-thumb" id="peek-thumb"></span></button>
+      <button id="next" class="btn primary"><span id="next-label">Next</span><span class="arrow-r" aria-hidden="true"></span></button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p class="fineprint">Saved only in this browser, on this device. Nothing is sent anywhere.
+      Close the tab and come back any time.</p>
+  </section>
+
+  <aside class="preview-side" id="preview-side" aria-label="Live preview">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="preview-head">
+      <div class="preview-title">Live preview</div>
+      <button class="sheet-close" id="sheet-close" aria-label="Close preview">Close</button>
+    </div>
+    <div class="preview-tabs" role="tablist">
+      <button data-page="cover" class="active" role="tab">Cover</button>
+      <button data-page="glance" role="tab">At a Glance</button>
+      <button data-page="pricing" role="tab">Pricing</button>
+    </div>
+    <div class="preview-frame"><div id="preview" class="preview"></div></div>
+    <p class="fineprint">Your finished book has every page print-ready, with your
+      details filled in everywhere they belong.</p>
+  </aside>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="fonts.js"></script>
+<script src="book-data.js"></script>
+<script src="fields-data.js"></script>
+<script src="sample-data.js"></script>
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

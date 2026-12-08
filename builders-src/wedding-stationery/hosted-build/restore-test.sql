@@ -1,0 +1,1 @@
+update public.codes set status='unused', assigned_order_id=null, assigned_email=null, assigned_at=null, first_redeemed_at=null, redemption_count=0 where pool_index=1 and assigned_order_id='TEST-WEDDING-VERIFY-001' returning pool_index, status; select status, count(*) from public.codes group by status order by status;

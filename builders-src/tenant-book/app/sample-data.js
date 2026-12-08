@@ -1,0 +1,67 @@
+/* Tenant Welcome Book Builder: demo fill data, behind the sample button.
+   Every value here is fictional and labeled SAMPLE where it prints, so
+   a sample book can never be mistaken for a real landlord's book. The
+   (555) phone numbers are the reserved fictional range, and the email
+   domain is .example, which cannot receive mail. Terms that sound
+   legal (rent, late policy, notice, deposit) are written as one
+   fictional landlord's own words and labeled SAMPLE, the same way a
+   real buyer's own words will print. This same object drives the
+   generated sample books (see tools/generate-book.js). */
+window.SAMPLE_VALUES = {
+  "cover": "editorial",
+  "theme": "heritage",
+  "landlord_name": "Jordan Meyer (SAMPLE)",
+  "mgmt_company": "SAMPLE Property Care",
+  "landlord_phone": "(555) 013-4470",
+  "landlord_email": "jordan@sampleproperty.example",
+  "landlord_mailing": "PO Box 100, Springfield (SAMPLE)",
+  "office_hours": "Weekdays 9 to 5, text any time (SAMPLE)",
+  "property_address": "128 Maple Court (SAMPLE)",
+  "property_unit": "Unit 2B",
+  "property_city": "Springfield",
+  "property_state": "IL",
+  "property_zip": "62701",
+  "property_type": "apartment",
+  "beds": "2",
+  "baths": "1",
+  "sqft": "940",
+  "move_in_date": "March 1 (SAMPLE)",
+  "rent_amount": "$1,450 (SAMPLE)",
+  "rent_due": "the 1st of each month (SAMPLE)",
+  "rent_how": "SAMPLE: Pay online through the tenant portal, or by check in the lobby drop box. The portal is fastest, and it timestamps your payment the moment you send it.",
+  "rent_late": "SAMPLE: Rent is late after the 5th, and a $50 late fee applies, as written in your lease. If a hard month is coming, message us before the 1st. We would rather make a plan with you than charge a fee.",
+  "utilities_included": "Water and sewer\nTrash and recycling pickup\nLawn care and snow shoveling (SAMPLE)",
+  "utilities_tenant": "Electricity, Bright Power Co.\nInternet, your choice of provider (SAMPLE)",
+  "renters_insurance": "SAMPLE: We recommend renters insurance for every tenant. It is inexpensive, and it covers your belongings in a way our policy cannot.",
+  "maint_how": "SAMPLE: Send requests through the tenant portal, or by text to (555) 013-4470. A photo of the problem helps us bring the right part the first time.",
+  "maint_emergency_phone": "(555) 013-4499 (SAMPLE)",
+  "maint_emergency": "No heat in winter, or no cooling on a very hot day\nA burst pipe or active flooding\nA gas smell (leave first, then call)\nNo water at all\nA broken exterior lock (SAMPLE)",
+  "maint_response": "SAMPLE: We reply to every request within one business day. Emergencies are handled the same day whenever a contractor can reach us, and we will always tell you the plan rather than leave you guessing.",
+  "maint_entry": "SAMPLE: For scheduled repairs we message you at least a day ahead with a time window, and we knock and announce ourselves before entering.",
+  "hvac_notes": "Filter size 16x25x1, in the hallway closet\nChange it every 2 months; spares are on the closet shelf\nThermostat is in the living room; hold the button to override the schedule (SAMPLE)",
+  "plumbing_do": "Run cold water while the garbage disposal runs\nTell us about a drip early, even a small one\nUse the plunger in the bathroom closet for simple clogs (SAMPLE)",
+  "plumbing_dont": "Never flush wipes, even the ones sold as flushable\nNever pour grease down the drain; jar it and trash it\nNever use chemical drain cleaner without asking us first (SAMPLE)",
+  "trash_notes": "Pickup is Tuesday morning; bins go to the curb Monday evening\nBins live behind the building, by the gate\nBreak down boxes flat for the blue recycling bin (SAMPLE)",
+  "appliance_notes": "The dishwasher runs best on the normal cycle, not the heavy one\nThe oven is gas; the igniter clicks for a few seconds before lighting, which is normal (SAMPLE)",
+  "parking_notes": "Your spot is #2B, marked on the asphalt behind the building\nGuest parking is the two unmarked spots by the street\nPlease do not park on the lawn, even briefly (SAMPLE)",
+  "laundry_notes": "Laundry room is in the basement, open 7 a.m. to 10 p.m.\nMachines take the laundry card from the dispenser by the door\nClean the lint trap after every load, please (SAMPLE)",
+  "quiet_hours": "SAMPLE: Quiet hours are 10 p.m. to 7 a.m. on weeknights and 11 p.m. to 8 a.m. on weekends. Outside those hours, a good-neighbor volume is all we ask.",
+  "shared_spaces": "The backyard and grill are shared by all four units\nHallways and stairs stay clear, for everyone's safety\nBasement storage cages are labeled by unit (SAMPLE)",
+  "guests_note": "SAMPLE: Guests are welcome. If someone stays longer than 7 nights in a row, let us know first, so we can talk about it like neighbors.",
+  "pets_note": "SAMPLE: One cat is welcome at this unit, as noted in your lease. Please keep cats indoors, and talk to us before any other pet moves in.",
+  "smoking_note": "SAMPLE: This is a non-smoking home, inside and on the porch. The bench by the street is the smoking spot; thank you for using it.",
+  "water_shutoff": "Basement, front wall, red handle by the meter (SAMPLE)",
+  "gas_shutoff": "At the meter, outside the back door (SAMPLE)",
+  "breaker_box": "Bedroom closet, right-hand wall (SAMPLE)",
+  "fire_extinguisher": "Under the kitchen sink (SAMPLE)",
+  "nonemergency_line": "(555) 013-4400 (SAMPLE)",
+  "nearest_hospital": "Springfield General, two blocks north (SAMPLE)",
+  "move_notice": "SAMPLE: We ask for 60 days written notice before your lease end date, by email or letter, as written in your lease. Tell us earlier if you can; it helps us plan, and it never hurts your deposit.",
+  "move_cleaning": "Kitchen degreased, oven and fridge emptied and wiped\nBathroom scrubbed, mirrors and fixtures wiped\nFloors swept and mopped, carpets vacuumed\nWalls: small nail holes are fine, please do not patch them\nAll belongings and trash out, including the porch and storage cage (SAMPLE)",
+  "move_deposit": "SAMPLE: We return the deposit, less any amounts for damage beyond normal wear or unpaid charges, within the timeline in your lease, to the forwarding address you give us at move-out.",
+  "move_walkthrough": "SAMPLE: We walk the home together in the last week, note its condition with photos, and compare it to your move-in list. Most tenants get the whole deposit back; the walk-through is how we keep it that way.",
+  "local_grocery": "Maple Street Market, a 4 minute walk\nFresh Acres, the big store, one bus stop east\nNight Owl Pantry, open until 2 a.m. (SAMPLE)",
+  "local_pharmacy": "Corner Pharmacy, across from the market\nCity Hardware, two doors down, surprisingly good (SAMPLE)",
+  "local_transit": "Bus 12 stops at the corner, every 15 minutes on weekdays\nThe trail by the river is the prettiest way downtown (SAMPLE)",
+  "local_favorites": "Daybreak Coffee, order the cardamom bun\nRiverside Park at sunset\nTony's Slice, the neighborhood institution (SAMPLE)"
+};
