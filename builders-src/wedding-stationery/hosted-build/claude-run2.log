@@ -1,0 +1,26 @@
+Permission deny rule (/home/hatch/.claude/settings.json): Write(**/.env*) is not matched by file permission checks — only Edit(path) rules are. Use Edit(**/.env*) instead (Edit rules cover all file-editing tools).
+I built the hosted copy, but I couldn't open the pull request. This session isn't allowed to run `node` or `python3`, and the GitHub helper `gh_api.py` is a Python script, so every one of those calls came back "requires approval". Under the brief's two-failure rule I stopped there. No branch was created, nothing was uploaded and there is no PR.
+
+**What's done:** `wedding-builder-launch/hosted/` is ready (25 files).
+- It started as a byte-for-byte copy of `app/`, including all 15 TTFs (`diff -r` showed them identical before any edits).
+- `gate-config.js` is new: `window.WSB_GATE` with the gate turned on, the Etsy shop link, the Supabase URL and the public anon key from `DEPLOYED.md`.
+- The gate dialog in `index.html` uses your exact wording, and `gate-config.js` loads before `app.js`.
+- The gate styles are added to the end of `style.css`. They use the wedding app's theme settings, so the dialog matches whichever style the buyer picks (Cormorant Garamond or Fraunces).
+- `app.js` has the gate logic copied from the Airbnb builder. It saves the unlock under `wsb-unlocked-v1`, shows the same three error messages, and the download opens the code dialog until a code is accepted, then goes straight into the download. The old "no access gate" comments now describe the gate. The sample suite doesn't touch the gate.
+
+**Checks:**
+- **Passed:** the diff against `app/` shows only the four expected changes, and `style.css` was only added to. The em/en dash sweep found zero in every file I created or edited.
+- **Not run:**
+  - `node --check` on the JS files. The gate code is copied almost line for line from the live Airbnb builder, but nothing has checked its syntax.
+  - Serving `hosted/` locally and fetching every file.
+  - Confirming the packaged ZIP has no `gate-config.js`. `unzip` also needed approval. `app/`, which the ZIP is built from, has none.
+
+**To finish:** re-run with permission to execute:
+1. `python3 …/hosted-build/checks.py`, a script I wrote that runs all the skipped checks and exits 0 only if they all pass.
+2. The `gh_api.py` steps in the brief: repo check, branch, uploads, tree check and the PR (not merged).
+
+`hosted/` won't need rebuilding for either step.
+
+One wording issue: the hosted page still says "Nothing is sent anywhere" in its small print. That's no longer strictly true, because the typed access code goes to the code check service. I left it because the brief only allowed the gate markup and script tag in `index.html`. It's worth a one-line fix in the verify pass.
+
+Everything above, including the full diff summary, is in `wedding-builder-launch/hosted-build/CLAUDE-REPORT.md`, which replaces the old blocked report.

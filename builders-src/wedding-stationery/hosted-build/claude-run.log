@@ -1,0 +1,17 @@
+Permission deny rule (/home/hatch/.claude/settings.json): Write(**/.env*) is not matched by file permission checks — only Edit(path) rules are. Use Edit(**/.env*) instead (Edit rules cover all file-editing tools).
+I'm blocked: nothing was built, and no branch or pull request was created.
+
+This session can only access files inside `wedding-builder-launch/hosted-build/`. Everything the brief needs is outside that folder, and all three attempts to reach it were refused:
+
+- Listing `wedding-builder-launch/app/` and `web-filler-app/client/` was blocked.
+- Reading `supabase-codes/DEPLOYED.md` was refused.
+- Reading `wedding-builder-launch/app/app.js` was refused.
+
+The output folder `wedding-builder-launch/hosted/` is also outside that boundary, so I couldn't create it either. The brief says to stop after a step fails twice, so I didn't try to get around the restriction. I made no GitHub API calls, and the original app, the packaged ZIP, Etsy and Supabase are untouched.
+
+I wrote all of this to `hosted-build/CLAUDE-REPORT.md`.
+
+**To unblock:** re-run from `~/workspace/goals/10-a-day-in-new-revenue/files/` as the working directory, or add these with `--add-dir`:
+- read access to `wedding-builder-launch/app/`, `web-filler-app/client/` and `supabase-codes/`
+- write access to `wedding-builder-launch/hosted/`
+- permission to run the `gh_api.py` helper
