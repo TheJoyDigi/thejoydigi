@@ -423,7 +423,11 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .gate-lede { color: var(--mute); font-size: 15px; line-height: 1.55; margin: 0 0 20px; }
 .gate-input input { text-align: center; font-size: 19px; font-weight: 600; letter-spacing: .12em;
   text-transform: uppercase; }
-.gate-error { color: var(--accent); font-size: 14px; font-weight: 600; line-height: 1.45;
+/* Gate error state uses a fixed terracotta, not the theme accent: some
+   design themes set --accent to a muted sage/bronze, which made the
+   flagged input and error text indistinguishable from normal. */
+.gate-input input.missing { border-color: #C67B5C; background: color-mix(in srgb, #C67B5C 7%, var(--card)); }
+.gate-error { color: #C67B5C; font-size: 14px; font-weight: 600; line-height: 1.45;
   min-height: 21px; margin: 10px 0 4px; }
 .gate-go { width: 100%; flex: none; margin-top: 6px; }
 .gate-help { color: var(--mute); font-size: 13.5px; line-height: 1.55; margin: 16px 0 0; }
