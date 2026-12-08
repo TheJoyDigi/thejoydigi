@@ -85,7 +85,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    "unsure." Three signals the price is too low, plus one low-risk test:
    raise it for the next five buyers and watch. Siblings: Ch 16 pricing post,
    Ch 4 price vs value post.
-2. Should I Offer a Discount When Customers Buy More? (Ch 2) — slug: should-i-offer-volume-discounts
+2. Should I Offer a Discount When Customers Buy More? (Ch 2) — slug: should-i-offer-volume-discounts **Published 2026-12-08**
+   (https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts).
    Target query: should I give volume discounts small business. The tenth
    slice is worth less than the first, so willingness to pay falls with each
    extra unit. Build tiers and bundles around that drop instead of cutting
@@ -190,5 +191,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-11-14: https://www.thejoydigi.com/blog/value-created/how-does-compounding-work-in-a-small-business (Ch 27) — Ring 3 #5 (systems, leverage, and compounding).
 - 2026-11-15: https://www.thejoydigi.com/blog/value-created/how-do-i-build-a-personal-system-for-creating-value (Ch 31) — Ring 3 #6 (systems, leverage, and compounding). Ring 3 complete.
 - 2026-12-07: https://www.thejoydigi.com/blog/value-created/is-my-price-too-low (Ch 23) — Ring 4 #1 (The Exchange). Ring 4 opens.
+- 2026-12-08: https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts (Ch 2) — Ring 4 #2 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
