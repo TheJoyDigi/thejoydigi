@@ -138,7 +138,10 @@ window.BuilderGate = (function () {
       document.getElementById("gate-close").addEventListener("click", close);
       gateEl.addEventListener("click", function (e) { if (e.target === gateEl) close(); });
       gateInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
-      gateInput.addEventListener("input", function () { gateInput.classList.remove("missing"); });
+      gateInput.addEventListener("input", function () {
+        gateError.textContent = "";
+        gateInput.classList.remove("missing");
+      });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !gateEl.hidden) close(); });
     }
 
