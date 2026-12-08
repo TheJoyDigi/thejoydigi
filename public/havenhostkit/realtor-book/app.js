@@ -440,116 +440,25 @@
   }
 
   /* ---------- buyer access code (hosted copy only) ----------
-     Trying the hosted builder is free end to end, including the sample
-     data. Only the final PDF download asks for the buyer's unique
-     access code (one per Etsy order, emailed to the buyer after
-     purchase). Validation is SERVER-SIDE: this app calls the
-     havenhostkit Supabase validate-code Edge Function (the same system
-     that gates the Airbnb welcome book builder and the Wedding
-     Stationery Builder), which checks the code's hash in the database
-     and returns a signed unlock token (30 day expiry) that we store in
-     localStorage under this app's own key. A code can be revoked
-     instantly in the database; no app redeploy is involved. Codes and
-     hashes never live in this file. The packaged offline copy has no
-     gate-config.js and no gate. */
-  const GATE = window.RBB_GATE || { enabled: false, etsyShop: "" };
-  const LS_UNLOCK = "rbb-unlocked-v1";
-  function storedToken() {
-    try {
-      const raw = localStorage.getItem(LS_UNLOCK);
-      if (!raw) return null;
-      const t = JSON.parse(raw);
-      if (!t.token || !t.expires_at || t.expires_at * 1000 < Date.now()) return null;
-      return t;
-    } catch (e) { return null; }
-  }
-  function gateUnlocked() {
-    if (!GATE.enabled) return true;
-    return !!storedToken();
-  }
-  async function validateCode(raw) {
-    const code = String(raw || "").trim().toUpperCase();
-    if (!code) return { ok: false, error: "empty" };
-    let res;
-    try {
-      res = await fetch(GATE.supabaseUrl + "/functions/v1/validate-code", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": GATE.supabaseAnonKey,
-          "Authorization": "Bearer " + GATE.supabaseAnonKey
-        },
-        body: JSON.stringify({ code: code })
-      });
-    } catch (e) {
-      return { ok: false, error: "network" };
-    }
-    if (res.status === 200) {
-      try {
-        const body = await res.json();
-        return { ok: true, token: body.token, expires_at: body.expires_at };
-      } catch (e) { return { ok: false, error: "network" }; }
-    }
-    let err = "invalid_code";
-    try {
-      const body = await res.json();
-      if (body && body.error) err = body.error;
-    } catch (e) {}
-    return { ok: false, error: err };
-  }
-  const gateEl = $("gate"), gateInput = $("gate-code"), gateError = $("gate-error");
-  function openGate() {
-    gateError.textContent = "";
-    gateEl.hidden = false;
-    document.body.style.overflow = "hidden";
-    setTimeout(() => gateInput.focus(), 60);
-  }
-  function closeGate() {
-    gateEl.hidden = true;
-    document.body.style.overflow = "";
-  }
-  async function tryUnlock() {
-    const btn = $("gate-unlock");
-    if (btn.disabled) return;
-    btn.disabled = true;
-    const result = await validateCode(gateInput.value);
-    btn.disabled = false;
-    if (result.ok) {
-      try {
-        localStorage.setItem(LS_UNLOCK, JSON.stringify({ token: result.token, expires_at: result.expires_at }));
-      } catch (e) {}
-      closeGate();
-      download();
-    } else if (result.error === "network") {
-      // Never silently unlock on a failed check.
-      gateError.textContent = "Couldn't check your code. Check your connection and try again.";
-      gateInput.focus();
-    } else if (result.error === "code_revoked") {
-      gateError.textContent = "This code has been revoked. If you bought the Realtor Book Builder, reply to your order email and we will sort it out.";
-      gateInput.classList.add("missing");
-      gateInput.focus();
-      gateInput.select();
-    } else {
-      gateError.textContent = "That code does not match. Check the access code in the email we sent after your purchase and try again.";
-      gateInput.classList.add("missing");
-      gateInput.focus();
-      gateInput.select();
-    }
-  }
-  if (gateEl) {
-    $("gate-unlock").addEventListener("click", tryUnlock);
-    $("gate-close").addEventListener("click", closeGate);
-    gateEl.addEventListener("click", (e) => { if (e.target === gateEl) closeGate(); });
-    gateInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
-    gateInput.addEventListener("input", () => gateInput.classList.remove("missing"));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !gateEl.hidden) closeGate(); });
-  }
+     Trying the hosted builder is free end to end. Only the final PDF
+     download asks for the buyer's unique access code (one per Etsy
+     order, emailed to the buyer after purchase). The gate is SHARED:
+     ../shared/gate.js (window.BuilderGate) holds the dialog wiring,
+     the server-side validate-code call, and the unlock-token cache
+     for all five hosted builders. This builder's own data (storage
+     key, product name) lives in gate-config.js (window.BUILDER_GATE).
+     A successful unlock continues straight into download() below.
+     The packaged offline copy has no gate. */
+  const gate = window.BuilderGate.create({
+    config: window.BUILDER_GATE,
+    onUnlocked: function () { download(); }
+  });
 
   /* Download is gated in this hosted copy: without a valid unlock token
      it opens the access code dialog instead, and a successful unlock
      continues straight into this same download. */
   function download() {
-    if (!gateUnlocked()) { openGate(); return; }
+    if (!gate.unlocked()) { gate.open(); return; }
     const btn = $("download"), lbl = btn.querySelector(".lbl"), after = $("after");
     if (btn.classList.contains("busy")) return;
     btn.classList.remove("done"); btn.classList.add("busy");

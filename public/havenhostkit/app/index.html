@@ -6,8 +6,8 @@
 <title>HavenHostKit · Make your welcome book</title>
 <meta name="description" content="Pick a cover, answer a few quick questions, and download a finished, printable welcome book for your Airbnb or vacation rental.">
 <meta name="theme-color" content="#FAF6F0">
-<link rel="preload" href="fonts/fraunces-v38-latin-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/inter-v20-latin-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../shared/fonts/fraunces-v38-latin-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../shared/fonts/inter-v20-latin-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -92,8 +92,10 @@
 </div>
 
 <script src="gate-config.js"></script>
-<script src="jspdf.umd.min.js"></script>
-<script src="fonts.js"></script>
+<script src="../shared/gate.js"></script>
+<script src="../shared/jspdf.umd.min.js"></script>
+<script src="../shared/fonts.js"></script>
+<script src="fonts-extra.js"></script>
 <script src="book-data.js"></script>
 <script src="fields-data.js"></script>
 <script src="renderer.js"></script>
