@@ -437,14 +437,9 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .gate-close:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .gate-card { animation: none; } }
 
-/* ---- email capture (SITE-EMAIL-1): slim banner + finish section ---- */
+/* ---- email capture (SITE-EMAIL-1): finish section ---- */
 .hhk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; }
-.hhk-banner { max-width: 1080px; margin: 14px auto 0; padding: 12px 18px;
-  background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
-  box-shadow: var(--soft-shadow); text-align: center; }
-.hhk-banner-text { margin: 0 0 10px; font-weight: 600; color: var(--ink);
-  font-size: 14.5px; }
 .hhk-capture-form { display: flex; flex-wrap: wrap; gap: 10px;
   align-items: center; justify-content: center; }
 .hhk-capture-form input[type="email"] { flex: 1 1 220px; max-width: 340px;

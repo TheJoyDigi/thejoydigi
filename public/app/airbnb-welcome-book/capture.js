@@ -1,6 +1,6 @@
 /* HavenHostKit email capture (hosted build only).
-   Wires the two .hhk-capture-form forms on this page (the slim banner
-   under the topbar and the section on the finish screen) to the
+   Wires the .hhk-capture-form form on this page (the section on the
+   finish screen) to the
    capture-email Edge Function in the havenhostkit Supabase project.
    The finish screen is re-rendered by app.js per step, so submits are
    handled by delegation on document rather than per-form listeners.
