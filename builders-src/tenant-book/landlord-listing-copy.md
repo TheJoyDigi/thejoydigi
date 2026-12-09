@@ -2,7 +2,7 @@
 
 Two listings for the HavenHostKit shop. Copy rules, same as the rest of the shop: no invented stats, no competitor numbers, no fake scarcity, every claim checked against what the delivered files actually do (see COMPLIANCE-CHECK.md), and no em dashes or en dashes anywhere. Titles and tags verified by tools/verify_copy.py.
 
-Update 2026-12-01: Listing 1 now follows the same code model as the Airbnb and wedding builder listings. The same builder also runs on our website at thejoydigi.com/havenhostkit/tenant-book/, free to try, and downloading a finished book there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
+Update 2026-12-01: Listing 1 now follows the same code model as the Airbnb and wedding builder listings. The same builder also runs on our website at thejoydigi.com/app/tenant-welcome-packet/, free to try, and downloading a finished book there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
 
 ---
 
@@ -16,7 +16,7 @@ tenant welcome book, landlord templates, tenant handbook, welcome packet, rental
 
 ### Description
 TRY THE BUILDER FREE BEFORE YOU BUY
-https://thejoydigi.com/havenhostkit/tenant-book/
+https://thejoydigi.com/app/tenant-welcome-packet/
 Open the builder on our website and try every step free, with your own property address on the covers, before you spend anything. Only downloading your finished book asks for a code.
 
 Give every new tenant one beautiful book that answers their questions before they text you. The Tenant Welcome Book Builder is a small program you download once and keep. It runs in your web browser, asks you a few short questions, and builds a finished 17 page tenant welcome book you can print for move-in day or send as a PDF.

@@ -1,7 +1,7 @@
 /* HavenHostKit builder: access gate configuration.
    This file is the ONLY functional difference between the two builds of
    this app (see "Builds" in the web-filler-app README):
-   - Hosted copy (thejoydigi.com/havenhostkit/app): enabled = true.
+   - Hosted copy (thejoydigi.com/app/airbnb-welcome-book): enabled = true.
      Trying the builder is free; the final book download asks for the
      buyer's unique access code, validated server-side by the
      havenhostkit Supabase project (validate-code Edge Function).

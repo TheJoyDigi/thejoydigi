@@ -2,7 +2,7 @@
 
 Two listings, one product family. The flagship is the Builder itself at $39. The door is the same book as a fill-in PDF at $19. Copy follows the HavenHostKit honesty standard: every claim below is true of the shipped files, checked in COMPLIANCE-CHECK.md. No competitor numbers, no invented statistics, no results promises.
 
-Update 2026-12-01: The flagship listing below now follows the same code model as the Airbnb and wedding builder listings. The same builder also runs on our website at https://thejoydigi.com/havenhostkit/realtor-book/, free to try, and downloading a finished book there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. The $19 door listing is unchanged: the fill-in PDF has no builder and no access code.
+Update 2026-12-01: The flagship listing below now follows the same code model as the Airbnb and wedding builder listings. The same builder also runs on our website at https://thejoydigi.com/app/realtor-welcome-book/, free to try, and downloading a finished book there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. The $19 door listing is unchanged: the fill-in PDF has no builder and no access code.
 
 ---
 
@@ -20,7 +20,7 @@ listing presentation, realtor templates, real estate agent, seller guide, listin
 
 ### Description
 
-TRY THE BUILDER FREE BEFORE YOU BUY: https://thejoydigi.com/havenhostkit/realtor-book/
+TRY THE BUILDER FREE BEFORE YOU BUY: https://thejoydigi.com/app/realtor-welcome-book/
 Open the builder on our website, try every step free with your own address and details, and see your own book in the design before you spend anything. Only downloading your finished book there asks for the personal access code that comes with this purchase.
 
 A listing presentation you do not have to build in a design program, page by page, the night before the appointment. Realtor Book Builder is a small program that runs in your web browser. You answer a short set of questions once, and it lays out a finished 16-page listing presentation and seller guide with your details, your photo, and your numbers already in place, ready to print.
@@ -48,7 +48,7 @@ This builder: a program that creates your book from your answers.
 
 Try before you buy
 Fixed template: no. You buy it unseen and hope it fits your listing.
-This builder: yes. Open the builder free on our website at https://thejoydigi.com/havenhostkit/realtor-book/ and see your own address in the design first.
+This builder: yes. Open the builder free on our website at https://thejoydigi.com/app/realtor-welcome-book/ and see your own address in the design first.
 
 Your photo
 Fixed template: place it and crop it yourself in another program.
@@ -77,7 +77,7 @@ Two covers and two styles. Editorial Ink: deep green ink, a gold rule, and your 
 **What is included**
 
 - The Builder program (a ZIP folder with a START-HERE page and the app). Open it in any modern browser. Nothing to install, no account, no internet needed after download. This offline copy never asks for a code.
-- The same builder online at https://thejoydigi.com/havenhostkit/realtor-book/, free to try, plus your personal access code by email to unlock downloads there.
+- The same builder online at https://thejoydigi.com/app/realtor-welcome-book/, free to try, plus your personal access code by email to unlock downloads there.
 - A one page Quick Start Guide PDF.
 - The book it makes, all 16 pages, US Letter 8.5 x 11: cover, a note from your agent, your home at a glance, what buyers will love, how we priced your home, the evidence we weighed, your marketing plan, getting your home ready, your selling timeline, from offer to closing, meet your agent, a track record you can check, what past clients say, what you can expect from me, ready when you are, and a back cover with your contact block.
 
@@ -131,7 +131,7 @@ A: Trying the builder online is free, and the code is how it knows you are a buy
 A: No. A template is one fixed file, the same for every buyer, and you fill in the blanks. Here the builder is free for anyone to open and try on our website, with your own address and details in the design before you buy. What you buy is your personal access code, which unlocks downloading your finished book from that builder, plus the downloadable offline builder to keep. Every book is built from the agent's own answers, photo, and numbers, so no two come out alike.
 
 **Q: Can I try it before I buy?**
-A: Yes. The online builder at https://thejoydigi.com/havenhostkit/realtor-book/ is public and free to try, every step, including the sample data and your own details. Only downloading your finished book asks for the access code that comes with this purchase.
+A: Yes. The online builder at https://thejoydigi.com/app/realtor-welcome-book/ is public and free to try, every step, including the sample data and your own details. Only downloading your finished book asks for the access code that comes with this purchase.
 
 ---
 

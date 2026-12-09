@@ -13,7 +13,7 @@ API = "https://api.github.com"
 REPO = "/repos/TheJoyDigi/thejoydigi"
 ALLOWED = ("api.github.com",)
 HOSTED = Path.home() / "workspace/goals/10-a-day-in-new-revenue/files/realtor-builder-launch/hosted"
-DEST = "public/havenhostkit/realtor-book"
+DEST = "public/app/realtor-welcome-book"
 BRANCH = "havenhostkit-realtor-book-hosted"
 
 def call(method, path, body=None, allow_error=False):
@@ -40,9 +40,9 @@ def call(method, path, body=None, allow_error=False):
 # 1. confirm repo and layout
 _, repo = call("GET", REPO)
 print("repo ok:", repo.get("full_name"))
-status, listing = call("GET", f"{REPO}/contents/public/havenhostkit/wedding-stationery?ref=main", allow_error=True)
+status, listing = call("GET", f"{REPO}/contents/public/app/wedding-stationery?ref=main", allow_error=True)
 if status != 200:
-    print("LAYOUT MISMATCH: public/havenhostkit/wedding-stationery not found on main", file=sys.stderr)
+    print("LAYOUT MISMATCH: public/app/wedding-stationery not found on main", file=sys.stderr)
     raise SystemExit(2)
 names = sorted(item["name"] for item in listing) if isinstance(listing, list) else []
 print("wedding-stationery on main contains gate-config.js:", "gate-config.js" in names)
@@ -101,7 +101,7 @@ if actual_dest != expected or outside:
 
 # 5. create the PR (do not merge)
 pr_body = (
-    "Hosted copy of the Realtor Book Builder at /havenhostkit/realtor-book/, "
+    "Hosted copy of the Realtor Book Builder at /app/realtor-welcome-book/, "
     "download gated by the same Supabase validate-code system as the Airbnb and wedding builders. "
     "The packaged ZIP is unchanged and gate-free. No other paths were touched."
 )

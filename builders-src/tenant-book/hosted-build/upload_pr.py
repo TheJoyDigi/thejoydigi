@@ -12,7 +12,7 @@ API = "https://api.github.com"
 REPO = "/repos/TheJoyDigi/thejoydigi"
 ALLOWED = ("api.github.com",)
 HOSTED = Path.home() / "workspace/goals/10-a-day-in-new-revenue/files/landlord-builder-launch/hosted"
-DEST = "public/havenhostkit/tenant-book"
+DEST = "public/app/tenant-welcome-packet"
 BRANCH = "havenhostkit-tenant-book-hosted"
 
 def call(method, path, body=None, allow_error=False):
@@ -40,7 +40,7 @@ def call(method, path, body=None, allow_error=False):
 # 1. Confirm repo and layout
 status, repo = call("GET", REPO)
 print("repo check:", status, repo.get("full_name"))
-status, ws = call("GET", f"{REPO}/contents/public/havenhostkit/wedding-stationery?ref=main")
+status, ws = call("GET", f"{REPO}/contents/public/app/wedding-stationery?ref=main")
 print("wedding-stationery on main:", status, len(ws) if isinstance(ws, list) else type(ws))
 if status != 200:
     print("Layout differs from expectations, stopping", file=sys.stderr)
@@ -96,7 +96,7 @@ print("tree matches hosted exactly: YES")
 
 # 5. Create PR (do not merge)
 pr_body = (
-    "Hosted copy of the Tenant Welcome Book Builder at /havenhostkit/tenant-book/, "
+    "Hosted copy of the Tenant Welcome Book Builder at /app/tenant-welcome-packet/, "
     "download gated by the same Supabase validate-code system as the Airbnb and wedding builders. "
     "Trying the builder is free through the finished book; only the final download asks for the personal access code emailed after purchase. "
     "Packaged ZIP unchanged and gate-free. No other paths touched."

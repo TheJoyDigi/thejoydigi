@@ -2,7 +2,7 @@
 
 Two listings for the HavenHostKit shop. Copy rules, same as the rest of the shop: no invented stats, no competitor numbers, no fake scarcity, every claim checked against what the delivered files actually do (see COMPLIANCE-CHECK.md), and no em dashes or en dashes anywhere. Titles and tags verified by tools/verify_copy.py.
 
-Update 2026-11-30: Listing 1 now follows the same code model as the Airbnb builder listings. The same builder also runs on our website at thejoydigi.com/havenhostkit/wedding-stationery/, free to try, and downloading a finished suite there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
+Update 2026-11-30: Listing 1 now follows the same code model as the Airbnb builder listings. The same builder also runs on our website at thejoydigi.com/app/wedding-stationery/, free to try, and downloading a finished suite there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
 
 ---
 

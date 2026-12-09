@@ -29,7 +29,7 @@ const sess = await send("Target.attachToTarget", { targetId: target.targetId, fl
 const S = (m, p) => send(m, p, sess.sessionId);
 
 await S("Page.enable", {}); await S("Runtime.enable", {}); await S("Network.enable", {});
-await S("Page.navigate", { url: "https://thejoydigi.com/havenhostkit/wedding-stationery/" });
+await S("Page.navigate", { url: "https://thejoydigi.com/app/wedding-stationery/" });
 await sleep(9000);
 const ev = async (expr) => { const r = await S("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }); return r.result ? r.result.value : undefined; };
 console.log("href:", await ev(`location.href`));

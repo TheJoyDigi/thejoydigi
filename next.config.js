@@ -19,6 +19,17 @@ const movedPosts = {
   "how-to-make-my-business-run-without-me": "value-created",
 };
 
+// Hosted builders moved from /havenhostkit/<slug> to /app/<slug> on
+// 2026-12-08 (owner decision: drop the havenhostkit directory entirely).
+// Old path -> new path (destination always carries the trailing slash).
+const builderMoves = {
+  "/havenhostkit/app": "/app/airbnb-welcome-book/",
+  "/havenhostkit/wedding-stationery": "/app/wedding-stationery/",
+  "/havenhostkit/realtor-book": "/app/realtor-welcome-book/",
+  "/havenhostkit/tenant-book": "/app/tenant-welcome-packet/",
+  "/havenhostkit/memorial-program": "/app/memorial-program/",
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // PostHog via a first-party path so ad blockers don't drop events; see src/lib/analytics.ts.
@@ -45,6 +56,23 @@ const nextConfig = {
         destination: `/blog/${publication}/${slug}`,
         permanent: true,
       })),
+      // Builder moves (2026-12-08): both slash forms of each old
+      // /havenhostkit path redirect permanently to the new /app URL
+      // (skipTrailingSlashRedirect is on, so the forms are distinct).
+      // The no-slash form of each NEW URL also redirects to its
+      // trailing-slash form: the builders load assets with relative
+      // paths, which only resolve correctly from the slash form.
+      ...Object.entries(builderMoves).flatMap(([oldPath, newPath]) => [
+        { source: oldPath, destination: newPath, permanent: true },
+        { source: `${oldPath}/`, destination: newPath, permanent: true },
+        { source: newPath.slice(0, -1), destination: newPath, permanent: true },
+      ]),
+      // Shared builder assets (gate, fonts, jspdf) moved with the builders.
+      {
+        source: "/havenhostkit/shared/:path*",
+        destination: "/app/shared/:path*",
+        permanent: true,
+      },
       ...removedPosts.map((slug) => ({ source: `/blog/${slug}`, destination: "/blog", permanent: true })),
     ];
   },
