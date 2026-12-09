@@ -6,7 +6,13 @@
    stored as a data URL in the same autosave state; "crop" is "portrait"
    for the cover photo and "square" for the memory photos).
    The builder ships no readings, poems, or religious text of its own.
-   Every word like that is the family's, typed or pasted by them. */
+   Every word like that is the family's, typed or pasted by them.
+   Picker/input kinds added 2026-12-08: "date" and "time" render
+   native pickers but store the same prose strings as before;
+   "tel"/"email"/"url"/"num"/"money"/"numfmt"/"select"/"state"/"zip"
+   are input-kind hints the renderer uses for keyboards, autofill and
+   formatting. "ac" is an autocomplete token.
+*/
 window.FIELDS = {
   "steps": [
     {
@@ -15,9 +21,9 @@ window.FIELDS = {
         { "key": "cover_photo", "label": "A favorite photo of them", "type": "photo", "crop": "portrait", "ph": [],
           "help": "Optional, and you can add it now or later. It is cropped here in your browser and never uploaded anywhere." },
         { "key": "full_name", "label": "Their full name", "ph": ["[Full Name]"], "required": true },
-        { "key": "birth_date", "label": "Born", "ph": ["[Birth Date]"],
+        { "key": "birth_date", "type": "date", "dateFormat": "plain", "label": "Born", "ph": ["[Birth Date]"],
           "help": "For example: April 12, 1941. A year alone is fine too." },
-        { "key": "passing_date", "label": "Passed away", "ph": ["[Passing Date]"],
+        { "key": "passing_date", "type": "date", "dateFormat": "plain", "label": "Passed away", "ph": ["[Passing Date]"],
           "help": "For example: November 3, 2026." },
         { "key": "cover_line", "label": "A line for the cover", "ph": ["[Cover Line]"],
           "help": "Optional. For example: Beloved mother, grandmother, and friend." }
@@ -26,9 +32,9 @@ window.FIELDS = {
     {
       "id": "service", "title": "The Service",
       "fields": [
-        { "key": "service_date", "label": "Service date", "ph": ["[Service Date]"],
+        { "key": "service_date", "type": "date", "dateFormat": "long", "label": "Service date", "ph": ["[Service Date]"],
           "help": "For example: Saturday, November 14, 2026." },
-        { "key": "service_time", "label": "Service time", "ph": ["[Service Time]"],
+        { "key": "service_time", "type": "time", "label": "Service time", "ph": ["[Service Time]"],
           "help": "For example: 11 in the morning." },
         { "key": "service_place", "label": "Where the service is held", "ph": ["[Service Place]"] },
         { "key": "service_address", "label": "Address of the service", "ph": ["[Service Address]"] },
