@@ -505,5 +505,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:52</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 55: Our PRs Doubled Every 45 Days: How Code Review Kept Up</title>
+<description>How Anthropic scaled code review as PRs doubled every 45 days, using Claude Approvals, outcome-based evals, and an outer quality loop.</description>
+<pubDate>Wed, 09 Dec 2026 09:53:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep55-our-prs-doubled-every-45-days.mp3" length="12733620" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep55-2026-12-09</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:13:15</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
