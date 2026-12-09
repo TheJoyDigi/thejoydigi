@@ -1,6 +1,7 @@
 /* Shared buyer access-code gate for the five hosted builders
-   (havenhostkit/app, wedding-stationery, realtor-book, tenant-book,
-   memorial-program). Consolidated 2026-12-07: this logic previously
+   (app/airbnb-welcome-book, app/wedding-stationery,
+   app/realtor-welcome-book, app/tenant-welcome-packet,
+   app/memorial-program). Consolidated 2026-12-07: this logic previously
    lived as five near-identical copies inside each builder's app.js,
    parameterized only by a per-builder config global, a localStorage
    key, and a product name. Now the logic lives ONCE here; each builder

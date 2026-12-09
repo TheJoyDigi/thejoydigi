@@ -8,9 +8,9 @@ from the hosted copy.
 
 ## What was hosted where
 
-- Hosted URL: https://thejoydigi.com/havenhostkit/wedding-stationery/
-- Repo: TheJoyDigi/thejoydigi, folder public/havenhostkit/wedding-stationery/
-  (sibling of the Airbnb app at public/havenhostkit/app/)
+- Hosted URL: https://thejoydigi.com/app/wedding-stationery/
+- Repo: TheJoyDigi/thejoydigi, folder public/app/wedding-stationery/
+  (sibling of the Airbnb app at public/app/airbnb-welcome-book/)
 - 25 files: the full wedding app, byte-identical to the packaged app
   except for the gate. Local source of the hosted copy:
   files/wedding-builder-launch/hosted/
@@ -31,7 +31,7 @@ from the hosted copy.
 - PR #308: https://github.com/TheJoyDigi/thejoydigi/pull/308
 - Branch havenhostkit-wedding-stationery-hosted, head SHA
   e0a1bd2c8e00eb7718308303cc28557c4a1e8ee4 (verified before merge: all
-  25 changed files confined to public/havenhostkit/wedding-stationery/)
+  25 changed files confined to public/app/wedding-stationery/)
 - Merged pinned to that head SHA. Merge commit:
   a6bc8d38f93e562ee3c9e9b1cd4cdb9d1216c2f1
 - Check note: GitGuardian flagged the PR, the same false positive as PR
@@ -42,7 +42,7 @@ from the hosted copy.
 ## Live verification (2026-11-30, after Vercel propagation)
 
 Passed:
-- https://www.thejoydigi.com/havenhostkit/wedding-stationery/ returns
+- https://www.thejoydigi.com/app/wedding-stationery/ returns
   HTTP 200 and serves the gate dialog markup and the gate-config.js
   script tag (the apex host 308-redirects to www first, as everywhere
   on this site).
@@ -99,7 +99,7 @@ link points at the Airbnb builder and it says "finished book". A
 wedding buyer would receive a working code with the wrong link and the
 wrong words. Before the live wedding listing leans on the emailed code,
 make buildCodeEmail product-aware (wedding orders get
-https://thejoydigi.com/havenhostkit/wedding-stationery/ and "finished
+https://thejoydigi.com/app/wedding-stationery/ and "finished
 suite" wording), extend the tests with a wedding receipt asserting the
 wedding URL, and redeploy poll-etsy-orders. Steps are written out in
 files/supabase-codes/WEDDING-CODE-WIRING.md. The manual issue-code

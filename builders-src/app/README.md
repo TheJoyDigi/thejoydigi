@@ -71,7 +71,7 @@ The same `client/` source ships in two builds. They differ ONLY in
 `gate-config.js` (plus, in the zip, two font preload hints removed from
 index.html because preloads throw console errors on file://):
 
-- **Hosted** (thejoydigi.com/havenhostkit/app): `gate-config.js` has
+- **Hosted** (thejoydigi.com/app/airbnb-welcome-book): `gate-config.js` has
   `enabled: true`. Trying the builder is free end to end; only the
   final book download asks for the buyer access code. Codes are stored
   as SHA-256 hashes in `app.js` (`ACCESS_CODE_HASHES`, one clearly
@@ -96,9 +96,9 @@ never drift apart in anything but the gate flag.
 
 ## Path to production
 
-1. Merge the PR that adds `client/` to `public/havenhostkit/app/` in
+1. Merge the PR that adds `client/` to `public/app/airbnb-welcome-book/` in
    TheJoyDigi/thejoydigi → Vercel auto-deploys →
-   live at `https://thejoydigi.com/havenhostkit/app/`. Cost: $0
+   live at `https://thejoydigi.com/app/airbnb-welcome-book/`. Cost: $0
    (existing Vercel site, static files).
 2. Etsy delivery: the listing's download file becomes a one-page PDF
    containing the app link plus a short "start here" note. Buyers open

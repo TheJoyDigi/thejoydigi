@@ -13,7 +13,7 @@ API = "https://api.github.com"
 REPO = "/repos/TheJoyDigi/thejoydigi"
 ALLOWED = ("api.github.com",)
 HOSTED = Path.home() / "workspace/goals/10-a-day-in-new-revenue/files/memorial-builder-launch/hosted"
-DEST = "public/havenhostkit/memorial-program"
+DEST = "public/app/memorial-program"
 BRANCH = "havenhostkit-memorial-program-hosted"
 
 def call(method, path, body=None, allow_404=False):
@@ -40,7 +40,7 @@ def call(method, path, body=None, allow_404=False):
 # 0. layout confirmation
 status, repo = call("GET", REPO)
 print("repo ok:", repo.get("full_name"), status)
-status, sib = call("GET", f"{REPO}/contents/public/havenhostkit/wedding-stationery?ref=main")
+status, sib = call("GET", f"{REPO}/contents/public/app/wedding-stationery?ref=main")
 names = sorted(x["name"] for x in sib) if isinstance(sib, list) else []
 print("wedding-stationery sibling on main:", status, names)
 if status != 200 or "gate-config.js" not in names:
@@ -101,12 +101,12 @@ if prs:
     print("PR already open:", pr["number"], pr["html_url"])
 else:
     body_text = (
-        "Hosted copy of the Memorial Program Builder at /havenhostkit/memorial-program/. "
+        "Hosted copy of the Memorial Program Builder at /app/memorial-program/. "
         "Trying the builder is free end to end, including the sample program; downloading the finished program "
         "is gated by the same Supabase validate-code system as the Airbnb and wedding builders "
         "(personal access code emailed to the buyer after purchase, unlock stored under this app's own key). "
         "The packaged ZIP (memorial-program-builder.zip) is unchanged and gate-free. "
-        "No paths outside public/havenhostkit/memorial-program/ were touched."
+        "No paths outside public/app/memorial-program/ were touched."
     )
     status, pr = call("POST", f"{REPO}/pulls", {
         "title": "HavenHostKit: hosted Memorial Program Builder with access-code gate",

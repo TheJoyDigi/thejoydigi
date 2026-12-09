@@ -12,7 +12,7 @@ API = "https://api.github.com"
 REPO = "/repos/TheJoyDigi/thejoydigi"
 ALLOWED = ("api.github.com",)
 HOSTED = Path.home() / "workspace/goals/10-a-day-in-new-revenue/files/wedding-builder-launch/hosted"
-DEST = "public/havenhostkit/wedding-stationery"
+DEST = "public/app/wedding-stationery"
 BRANCH = "havenhostkit-wedding-stationery-hosted"
 
 def call(method, path, body=None):

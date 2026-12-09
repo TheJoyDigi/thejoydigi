@@ -31,7 +31,7 @@ Create the hosted copy at:
    supabaseUrl "https://qfzbfuvjskwqttodongu.supabase.co", and the real
    anon key copied from DEPLOYED.md (it is public-safe; it already ships
    in the live Airbnb app). Adjust the header comment so it describes
-   THIS app: hosted copy at thejoydigi.com/havenhostkit/wedding-stationery/
+   THIS app: hosted copy at thejoydigi.com/app/wedding-stationery/
    is gated; the packaged ZIP copy stays gate-free. Name the config
    object window.WSB_GATE so it can never collide with the Airbnb app.
 3. Port the gate into the hosted copy only:
@@ -85,26 +85,26 @@ python3 ~/workspace/custom-connectors/custom.legacy-github/bin/gh_api.py METHOD 
 (It attaches the credential itself. Never print or save any token.)
 
 1. GET /repos/TheJoyDigi/thejoydigi to confirm access, and
-   GET /repos/TheJoyDigi/thejoydigi/contents/public/havenhostkit/app on
+   GET /repos/TheJoyDigi/thejoydigi/contents/public/app/airbnb-welcome-book on
    main to confirm the repo layout (the Airbnb app lives there). The
    wedding app goes in the sibling folder:
-   public/havenhostkit/wedding-stationery/
+   public/app/wedding-stationery/
    If that layout is NOT what the repo shows, stop and report what you
    found instead of inventing a path.
 2. GET /repos/TheJoyDigi/thejoydigi/git/ref/heads/main for the base SHA.
    Create branch havenhostkit-wedding-stationery-hosted from it.
 3. Upload EVERY file from hosted/ to
-   public/havenhostkit/wedding-stationery/<relative path> on that branch
+   public/app/wedding-stationery/<relative path> on that branch
    via the Contents API (PUT contents; base64 content; binary files like
    TTFs and jspdf included, byte-exact). One commit per file is fine.
    After uploading, GET the branch tree (git/trees with recursive=1) and
    confirm the wedding-stationery file list matches hosted/ exactly and
-   that NO file outside public/havenhostkit/wedding-stationery/ was
+   that NO file outside public/app/wedding-stationery/ was
    touched.
 4. Create the PR: base main, head havenhostkit-wedding-stationery-hosted,
    title "HavenHostKit: hosted Wedding Stationery Builder with access-code gate",
    body summarizing: hosted copy of the wedding stationery builder at
-   /havenhostkit/wedding-stationery/, download gated by the same Supabase
+   /app/wedding-stationery/, download gated by the same Supabase
    validate-code system as the Airbnb builder, packaged ZIP unchanged
    and gate-free, no other paths touched.
 5. DO NOT MERGE. Report the PR number, PR URL, and the head SHA (the

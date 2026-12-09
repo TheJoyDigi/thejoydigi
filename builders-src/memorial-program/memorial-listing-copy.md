@@ -2,7 +2,7 @@
 
 Two listings for the HavenHostKit shop. Copy rules, same as the rest of the shop: no invented stats, no competitor numbers, no fake scarcity, every claim checked against what the delivered files actually do (see COMPLIANCE-CHECK.md), and no em dashes or en dashes anywhere. The tone is gentle throughout: this product serves families in a hard week, so nothing here hurries, pushes, or hypes. Titles and tags verified by tools/verify_copy.py.
 
-Update: Listing 1 now follows the same code model as the other builder listings in this shop. The same builder also runs on our website at https://thejoydigi.com/havenhostkit/memorial-program/, free to try, and downloading a finished program there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
+Update: Listing 1 now follows the same code model as the other builder listings in this shop. The same builder also runs on our website at https://thejoydigi.com/app/memorial-program/, free to try, and downloading a finished program there asks for the buyer's personal access code, which is assigned to their order and emailed to the email address on their Etsy account within a few minutes of purchase. The ZIP in the Etsy download is never gated and never asks for a code. This updated copy goes onto the live Etsy listing only after the hosted version is verified live. Listing 2 is unchanged: the fill-in PDF has no builder and no access code.
 
 ---
 
@@ -18,7 +18,7 @@ memorial program, funeral program, celebration of life, funeral program pdf, mem
 
 ### Description
 TRY THE BUILDER FREE BEFORE YOU BUY
-https://thejoydigi.com/havenhostkit/memorial-program/
+https://thejoydigi.com/app/memorial-program/
 
 We are sorry for your loss. The Memorial Program Builder is a small program you download once and keep. It runs in your web browser, asks you a few gentle questions, and builds a finished 12 page memorial service program you can print at home or at any copy shop.
 

@@ -26,7 +26,7 @@ class WS {
 }
 const { deriveCode } = await import("../../supabase-codes/scripts/generate-pool.mjs");
 
-const SITE = "https://thejoydigi.com/havenhostkit/wedding-stationery/";
+const SITE = "https://thejoydigi.com/app/wedding-stationery/";
 const DL = process.argv[2];
 const CHROME = "/home/hatch/workspace/.tmp/cft/chrome-headless-shell-linux64/chrome-headless-shell";
 const PORT = 9341;

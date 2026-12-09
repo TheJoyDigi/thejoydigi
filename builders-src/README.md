@@ -8,22 +8,24 @@ place: here, beside the live build it produces.
 
 | Builder | Source (this folder) | Live build (deployed) |
 |---|---|---|
-| Airbnb Welcome Book Builder | `builders-src/app/` | `public/havenhostkit/app/` |
-| Wedding Stationery Builder | `builders-src/wedding-stationery/` | `public/havenhostkit/wedding-stationery/` |
-| Realtor Book Builder | `builders-src/realtor-book/` | `public/havenhostkit/realtor-book/` |
-| Tenant Welcome Book Builder | `builders-src/tenant-book/` | `public/havenhostkit/tenant-book/` |
-| Memorial Program Builder | `builders-src/memorial-program/` | `public/havenhostkit/memorial-program/` |
+| Airbnb Welcome Book Builder | `builders-src/app/` | `public/app/airbnb-welcome-book/` |
+| Wedding Stationery Builder | `builders-src/wedding-stationery/` | `public/app/wedding-stationery/` |
+| Realtor Book Builder | `builders-src/realtor-book/` | `public/app/realtor-welcome-book/` |
+| Tenant Welcome Book Builder | `builders-src/tenant-book/` | `public/app/tenant-welcome-packet/` |
+| Memorial Program Builder | `builders-src/memorial-program/` | `public/app/memorial-program/` |
 | Wedding Day-Of Binder Builder | `builders-src/wedding-binder/` | not hosted (ZIP-only product) |
 
 - `builders-src/` is the canonical SOURCE: the app projects, the
   offline-package sources (`package-src/`), hosted-build tooling, and
   each launch's notes and listing copy.
-- `public/havenhostkit/<slug>/` is the canonical LIVE BUILD: what
-  Vercel serves at thejoydigi.com. Fixes to live behavior are made
+- `public/app/<slug>/` is the canonical LIVE BUILD: what
+  Vercel serves at thejoydigi.com. (Moved from `public/havenhostkit/`
+  on 2026-12-08; the old URLs redirect permanently.) Fixes to live
+  behavior are made
   there (as they have been since launch) and should be mirrored back
   into the source here in the same piece of work.
 - The shared frontend stack (gate script, fonts, jsPDF) lives in
-  `public/havenhostkit/shared/` and belongs to the live builds; see
+  `public/app/shared/` and belongs to the live builds; see
   that folder's gate.js header.
 
 ## Two reconciliation notes
