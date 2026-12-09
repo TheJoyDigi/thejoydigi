@@ -59,13 +59,14 @@ const nextConfig = {
       // Builder moves (2026-12-08): both slash forms of each old
       // /havenhostkit path redirect permanently to the new /app URL
       // (skipTrailingSlashRedirect is on, so the forms are distinct).
-      // The no-slash form of each NEW URL also redirects to its
-      // trailing-slash form: the builders load assets with relative
-      // paths, which only resolve correctly from the slash form.
+      // The new URLs serve at BOTH slash forms directly: the builders
+      // reference all assets with root-absolute /app/... paths, so
+      // relative-path resolution no longer depends on the trailing
+      // slash. (A no-slash -> slash redirect here would loop: Next.js
+      // matches redirect sources ignoring the trailing slash.)
       ...Object.entries(builderMoves).flatMap(([oldPath, newPath]) => [
         { source: oldPath, destination: newPath, permanent: true },
         { source: `${oldPath}/`, destination: newPath, permanent: true },
-        { source: newPath.slice(0, -1), destination: newPath, permanent: true },
       ]),
       // Shared builder assets (gate, fonts, jspdf) moved with the builders.
       {
