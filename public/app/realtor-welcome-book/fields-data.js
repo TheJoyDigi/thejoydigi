@@ -5,7 +5,13 @@
    line, becomes a bullet list), "check" (a tick box stored as "1"),
    "choice" (pick one of several ready-written paragraphs), and
    "photo" (an image upload, cropped to a square in the browser and
-   stored as a data URL in the same autosave state). */
+   stored as a data URL in the same autosave state).
+   Picker/input kinds added 2026-12-08: "date" and "time" render
+   native pickers but store the same prose strings as before;
+   "tel"/"email"/"url"/"num"/"money"/"numfmt"/"select"/"state"/"zip"
+   are input-kind hints the renderer uses for keyboards, autofill and
+   formatting. "ac" is an autocomplete token.
+*/
 window.FIELDS = {
   "steps": [
     {
@@ -13,31 +19,31 @@ window.FIELDS = {
       "fields": [
         { "key": "agent_photo", "label": "Your photo", "type": "photo", "ph": [],
           "help": "Optional. A headshot for your cover and your Meet Your Agent page. It is cropped to a square here in your browser and never uploaded anywhere." },
-        { "key": "agent_name", "label": "Your name", "ph": ["[Agent Name]"], "required": true },
+        { "key": "agent_name", "ac": "name", "label": "Your name", "ph": ["[Agent Name]"], "required": true },
         { "key": "brokerage", "label": "Brokerage", "ph": ["[Brokerage]"], "required": true },
-        { "key": "agent_phone", "label": "Phone", "ph": ["[Agent Phone]"], "required": true },
-        { "key": "agent_email", "label": "Email", "ph": ["[Agent Email]"], "required": true },
+        { "key": "agent_phone", "type": "tel", "label": "Phone", "ph": ["[Agent Phone]"], "required": true },
+        { "key": "agent_email", "type": "email", "label": "Email", "ph": ["[Agent Email]"], "required": true },
         { "key": "license_line", "label": "License line", "ph": ["[License Line]"],
           "help": "Printed exactly as you type it, exactly as your brokerage requires." },
         { "key": "service_area", "label": "Where you work", "ph": ["[Service Area]"],
           "help": "The towns or neighborhoods you serve." },
-        { "key": "agent_website", "label": "Website", "ph": ["[Agent Website]"] }
+        { "key": "agent_website", "type": "url", "label": "Website", "ph": ["[Agent Website]"] }
       ]
     },
     {
       "id": "property", "title": "The Property",
       "fields": [
-        { "key": "property_address", "label": "Street address", "ph": ["[Property Address]"], "required": true,
+        { "key": "property_address", "ac": "street-address", "label": "Street address", "ph": ["[Property Address]"], "required": true,
           "help": "Goes on the cover, big and proud." },
-        { "key": "property_city", "label": "City", "ph": ["[City]"], "required": true },
-        { "key": "property_state", "label": "State", "ph": ["[State]"] },
-        { "key": "property_zip", "label": "ZIP code", "ph": ["[ZIP]"] },
-        { "key": "beds", "label": "Bedrooms", "ph": ["[Beds]"] },
-        { "key": "baths", "label": "Bathrooms", "ph": ["[Baths]"] },
-        { "key": "sqft", "label": "Living space (sq ft)", "ph": ["[Square Feet]"] },
+        { "key": "property_city", "ac": "address-level2", "label": "City", "ph": ["[City]"], "required": true },
+        { "key": "property_state", "type": "state", "label": "State", "ph": ["[State]"] },
+        { "key": "property_zip", "type": "zip", "label": "ZIP code", "ph": ["[ZIP]"] },
+        { "key": "beds", "type": "num", "min": 0, "max": 30, "label": "Bedrooms", "ph": ["[Beds]"] },
+        { "key": "baths", "type": "num", "min": 0, "max": 30, "step": 0.5, "label": "Bathrooms", "ph": ["[Baths]"] },
+        { "key": "sqft", "type": "numfmt", "label": "Living space (sq ft)", "ph": ["[Square Feet]"] },
         { "key": "lot_size", "label": "Lot size", "ph": ["[Lot Size]"] },
-        { "key": "year_built", "label": "Year built", "ph": ["[Year Built]"] },
-        { "key": "property_type", "label": "Home type", "ph": ["[Property Type]"], "default": "single-family home",
+        { "key": "year_built", "type": "num", "min": 1600, "max": 2100, "label": "Year built", "ph": ["[Year Built]"] },
+        { "key": "property_type", "type": "select", "options": ["single-family home","condo","townhouse","duplex","multi-family home","manufactured home","land / lot"], "label": "Home type", "ph": ["[Property Type]"], "default": "single-family home",
           "help": "For example: single-family home, townhome, condo." },
         { "key": "features", "label": "Headline features", "type": "lines", "ph": [], "rows": 6,
           "help": "One feature per line. These become the standout features page, word for word." }
@@ -46,7 +52,7 @@ window.FIELDS = {
     {
       "id": "pricing", "title": "The Pricing Story",
       "fields": [
-        { "key": "list_price", "label": "List price", "ph": ["[List Price]"], "required": true,
+        { "key": "list_price", "type": "money", "label": "List price", "ph": ["[List Price]"], "required": true,
           "help": "As it will appear on the listing, for example $685,000." },
         { "key": "pricing_strategy", "label": "Pricing strategy", "type": "choice", "ph": ["[Pricing Strategy]"],
           "help": "Pick the approach that fits this home. The paragraph prints word for word.",
@@ -103,10 +109,10 @@ window.FIELDS = {
       "fields": [
         { "key": "bio", "label": "Your bio", "type": "area", "rows": 5, "ph": ["[Agent Bio]"],
           "help": "A short paragraph in your own voice. Background, approach, why sellers choose you." },
-        { "key": "stat_homes_sold", "label": "Homes sold (career)", "ph": ["[Homes Sold]"],
+        { "key": "stat_homes_sold", "type": "num", "min": 0, "label": "Homes sold (career)", "ph": ["[Homes Sold]"],
           "help": "Your own numbers, printed exactly as you enter them." },
         { "key": "stat_volume", "label": "Career sales volume", "ph": ["[Sales Volume]"] },
-        { "key": "stat_years", "label": "Years in real estate", "ph": ["[Years in Business]"] },
+        { "key": "stat_years", "type": "num", "min": 0, "max": 80, "label": "Years in real estate", "ph": ["[Years in Business]"] },
         { "key": "stat_dom", "label": "Average days on market, your listings", "ph": ["[Average Days on Market]"] },
         { "key": "stat_ratio", "label": "Average sale price to list price", "ph": ["[List to Sale Ratio]"] },
         { "key": "testimonial_1", "label": "Testimonial 1", "type": "area", "rows": 3, "ph": ["[Testimonial 1]"],
