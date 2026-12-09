@@ -66,6 +66,65 @@
   let pvPage = "cover";
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- picker helpers: stored prose <-> native picker values ---------- */
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const WDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function stripSample(s){ return String(s||"").replace(/\s*\((?:SAMPLE|sample)\)\s*/g," ").trim(); }
+  // "Saturday, June 12, 2027" | "June 12, 2027" | "2027-06-12" -> "2027-06-12" or ""
+  function parseDateVal(s){
+    s = stripSample(s); if(!s) return "";
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return m[1]+"-"+m[2]+"-"+m[3];
+    m = s.replace(/^[A-Za-z]+,\s*/,"").match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+    if(!m) return "";
+    const mo = MONTHS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase());
+    if(mo<0) return "";
+    return m[3]+"-"+String(mo+1).padStart(2,"0")+"-"+String(+m[2]).padStart(2,"0");
+  }
+  function fmtDateVal(iso, style){
+    const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return "";
+    const d = new Date(+m[1], +m[2]-1, +m[3]);
+    const base = MONTHS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+    return style==="long" ? WDAYS[d.getDay()]+", "+base : base;
+  }
+  // "4:00 PM" | "4 PM" | "4pm" | "16:00" -> "16:00" or ""
+  function parseTimeVal(s){
+    s = stripSample(s); if(!s) return "";
+    let m = s.match(/^(\d{1,2}):(\d{2})\s*([AaPp])\.?[Mm]\.?$/);
+    if(m){ let h=+m[1]%12; if(/p/i.test(m[3])) h+=12; return String(h).padStart(2,"0")+":"+m[2]; }
+    m = s.match(/^(\d{1,2})\s*([AaPp])\.?[Mm]\.?$/);
+    if(m){ let h=+m[1]%12; if(/p/i.test(m[2])) h+=12; return String(h).padStart(2,"0")+":00"; }
+    m = s.match(/^(\d{1,2}):(\d{2})$/);
+    if(m) return String(+m[1]).padStart(2,"0")+":"+m[2];
+    return "";
+  }
+  function fmtTimeVal(v){
+    const m = String(v||"").match(/^(\d{1,2}):(\d{2})/); if(!m) return "";
+    let h=+m[1]; const ap = h>=12 ? "PM":"AM"; h = h%12 || 12;
+    return h+":"+m[2]+" "+ap;
+  }
+  function groupNum(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  // money: "685000" | "$685,000" | "685000.50" -> "$685,000" / "$685,000.50"; no digits -> keep raw
+  function fmtMoneyVal(s){
+    const m = String(s||"").replace(/,/g,"").match(/\d+(?:\.\d{1,2})?/);
+    if(!m) return s;
+    const parts = m[0].split(".");
+    return "$"+groupNum(+parts[0])+(parts[1] && +parts[1] ? "."+parts[1].padEnd(2,"0") : "");
+  }
+  function fmtNumVal(s){
+    const m = String(s||"").replace(/,/g,"").match(/\d+(?:\.\d+)?/);
+    if(!m) return s;
+    const parts = m[0].split(".");
+    return groupNum(+parts[0])+(parts[1] ? "."+parts[1] : "");
+  }
+  const US_STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+  function stateAbbr(s){
+    s = stripSample(s); if(!s) return "";
+    const up = s.toUpperCase();
+    for(const [a,n] of US_STATES){ if(a===up || n.toUpperCase()===up) return a; }
+    return "";
+  }
+
   const val = (key, fallback) => values[key] ? esc(values[key]) : '<span class="val">' + esc(fallback) + "</span>";
   const themeOf = (id) => H.THEMES.find((t) => t.id === id) || H.THEMES[0];
 
@@ -195,16 +254,57 @@
 
   // ---- form steps ----
   function fieldEl(f) {
+    const head = '<span class="field-label">' + esc(f.label) + (f.required ? ' <span class="req">Needed</span>' : "") + "</span>" +
+      (f.help ? '<span class="field-help">' + esc(f.help) + "</span>" : "");
     const wrap = document.createElement("label");
     wrap.className = "field";
-    wrap.innerHTML = '<span class="field-label">' + esc(f.label) + (f.required ? ' <span class="req">Needed</span>' : "") + "</span>" +
-      (f.help ? '<span class="field-help">' + esc(f.help) + "</span>" : "") +
-      '<span class="input-wrap"><input id="in-' + f.key + '" data-key="' + f.key + '" type="text" autocomplete="off" value="' +
-      esc(values[f.key]) + '"><span class="ok"></span></span>';
+    if (f.type === "select" || f.type === "state") {
+      const cur = String(values[f.key] == null ? "" : values[f.key]);
+      const sel = f.type === "state" ? stateAbbr(cur) : cur;
+      let opts = f.type === "state" ? US_STATES.map((s) => [s[0], s[0] + " — " + s[1]]) : (f.options || []).map((o) => [o, o]);
+      let html = "", selVal = sel;
+      if (!cur.trim()) html += '<option value="" selected>Choose one</option>';
+      if (cur.trim() && !opts.some((o) => o[0] === sel)) { selVal = cur; opts = opts.concat([[cur, cur]]); }
+      for (const o of opts) html += '<option value="' + esc(o[0]) + '"' + (cur.trim() && o[0] === selVal ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+      wrap.innerHTML = head + '<span class="input-wrap sel"><select id="in-' + f.key + '" data-key="' + f.key + '">' + html + "</select></span>";
+      const siw = wrap.querySelector(".input-wrap"), sinp = wrap.querySelector("select");
+      const smark = () => siw.classList.toggle("filled", !!String(sinp.value).trim());
+      smark();
+      sinp.addEventListener("change", () => { values[f.key] = sinp.value; sinp.classList.remove("missing"); smark(); save(); schedulePreview(); });
+      return wrap;
+    }
+    const rawVal = values[f.key];
+    const pv = f.type === "date" ? parseDateVal(rawVal) : f.type === "time" ? parseTimeVal(rawVal) : "";
+    const picker = (f.type === "date" || f.type === "time") && (!String(rawVal || "").trim() || !!pv);
+    let itype = "text", ival = esc(rawVal), iattrs = ' autocomplete="' + esc(f.ac || "off") + '"';
+    if (picker) { itype = f.type; ival = esc(pv); iattrs = ' autocomplete="off"'; }
+    else if (f.type === "tel" || f.type === "email") { itype = f.type; iattrs = ' autocomplete="' + f.type + '" inputmode="' + f.type + '"'; }
+    else if (f.type === "url") { itype = "url"; iattrs = ' autocomplete="url" inputmode="url"'; }
+    else if (f.type === "num") {
+      itype = "number";
+      iattrs = ' autocomplete="off"' + (f.min != null ? ' min="' + f.min + '"' : "") + (f.max != null ? ' max="' + f.max + '"' : "") +
+        (f.step != null ? ' step="' + f.step + '"' : "") + ' inputmode="' + ((f.step && f.step % 1) ? "decimal" : "numeric") + '"';
+    }
+    else if (f.type === "money") iattrs = ' autocomplete="off" inputmode="decimal"';
+    else if (f.type === "zip") iattrs = ' autocomplete="postal-code" inputmode="numeric"';
+    wrap.innerHTML = head +
+      '<span class="input-wrap"><input id="in-' + f.key + '" data-key="' + f.key + '" type="' + itype + '"' + iattrs + ' value="' +
+      ival + '"><span class="ok"></span></span>';
     const iw = wrap.querySelector(".input-wrap"), inp = wrap.querySelector("input");
     const mark = () => iw.classList.toggle("filled", !!String(inp.value).trim());
     mark();
-    inp.addEventListener("input", () => { values[f.key] = inp.value; inp.classList.remove("missing"); mark(); save(); schedulePreview(); });
+    const onVal = () => {
+      values[f.key] = picker ? (inp.value ? (f.type === "date" ? fmtDateVal(inp.value, f.dateFormat) : fmtTimeVal(inp.value)) : "") : inp.value;
+      inp.classList.remove("missing"); mark(); save(); schedulePreview();
+    };
+    inp.addEventListener("input", onVal);
+    if (picker) inp.addEventListener("change", onVal);
+    if (f.type === "money" || f.type === "numfmt") inp.addEventListener("blur", () => {
+      const n = f.type === "money" ? fmtMoneyVal(inp.value) : fmtNumVal(inp.value);
+      values[f.key] = n;
+      if (n !== inp.value) inp.value = n;
+      mark(); save();
+    });
     return wrap;
   }
   function header(scr, m) {
