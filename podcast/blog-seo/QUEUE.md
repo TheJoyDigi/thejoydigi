@@ -91,7 +91,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    slice is worth less than the first, so willingness to pay falls with each
    extra unit. Build tiers and bundles around that drop instead of cutting
    blindly; when a discount costs more than it wins. Siblings: Ch 16, Ch 4.
-3. Should I Sell to a Different Market to Charge More? (Ch 23) — slug: sell-to-a-different-market-to-charge-more
+3. Should I Sell to a Different Market to Charge More? (Ch 23) — slug: sell-to-a-different-market-to-charge-more **Published 2026-12-09**
+   (https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more).
    Target query: how to charge more for the same product different customers.
    The same fish sells for three shells in one village and eight in another.
    Three questions to find where the same offer is already worth more: who
@@ -192,5 +193,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-11-15: https://www.thejoydigi.com/blog/value-created/how-do-i-build-a-personal-system-for-creating-value (Ch 31) — Ring 3 #6 (systems, leverage, and compounding). Ring 3 complete.
 - 2026-12-07: https://www.thejoydigi.com/blog/value-created/is-my-price-too-low (Ch 23) — Ring 4 #1 (The Exchange). Ring 4 opens.
 - 2026-12-08: https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts (Ch 2) — Ring 4 #2 (The Exchange).
+- 2026-12-09: https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more (Ch 23) — Ring 4 #3 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
