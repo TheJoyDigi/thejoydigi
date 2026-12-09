@@ -8,7 +8,13 @@
    line), "check" (a tick box stored as "1"), "choice" (pick one of
    several ready-written paragraphs), and "photo" (an image upload,
    cropped in the browser and stored as a data URL in the same
-   autosave state). */
+   autosave state).
+   Picker/input kinds added 2026-12-08: "date" and "time" render
+   native pickers but store the same prose strings as before;
+   "tel"/"email"/"url"/"num"/"money"/"numfmt"/"select"/"state"/"zip"
+   are input-kind hints the renderer uses for keyboards, autofill and
+   formatting. "ac" is an autocomplete token.
+*/
 window.FIELDS = {
   "steps": [
     {
@@ -19,7 +25,7 @@ window.FIELDS = {
         { "key": "partner_one", "label": "First partner's name", "ph": ["[Partner One]"], "required": true,
           "help": "Exactly as it should print, everywhere in the suite." },
         { "key": "partner_two", "label": "Second partner's name", "ph": ["[Partner Two]"], "required": true },
-        { "key": "wedding_date", "label": "Wedding date", "ph": ["[Wedding Date]"], "required": true,
+        { "key": "wedding_date", "type": "date", "dateFormat": "long", "label": "Wedding date", "ph": ["[Wedding Date]"], "required": true,
           "help": "Write it the pretty way, for example: Saturday, June 12, 2027." },
         { "key": "welcome_line", "label": "Welcome line", "ph": ["[Welcome Line]"], "default": "Welcome to our wedding",
           "help": "The line at the top of the welcome sign. Keep ours or write your own." }
@@ -32,7 +38,7 @@ window.FIELDS = {
           "help": "Goes on the welcome sign and the ceremony program." },
         { "key": "venue_city", "label": "Town or city", "ph": ["[Venue City]"],
           "help": "For example: Napa, California." },
-        { "key": "ceremony_time", "label": "Ceremony time", "ph": ["[Ceremony Time]"],
+        { "key": "ceremony_time", "type": "time", "label": "Ceremony time", "ph": ["[Ceremony Time]"],
           "help": "For example: four in the afternoon." },
         { "key": "reception_note", "label": "After the ceremony", "ph": ["[Reception Note]"],
           "help": "One line for the program, for example: Cocktails, dinner and dancing follow in the barn." }
