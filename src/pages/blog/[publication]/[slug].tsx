@@ -39,8 +39,8 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
       >
         <ReadingProgress targetId="post-body" />
         <header className="b-head">
-          <Link href="/blog" className="b-back">
-            ← All articles
+          <Link href={`/blog/${post.publication}`} className="b-back">
+            ← All articles in {publication ? publication.name : "this publication"}
           </Link>
           {isOcPack ? <OcPackMasthead category={post.category} /> : null}
           <p className={isOcPack ? "b-kicker b-kicker--ocp" : "b-kicker"}>

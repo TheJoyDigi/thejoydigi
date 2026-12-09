@@ -45,7 +45,7 @@ export const PUBLICATIONS: Publication[] = [
     description:
       "Practical answers for Orange County pet parents: places, care, and the everyday craft of a good life with a dog.",
     lane: "Orange County pet parents",
-    launched: false,
+    launched: true,
   },
   {
     slug: "anthropic-blogcast",
