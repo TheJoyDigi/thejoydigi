@@ -27,6 +27,7 @@ export default function BlogIndex({
   publishedInTrail,
 }: BlogIndexProps) {
   const [lead, ...rest] = posts;
+  const launched = PUBLICATIONS.filter((p) => p.launched);
   const upcoming = PUBLICATIONS.filter((p) => !p.launched);
 
   return (
@@ -166,10 +167,16 @@ export default function BlogIndex({
           <section className="b-section" aria-label="Publications">
             <span className="xp-label">Publications</span>
             <p className="b-pubs">
-              <Link href="/blog/value-created" className="b-inline-link">
-                Value, Created
-              </Link>{" "}
-              is publishing now.{" "}
+              {launched.map((p, i) => (
+                <span key={p.slug}>
+                  {i > 0 ? " and " : null}
+                  <Link href={`/blog/${p.slug}`} className="b-inline-link">
+                    {p.name}
+                  </Link>
+                </span>
+              ))}{" "}
+              {launched.length === 1 ? "is" : "are"} publishing now, each in
+              its own section.{" "}
               {upcoming.map((p) => p.name).join(", ")} are on the way, each
               opening when its first articles are ready.
             </p>

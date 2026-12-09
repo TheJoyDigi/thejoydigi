@@ -1,5 +1,11 @@
 import { BlogPostSEO, DefaultSEO } from "@/components/seo";
-import { SiteFrame } from "@/components/marketing/site-chrome";
+import { SiteFooter } from "@/components/marketing/site-chrome";
+import { fontVars } from "@/components/marketing/fonts";
+import BlogHeader from "@/components/blog/blog-header";
+import {
+  DEFAULT_PUBLICATION,
+  getPublication,
+} from "@/lib/publications";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 
@@ -19,9 +25,20 @@ type BlogLayoutProps = {
     title: string;
     description: string;
   };
+  /**
+   * Publication whose brand leads the page header. Post pages take it from
+   * postData; section pages pass their own slug. Defaults to the default
+   * publication (the /blog hub is the Value, Created field guide).
+   */
+  publication?: string;
 };
 
-const BlogLayout: React.FC<BlogLayoutProps> = ({ children, postData, seo }) => {
+const BlogLayout: React.FC<BlogLayoutProps> = ({
+  children,
+  postData,
+  seo,
+  publication: publicationSlug,
+}) => {
   const router = useRouter();
   const [currentPostData, setCurrentPostData] = useState(postData);
 
@@ -52,7 +69,19 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({ children, postData, seo }) => {
           }
         />
       )}
-      <SiteFrame>{children}</SiteFrame>
+      <div
+        className={`${fontVars} min-h-screen bg-[#FDF6EC] text-[#1B140D] [font-family:var(--font-body),system-ui,sans-serif]`}
+      >
+        <BlogHeader
+          publication={
+            getPublication(
+              publicationSlug || postData?.publication || DEFAULT_PUBLICATION
+            ) ?? getPublication(DEFAULT_PUBLICATION)!
+          }
+        />
+        <main>{children}</main>
+        <SiteFooter />
+      </div>
     </>
   );
 };

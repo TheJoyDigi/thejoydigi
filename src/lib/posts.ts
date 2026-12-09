@@ -212,8 +212,11 @@ export function getPostSlugFromPath(path: string): string {
 }
 
 /**
- * Related reading: same publication + category first, then same publication,
- * then everything else; newest first within each tier.
+ * Related reading stays inside the reader's own publication whenever that
+ * publication has other posts: same publication + category first, then same
+ * publication. Only a publication with no other posts falls back to the
+ * wider blog, so a section never borrows another publication's articles
+ * while it has reading of its own.
  */
 export async function getRelatedPosts(
   current: PostSummary,
@@ -230,5 +233,9 @@ export async function getRelatedPosts(
     if (post.publication === current.publication) return 1;
     return 2;
   };
-  return others.sort((a, b) => tier(a) - tier(b)).slice(0, limit);
+  const samePublication = others.filter(
+    (post) => post.publication === current.publication
+  );
+  const pool = samePublication.length ? samePublication : others;
+  return pool.sort((a, b) => tier(a) - tier(b)).slice(0, limit);
 }
