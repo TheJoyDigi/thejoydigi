@@ -8,7 +8,13 @@
    Legal line: this book is a communication product. Anything that
    sounds like a lease term (rent, late fees, notice periods, deposit
    timelines) is a free-text field that prints exactly as the landlord
-   typed it. Steps carrying those fields show the LEGAL_NOTE below. */
+   typed it. Steps carrying those fields show the LEGAL_NOTE below.
+   Picker/input kinds added 2026-12-08: "date" and "time" render
+   native pickers but store the same prose strings as before;
+   "tel"/"email"/"url"/"num"/"money"/"numfmt"/"select"/"state"/"zip"
+   are input-kind hints the renderer uses for keyboards, autofill and
+   formatting. "ac" is an autocomplete token.
+*/
 window.LEGAL_NOTE = "Your words print exactly as written. Check your local rules and your lease.";
 window.FIELDS = {
   "steps": [
@@ -17,12 +23,12 @@ window.FIELDS = {
       "fields": [
         { "key": "property_photo", "label": "A photo of the home", "type": "photo", "ph": [],
           "help": "Optional. A photo of the building or the front door. It is cropped to a wide frame here in your browser and never uploaded anywhere." },
-        { "key": "landlord_name", "label": "Your name", "ph": ["[Landlord Name]"], "required": true,
+        { "key": "landlord_name", "ac": "name", "label": "Your name", "ph": ["[Landlord Name]"], "required": true,
           "help": "Or your business name, if tenants know you by that." },
         { "key": "mgmt_company", "label": "Management company", "ph": ["[Management Company]"],
           "help": "Optional. If a manager or company runs the property day to day." },
-        { "key": "landlord_phone", "label": "Phone", "ph": ["[Landlord Phone]"], "required": true },
-        { "key": "landlord_email", "label": "Email", "ph": ["[Landlord Email]"], "required": true },
+        { "key": "landlord_phone", "type": "tel", "label": "Phone", "ph": ["[Landlord Phone]"], "required": true },
+        { "key": "landlord_email", "type": "email", "label": "Email", "ph": ["[Landlord Email]"], "required": true },
         { "key": "landlord_mailing", "label": "Mailing address", "ph": ["[Landlord Mailing Address]"],
           "help": "Optional. Where tenants can send letters or formal notices, if that is different from the property." },
         { "key": "office_hours", "label": "Best times to reach you", "ph": ["[Office Hours]"],
@@ -32,19 +38,19 @@ window.FIELDS = {
     {
       "id": "property", "title": "The Property",
       "fields": [
-        { "key": "property_address", "label": "Street address", "ph": ["[Property Address]"], "required": true,
+        { "key": "property_address", "ac": "street-address", "label": "Street address", "ph": ["[Property Address]"], "required": true,
           "help": "Goes on the cover, big and proud." },
         { "key": "property_unit", "label": "Unit", "ph": ["[Unit]"],
           "help": "Optional. For example: Unit 2B, or the upstairs flat." },
-        { "key": "property_city", "label": "City", "ph": ["[City]"], "required": true },
-        { "key": "property_state", "label": "State", "ph": ["[State]"] },
-        { "key": "property_zip", "label": "ZIP code", "ph": ["[ZIP]"] },
-        { "key": "property_type", "label": "Home type", "ph": ["[Property Type]"], "default": "apartment",
+        { "key": "property_city", "ac": "address-level2", "label": "City", "ph": ["[City]"], "required": true },
+        { "key": "property_state", "type": "state", "label": "State", "ph": ["[State]"] },
+        { "key": "property_zip", "type": "zip", "label": "ZIP code", "ph": ["[ZIP]"] },
+        { "key": "property_type", "type": "select", "options": ["apartment","single-family home","condo","townhouse","duplex","mobile home","room in a home"], "label": "Home type", "ph": ["[Property Type]"], "default": "apartment",
           "help": "For example: apartment, duplex, single-family home, townhome." },
-        { "key": "beds", "label": "Bedrooms", "ph": ["[Bedrooms]"] },
-        { "key": "baths", "label": "Bathrooms", "ph": ["[Bathrooms]"] },
-        { "key": "sqft", "label": "Living space (sq ft)", "ph": ["[Square Feet]"] },
-        { "key": "move_in_date", "label": "Move-in date", "ph": ["[Move-In Date]"],
+        { "key": "beds", "type": "num", "min": 0, "max": 30, "label": "Bedrooms", "ph": ["[Bedrooms]"] },
+        { "key": "baths", "type": "num", "min": 0, "max": 30, "step": 0.5, "label": "Bathrooms", "ph": ["[Bathrooms]"] },
+        { "key": "sqft", "type": "numfmt", "label": "Living space (sq ft)", "ph": ["[Square Feet]"] },
+        { "key": "move_in_date", "type": "date", "dateFormat": "plain", "label": "Move-in date", "ph": ["[Move-In Date]"],
           "help": "Optional. Leave blank to use the same book for every new tenant." }
       ]
     },
@@ -52,9 +58,9 @@ window.FIELDS = {
       "id": "rent", "title": "Rent Basics",
       "note": true,
       "fields": [
-        { "key": "rent_amount", "label": "Monthly rent", "ph": ["[Rent Amount]"], "required": true,
+        { "key": "rent_amount", "type": "money", "label": "Monthly rent", "ph": ["[Rent Amount]"], "required": true,
           "help": "As it appears in the lease, for example $1,450." },
-        { "key": "rent_due", "label": "Due date", "ph": ["[Rent Due Date]"], "required": true,
+        { "key": "rent_due", "type": "select", "options": ["the 1st of each month","the 15th of each month","the last day of each month","the 1st and 15th of each month"], "label": "Due date", "ph": ["[Rent Due Date]"], "required": true,
           "help": "In your own words, for example: the 1st of each month." },
         { "key": "rent_how", "label": "How to pay rent", "type": "area", "rows": 3, "ph": ["[How to Pay Rent]"], "required": true,
           "help": "The ways you accept payment, and anything the tenant needs to know to pay on time." },
@@ -74,7 +80,7 @@ window.FIELDS = {
       "fields": [
         { "key": "maint_how", "label": "How to request maintenance", "type": "area", "rows": 3, "ph": ["[How to Request Maintenance]"], "required": true,
           "help": "The exact way you want requests to reach you: a portal, an email, a text, a form." },
-        { "key": "maint_emergency_phone", "label": "Emergency maintenance phone", "ph": ["[Emergency Maintenance Phone]"],
+        { "key": "maint_emergency_phone", "type": "tel", "label": "Emergency maintenance phone", "ph": ["[Emergency Maintenance Phone]"],
           "help": "The number to call for a true emergency, day or night." },
         { "key": "maint_emergency", "label": "What counts as an emergency", "type": "lines", "ph": [], "rows": 5,
           "help": "One per line. For example: no heat in winter, a burst pipe, a gas smell, no water." },
@@ -128,7 +134,7 @@ window.FIELDS = {
           "help": "Optional, if the home has gas." },
         { "key": "breaker_box", "label": "Breaker box", "ph": ["[Breaker Box Location]"] },
         { "key": "fire_extinguisher", "label": "Fire extinguisher", "ph": ["[Fire Extinguisher Location]"] },
-        { "key": "nonemergency_line", "label": "Police non-emergency line", "ph": ["[Non-Emergency Line]"],
+        { "key": "nonemergency_line", "type": "tel", "label": "Police non-emergency line", "ph": ["[Non-Emergency Line]"],
           "help": "Optional. The local non-emergency number, if your city has one." },
         { "key": "nearest_hospital", "label": "Nearest hospital", "ph": ["[Nearest Hospital]"],
           "help": "Optional. Name and neighborhood are enough." }
