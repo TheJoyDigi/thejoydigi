@@ -3,21 +3,21 @@
    app, the live previews and the printed book share one palette. */
 
 /* ---------- fonts (OFL, latin, static) ---------- */
-@font-face { font-family: Fraunces; font-weight: 400; src: url(../shared/fonts/fraunces-v38-latin-regular.ttf); font-display: swap; }
-@font-face { font-family: Fraunces; font-weight: 600; src: url(../shared/fonts/fraunces-v38-latin-600.ttf); font-display: swap; }
-@font-face { font-family: Fraunces; font-weight: 700; src: url(../shared/fonts/fraunces-v38-latin-700.ttf); font-display: swap; }
-@font-face { font-family: Fraunces; font-weight: 400; font-style: italic; src: url(../shared/fonts/fraunces-v38-latin-italic.ttf); font-display: swap; }
-@font-face { font-family: Inter; font-weight: 400; src: url(../shared/fonts/inter-v20-latin-regular.ttf); font-display: swap; }
-@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url(../shared/fonts/inter-v20-latin-italic.ttf); font-display: swap; }
-@font-face { font-family: Inter; font-weight: 500; src: url(../shared/fonts/inter-v20-latin-500.ttf); font-display: swap; }
-@font-face { font-family: Inter; font-weight: 600; src: url(../shared/fonts/inter-v20-latin-600.ttf); font-display: swap; }
-@font-face { font-family: Inter; font-weight: 700; src: url(../shared/fonts/inter-v20-latin-700.ttf); font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(../shared/fonts/cormorant-garamond-v21-latin-500.ttf); font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(../shared/fonts/cormorant-garamond-v21-latin-500italic.ttf); font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 700; src: url(../shared/fonts/cormorant-garamond-v21-latin-700.ttf); font-display: swap; }
-@font-face { font-family: Montserrat; font-weight: 400; src: url(../shared/fonts/montserrat-v31-latin-regular.ttf); font-display: swap; }
-@font-face { font-family: Montserrat; font-weight: 600; src: url(../shared/fonts/montserrat-v31-latin-600.ttf); font-display: swap; }
-@font-face { font-family: Montserrat; font-weight: 700; src: url(../shared/fonts/montserrat-v31-latin-700.ttf); font-display: swap; }
+@font-face { font-family: Fraunces; font-weight: 400; src: url(/app/shared/fonts/fraunces-v38-latin-regular.ttf); font-display: swap; }
+@font-face { font-family: Fraunces; font-weight: 600; src: url(/app/shared/fonts/fraunces-v38-latin-600.ttf); font-display: swap; }
+@font-face { font-family: Fraunces; font-weight: 700; src: url(/app/shared/fonts/fraunces-v38-latin-700.ttf); font-display: swap; }
+@font-face { font-family: Fraunces; font-weight: 400; font-style: italic; src: url(/app/shared/fonts/fraunces-v38-latin-italic.ttf); font-display: swap; }
+@font-face { font-family: Inter; font-weight: 400; src: url(/app/shared/fonts/inter-v20-latin-regular.ttf); font-display: swap; }
+@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url(/app/shared/fonts/inter-v20-latin-italic.ttf); font-display: swap; }
+@font-face { font-family: Inter; font-weight: 500; src: url(/app/shared/fonts/inter-v20-latin-500.ttf); font-display: swap; }
+@font-face { font-family: Inter; font-weight: 600; src: url(/app/shared/fonts/inter-v20-latin-600.ttf); font-display: swap; }
+@font-face { font-family: Inter; font-weight: 700; src: url(/app/shared/fonts/inter-v20-latin-700.ttf); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(/app/shared/fonts/cormorant-garamond-v21-latin-500.ttf); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(/app/shared/fonts/cormorant-garamond-v21-latin-500italic.ttf); font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; src: url(/app/shared/fonts/cormorant-garamond-v21-latin-700.ttf); font-display: swap; }
+@font-face { font-family: Montserrat; font-weight: 400; src: url(/app/shared/fonts/montserrat-v31-latin-regular.ttf); font-display: swap; }
+@font-face { font-family: Montserrat; font-weight: 600; src: url(/app/shared/fonts/montserrat-v31-latin-600.ttf); font-display: swap; }
+@font-face { font-family: Montserrat; font-weight: 700; src: url(/app/shared/fonts/montserrat-v31-latin-700.ttf); font-display: swap; }
 
 /* ---------- tokens ---------- */
 :root {
