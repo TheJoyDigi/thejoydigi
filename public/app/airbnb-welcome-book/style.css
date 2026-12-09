@@ -148,6 +148,18 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
 .input-wrap .ok::after { content: ""; position: absolute; left: 7.5px; top: 4.5px; width: 5px; height: 9px; border: solid var(--paper);
   border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
 .input-wrap.filled .ok { transform: scale(1); }
+.input-wrap select {
+  width: 100%; height: 56px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--hair);
+  background: var(--card); color: var(--ink); font: 500 17px var(--font-body); outline: none;
+  transition: border-color .2s, box-shadow .25s var(--ease), background-color .5s;
+}
+.input-wrap select:focus { border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.input-wrap select.missing { border-color: var(--accent); animation: nudge .4s; background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.input-wrap input[type="number"]::-webkit-outer-spin-button,
+.input-wrap input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input-wrap input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.input-wrap input[type="date"], .input-wrap input[type="time"] { min-height: 56px; }
+button:focus-visible, .theme-card:focus-visible, .cover-card:focus-visible, .choice-card:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .optional-head { margin: 28px 0 14px; padding-top: 22px; border-top: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent); }
 .optional-head strong { display: block; font-family: var(--font-display); font-weight: var(--display-semi); font-size: 20px; }
