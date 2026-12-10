@@ -514,5 +514,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:13:15</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 56: Unhobbling Agent Harnesses: When Less Structure Makes Claude Better</title>
+<description>Anthropic shows how yesterday&#x27;s harness best practices now raise agent costs 11 to 89 percent with no accuracy gain, and shares audit commands to find and remove them.</description>
+<pubDate>Thu, 10 Dec 2026 09:52:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep56-unhobbling-agent-harnesses.mp3" length="9578446" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep56-2026-12-10</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:09:58</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
