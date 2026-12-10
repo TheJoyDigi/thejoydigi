@@ -98,7 +98,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    Three questions to find where the same offer is already worth more: who
    has the problem most acutely, and the fewest alternatives. Siblings:
    Ch 15 capture post, Ch 11 attention post.
-4. When Should I Stop Adding Features to My Product? (Ch 2) — slug: when-to-stop-adding-features
+4. When Should I Stop Adding Features to My Product? (Ch 2) — slug: when-to-stop-adding-features **Published 2026-12-10**
+   (https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features).
    Target query: when to stop adding features. The last unit decides the
    decision, and so with features: run the marginal-value check before
    building. Will this feature change what one customer would pay or do?
@@ -194,5 +195,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-07: https://www.thejoydigi.com/blog/value-created/is-my-price-too-low (Ch 23) — Ring 4 #1 (The Exchange). Ring 4 opens.
 - 2026-12-08: https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts (Ch 2) — Ring 4 #2 (The Exchange).
 - 2026-12-09: https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more (Ch 23) — Ring 4 #3 (The Exchange).
+- 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
