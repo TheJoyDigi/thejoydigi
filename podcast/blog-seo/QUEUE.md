@@ -104,7 +104,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    decision, and so with features: run the marginal-value check before
    building. Will this feature change what one customer would pay or do?
    If not, stop. Siblings: Ch 30 choosing post, Ch 25 distribution post.
-5. Do I Need an Original Idea to Start a Business? (Ch 14) — slug: do-i-need-an-original-business-idea
+5. Do I Need an Original Idea to Start a Business? (Ch 14) — slug: do-i-need-an-original-business-idea **Published 2026-12-11**
+   (https://www.thejoydigi.com/blog/value-created/do-i-need-an-original-business-idea).
    Target query: do you need an original idea to start a business. Almost
    nothing new is invented, only recombined (printing press, iPhone, Post-it,
    cronut). The three combining rules plus a worked exercise: join two
@@ -195,6 +196,8 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-07: https://www.thejoydigi.com/blog/value-created/is-my-price-too-low (Ch 23) — Ring 4 #1 (The Exchange). Ring 4 opens.
 - 2026-12-08: https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts (Ch 2) — Ring 4 #2 (The Exchange).
 - 2026-12-09: https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more (Ch 23) — Ring 4 #3 (The Exchange).
+- 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
+- 2026-12-11: https://www.thejoydigi.com/blog/value-created/do-i-need-an-original-business-idea (Ch 14) — Ring 4 #5 (The Exchange).
 - 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
