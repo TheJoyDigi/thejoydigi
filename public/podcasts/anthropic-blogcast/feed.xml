@@ -532,5 +532,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:22</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 58: Understanding the Acceleration in AI Capabilities</title>
+<description>Anthropic researchers model recursive self-improvement and find the capabilities index could exceed 300 by the end of 2028 in most scenarios.</description>
+<pubDate>Sat, 12 Dec 2026 09:49:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep58-acceleration-in-ai-capabilities.mp3" length="10300262" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep58-2026-12-12</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:43</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
