@@ -112,7 +112,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    existing things for one specific customer. Targets the "everything's been
    done" doubt only, not the broader idea search. Siblings: Ch 6 idea post,
    Ch 30 choosing post.
-6. Should I Outsource or Do It Myself as a Solo Founder? (Ch 21) — slug: outsource-or-do-it-myself
+6. Should I Outsource or Do It Myself as a Solo Founder? (Ch 21) — slug: outsource-or-do-it-myself **Published 2026-12-12**
+   (https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself).
    Target query: should I outsource or do it myself solo founder. Nobody
    makes a whole pencil; specialization is how pencils get made. The 80
    percent trade test: if someone can do it at 80 percent of your quality
@@ -198,6 +199,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-09: https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more (Ch 23) — Ring 4 #3 (The Exchange).
 - 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
 - 2026-12-11: https://www.thejoydigi.com/blog/value-created/do-i-need-an-original-business-idea (Ch 14) — Ring 4 #5 (The Exchange).
-- 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
+- 2026-12-12: https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself (Ch 21) — Ring 4 #6 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
