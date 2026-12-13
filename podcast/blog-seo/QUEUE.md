@@ -119,7 +119,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    percent trade test: if someone can do it at 80 percent of your quality
    for a fraction of the cost, trade for it. Siblings: Ch 18 systems post,
    Ch 24 leverage post.
-7. What Should a Founder Never Outsource? (Ch 21) — slug: what-should-a-founder-never-outsource
+7. What Should a Founder Never Outsource? (Ch 21) — slug: what-should-a-founder-never-outsource **Published 2026-12-13**
+   (https://www.thejoydigi.com/blog/value-created/what-should-a-founder-never-outsource).
    Target query: what should a founder never outsource. Trade for everything
    except the crown jewel: the one skill or relationship that makes the
    business yours. Name yours, and see what leaks when it is handed off too
@@ -200,5 +201,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-10: https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features (Ch 2) — Ring 4 #4 (The Exchange).
 - 2026-12-11: https://www.thejoydigi.com/blog/value-created/do-i-need-an-original-business-idea (Ch 14) — Ring 4 #5 (The Exchange).
 - 2026-12-12: https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself (Ch 21) — Ring 4 #6 (The Exchange).
+- 2026-12-13: https://www.thejoydigi.com/blog/value-created/what-should-a-founder-never-outsource (Ch 21) — Ring 4 #7 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
