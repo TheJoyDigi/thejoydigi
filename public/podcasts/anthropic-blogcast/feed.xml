@@ -541,5 +541,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:43</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 59: Risk dials move up: Anthropic updates its August Risk Report</title>
+<description>Anthropic raises its alignment risk assessment and moves automated AI R&amp;D risk from low to uncertain, driven by its newest internal model, Model 7.</description>
+<pubDate>Sun, 13 Dec 2026 09:52:19 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep59-risk-report-updates.mp3" length="10051576" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep59-2026-12-13</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:28</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
