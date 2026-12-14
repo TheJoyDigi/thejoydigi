@@ -125,7 +125,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    except the crown jewel: the one skill or relationship that makes the
    business yours. Name yours, and see what leaks when it is handed off too
    early. Siblings: Ch 17 moat post, Ch 18 systems post.
-8. How Do I Find a Mentor When I'm a Solo Founder? (Ch 8) — slug: find-a-mentor-solo-founder
+8. How Do I Find a Mentor When I'm a Solo Founder? (Ch 8) — slug: find-a-mentor-solo-founder **Published 2026-12-14**
+   (https://www.thejoydigi.com/blog/value-created/find-a-mentor-solo-founder).
    Target query: how to find a mentor as a solo founder. Knowledge copies
    for free and grows when shared; the fastest way to stockpile it is to
    stand next to masters. A practical route: people a few steps ahead,
@@ -202,5 +203,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-11: https://www.thejoydigi.com/blog/value-created/do-i-need-an-original-business-idea (Ch 14) — Ring 4 #5 (The Exchange).
 - 2026-12-12: https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself (Ch 21) — Ring 4 #6 (The Exchange).
 - 2026-12-13: https://www.thejoydigi.com/blog/value-created/what-should-a-founder-never-outsource (Ch 21) — Ring 4 #7 (The Exchange).
+- 2026-12-14: https://www.thejoydigi.com/blog/value-created/find-a-mentor-solo-founder (Ch 8) — Ring 4 #8 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
