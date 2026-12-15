@@ -133,7 +133,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    offer something small, ask for observation before advice, and a way to
    tell whether the time is paying off. Siblings: Ch 31 system post,
    Ch 12 trust post.
-9. How Do I Turn What I Learn Into a Business Asset? (Ch 8) — slug: turn-lessons-into-business-assets
+9. How Do I Turn What I Learn Into a Business Asset? (Ch 8) — slug: turn-lessons-into-business-assets **Published 2026-12-15**
+   (https://www.thejoydigi.com/blog/value-created/turn-lessons-into-business-assets).
    Target query: how to turn lessons learned into business assets. Knowledge
    never depletes, but memory does. A lightweight habit: write each lesson
    down as a reusable note, template, or checklist, so experience becomes a
@@ -204,5 +205,6 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-12: https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself (Ch 21) — Ring 4 #6 (The Exchange).
 - 2026-12-13: https://www.thejoydigi.com/blog/value-created/what-should-a-founder-never-outsource (Ch 21) — Ring 4 #7 (The Exchange).
 - 2026-12-14: https://www.thejoydigi.com/blog/value-created/find-a-mentor-solo-founder (Ch 8) — Ring 4 #8 (The Exchange).
+- 2026-12-15: https://www.thejoydigi.com/blog/value-created/turn-lessons-into-business-assets (Ch 8) — Ring 4 #9 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
