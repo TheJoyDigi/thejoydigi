@@ -550,5 +550,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:28</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 60: Agents Outnumber Employees: Scaling Agent Teams at Anthropic</title>
+<description>Anthropic now runs about 43,000 agents against 5,300 employees, and introduces a team scaling factor for how larger agent teams trade a little compute for a lot of time.</description>
+<pubDate>Tue, 15 Dec 2026 09:55:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep60-scaling-agents.mp3" length="10557725" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep60-2026-12-15</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:59</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
