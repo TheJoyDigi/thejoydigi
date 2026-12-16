@@ -139,7 +139,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
    never depletes, but memory does. A lightweight habit: write each lesson
    down as a reusable note, template, or checklist, so experience becomes a
    stock that compounds. Siblings: Ch 27 compounding post, Ch 31 system post.
-10. How Should a Small Business Store the Value It Creates? (Ch 22) — slug: how-small-business-stores-value
+10. How Should a Small Business Store the Value It Creates? (Ch 22) — slug: how-small-business-stores-value **Published 2026-12-16**
+    (https://www.thejoydigi.com/blog/value-created/how-small-business-stores-value).
     Target query: how should a small business store value profits. A catch
     that rots by sunset was never really value. The freezer test applied to
     cash, stock, unpaid invoices, and skills: will it still be worth
@@ -208,3 +209,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-15: https://www.thejoydigi.com/blog/value-created/turn-lessons-into-business-assets (Ch 8) — Ring 4 #9 (The Exchange).
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
+- 2026-12-16: https://www.thejoydigi.com/blog/value-created/how-small-business-stores-value (Ch 22) — Ring 4 #10 (The Exchange).
