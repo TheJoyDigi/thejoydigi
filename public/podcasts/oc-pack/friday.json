@@ -1,1 +1,43 @@
-{"date":"2026-12-11","episode":{"title":"The OC Pack — Episode 10: Twice a Year After Seven: The Senior Checkup Era","url":"https://www.thejoydigi.com/podcasts/oc-pack/10"},"headline":"5 dog things to do in Orange County this weekend.","intro":"Santa photos at the harbor, holiday lights you can walk with a leashed dog, and two good off-leash runs. Here is the weekend:","picks":[{"detail":"Saturday and Sunday, 10 AM to 3 PM on the Island near the Richard Henry Dana Jr. statue, 24601 Dana Drive. Photos with Santa and the harbor VW bus cost $15, with proceeds to the Pet Project Foundation. Keep your dog on a leash and bring a layer, the harbor breeze is cool in December.","name":"Santa Paws at Dana Point Harbor"},{"detail":"Friday through Sunday, 5 to 9 PM at 25151 Serrano Road. Stroll the decorated historic buildings and light displays with your dog outdoors. Pets are welcome on a leash no longer than 6 feet, per OC Parks. Light refreshments are for sale, and this event has no extra entertainment, so it stays calm.","name":"Holiday Lights at Heritage Hill Historical Park, Lake Forest"},{"detail":"Saturday and Sunday, 2 to 5 PM at PetSmart stores across Orange County. Photos with Santa are free, with a numbered ticket at the store, per the company announcement. Go early in the window for a shorter wait, and keep your dog leashed and close in the holiday crowd.","name":"Free Santa Photos at PetSmart, county-wide"},{"detail":"Friday through Sunday, 5 AM to 10 PM between Seapoint and Goldenwest on Pacific Coast Highway. The sand is leash optional for dogs with good recall, and dogs stay leashed in the lots and on the bluff. Parking is metered and card only, so go before 10 AM for an easier spot.","name":"Huntington Dog Beach"},{"detail":"Friday through Sunday, 6:30 AM to 10 PM at 6405 Oak Canyon. Nearly three acres of fenced off-leash grass, with a separate area for small and frail dogs, water stations and covered seating. The park closes the second Wednesday of each month, so this weekend is clear.","name":"Irvine Central Bark"}],"subject":"Your Friday 5: dog things for this weekend · The OC Pack","trailGuide":{"leash":"Keep your dog on a leash at all times and stay on the trail","name":"Upper Newport Bay Back Bay Loop, Newport Beach","note":"A flat paved and dirt loop around the upper bay with wide water views and good bird watching in December. Keep dogs out of the preserve habitat and give birds and other wildlife plenty of space.","parking":"Free parking at the Peter and Mary Muth Interpretive Center lot, 2301 University Drive; it fills quickly on weekends, so arrive in the morning","shade":"Mostly open with little shade along the bay, so go in the morning and bring water for you and your dog"},"vetPlaybook":{"detail":"Holiday dates, longer stays and add-ons like extra walks, playtime and medication help move the total more than the nightly rate alone. Ask what the nightly rate includes, what peak dates add, and what vaccine records and trial steps are required, before you book a December stay.","title":"Boarding: what actually drives the holiday bill"}}
+{
+  "date": "2026-12-18",
+  "subject": "Your Friday 5: dog things for this weekend · The OC Pack",
+  "headline": "5 dog things to do in Orange County this weekend.",
+  "intro": "A big adoption day in Tustin, a pet friendly Christmas night in Santa Ana, the last Santa Paws Sunday of the season, and the two winter beach walks from this week's episode. Here is the weekend:",
+  "picks": [
+    {
+      "name": "Santa Paws Adoption Event at OC Animal Care, Tustin",
+      "detail": "Saturday, 11 AM to 5 PM at OC Animal Care, 1630 Victory Road. Adoption fees are waived for dogs over 25 pounds, and all other pets are $25, per the shelter. The day includes Whisker Wonderland, Pooches on the Patio, resource booths and photos with Surfer Santa."
+    },
+    {
+      "name": "Christmas on Main Street, Santa Ana",
+      "detail": "Saturday, 5 to 9 PM at the Heritage Museum of Orange County, 3101 West Harvard Street. This pet friendly evening brings 75 or more vendors, live performances, character meet and greets and food to the historic grounds. Sip, shop and stroll the themed spaces with your dog."
+    },
+    {
+      "name": "Santa Paws at Pacific City, Huntington Beach",
+      "detail": "Sunday, 4 to 6 PM at 21010 Pacific Coast Highway, at Santa's vintage Airstream on the Ocean Deck. This is the final Santa Paws session of the season. The visit is free and photo packages start at $44.99. Reservations are recommended and walk-ups are welcome."
+    },
+    {
+      "name": "Corona del Mar State Beach, Newport Beach",
+      "detail": "Friday through Sunday, plan for the bookends: dogs are allowed on the sand before 10 AM and after 4:30 PM only, always on a leash of 6 feet or less, and never off leash. The beach is open 6 AM to 10 PM. In December the 4:30 PM return lands right around sunset."
+    },
+    {
+      "name": "Crystal Cove State Park bluff trail, Newport Coast",
+      "detail": "Friday through Sunday, 6 AM to sunset for day use. Dogs are welcome on paved areas only, on a leash of 6 feet or less, and are not allowed on the beach or in the backcountry. Walk the paved bluff top trail for ocean views the whole way, and stay on the pavement."
+    }
+  ],
+  "trailGuide": {
+    "name": "Crystal Cove State Park paved bluff trail, Newport Coast",
+    "parking": "Day use parking is $15 per vehicle, or $20 on special holiday and seasonal rates, at the park lots; Los Trancos runs hourly, so check the park page before you go",
+    "shade": "Mostly open bluff with little shade, so a morning walk is easiest and bring water for you and your dog",
+    "leash": "Keep your dog on a leash of 6 feet or less on paved areas only; no beach or backcountry access for dogs",
+    "note": "About two and a half miles of flat paved bluff above the shoreline, with the historic cottages and tide pools below for the humans to look at from the path. Your dog's day here is the view from up top."
+  },
+  "vetPlaybook": {
+    "title": "Dental cleaning: what actually drives the bill",
+    "detail": "Anesthesia, the cleaning itself, dental X-rays and any teeth that need treatment once the vet can see below the gumline move the total more than the base cleaning price. Ask for a written estimate with each line explained, what extractions could add, and what follow up care is included, before you book."
+  },
+  "episode": {
+    "title": "The OC Pack — Episode 11: Winter Beach Rules: Corona del Mar and Crystal Cove",
+    "url": "https://www.thejoydigi.com/podcasts/oc-pack/11"
+  }
+}
