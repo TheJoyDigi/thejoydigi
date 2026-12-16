@@ -559,5 +559,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:59</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 61: Rethinking Claude Code Best Practices: From Prompting to Setup</title>
+<description>Claude Code best practices moved from prompting to setup: steering, auto mode, deny rules, sandboxing, checks, and orchestration for long-running sessions</description>
+<pubDate>Wed, 16 Dec 2026 09:49:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep61-rethinking-claude-code-best-practices.mp3" length="9845940" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep61-2026-12-16</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:10:15</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
