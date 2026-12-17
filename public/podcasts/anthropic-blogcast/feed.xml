@@ -568,5 +568,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:10:15</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 62: Claude Conjectures: Hundreds of New Ideas for Biology</title>
+<description>Anthropic shares several hundred Claude-found biology conjectures in an open catalog, backed by up to one hundred million dollars in grants to test them</description>
+<pubDate>Thu, 17 Dec 2026 09:55:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep62-claude-conjectures.mp3" length="8727063" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep62-2026-12-17</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:09:05</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
