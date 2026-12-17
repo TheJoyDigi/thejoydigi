@@ -146,7 +146,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
     cash, stock, unpaid invoices, and skills: will it still be worth
     something when you need it? Principle only, no investment advice.
     Siblings: Ch 20 equity post, Ch 27 compounding post.
-11. Should I Teach What I Know to Grow My Business? (Ch 32) — slug: should-i-teach-to-grow-my-business
+11. Should I Teach What I Know to Grow My Business? (Ch 32) — slug: should-i-teach-to-grow-my-business **Published 2026-12-17**
+    (https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business).
     Target query: should I teach what I know to grow my business. Knowledge
     is the only asset you can give away and keep. Teaching builds trust and
     surfaces your best customers; the student becomes the teacher's teacher.
@@ -210,3 +211,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 <!-- vc-blog-producer: Ch 17 post merged 2026-11-11 in PR #267; this commit triggers its Vercel deployment. -->
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
 - 2026-12-16: https://www.thejoydigi.com/blog/value-created/how-small-business-stores-value (Ch 22) — Ring 4 #10 (The Exchange).
+- 2026-12-17: https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business (Ch 32) — Ring 4 #11 (The Exchange).
