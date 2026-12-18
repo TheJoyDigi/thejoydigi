@@ -153,7 +153,8 @@ chapters (2, 8, 14, 21, 22, 23, 32), in priority order. Cadence stays
     surfaces your best customers; the student becomes the teacher's teacher.
     What to teach, where the line is, how to tell it is working. Siblings:
     Ch 28 give-first post, Ch 24 leverage post.
-12. How Do I Train Someone to Do What I Do? (Ch 32) — slug: train-someone-to-do-what-i-do
+12. How Do I Train Someone to Do What I Do? (Ch 32) — slug: train-someone-to-do-what-i-do **Published 2026-12-18**
+    (https://www.thejoydigi.com/blog/value-created/train-someone-to-do-what-i-do).
     Target query: how to train someone to do what I do. The Kyoto
     carpenter's hands live on in his apprentices. A simple apprenticeship
     method: demonstrate, let them do it, correct, then hand over the
@@ -212,3 +213,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 <!-- 2026-11-12: repo made public, which removed the Vercel Hobby deploy wall; this commit redeploys main so the Ch 17 moat post (merged 2026-11-11, PR #267) actually ships. -->
 - 2026-12-16: https://www.thejoydigi.com/blog/value-created/how-small-business-stores-value (Ch 22) — Ring 4 #10 (The Exchange).
 - 2026-12-17: https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business (Ch 32) — Ring 4 #11 (The Exchange).
+- 2026-12-18: https://www.thejoydigi.com/blog/value-created/train-someone-to-do-what-i-do (Ch 32) — Ring 4 #12 (The Exchange). Ring 4 complete.
