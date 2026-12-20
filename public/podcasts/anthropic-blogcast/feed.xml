@@ -595,5 +595,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:09:32</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 65: Undercurrents: What AI Is Really Doing to Jobs, Productivity, and Pay</title>
+<description>Anthropic&#x27;s Economic Index report finds productivity rising in AI-exposed industries while unemployment and pay stay flat, and career plans shift beneath the surface</description>
+<pubDate>Sun, 20 Dec 2026 09:49:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep65-economic-index-undercurrents.mp3" length="10959351" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep65-2026-12-20</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:11:24</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
