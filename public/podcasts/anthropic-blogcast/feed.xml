@@ -604,5 +604,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:24</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 66: Anthropic Puts a Speed Limit on AI Research</title>
+<description>Anthropic will block pretraining research on its next Opus model and slow how fast Claude improves at building large language models, to keep compute multipliers from spreading unchecked</description>
+<pubDate>Fri, 18 Dec 2026 09:00:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep66-expanding-safeguards-ai-research.mp3" length="9230254" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep66-2026-12-18</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:09:36</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
