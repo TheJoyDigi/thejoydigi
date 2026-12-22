@@ -30,15 +30,26 @@ async function expand(route: string): Promise<string[]> {
   throw new Error(`sitemap: no URL list for dynamic page ${route}; add one in src/app/sitemap.ts`);
 }
 
+// Hubs that outrank individual posts: the Value, Created section and its book page.
+const HIGH_PRIORITY = new Set(["/blog/value-created", "/books/value-created"]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
+  const buildTime = new Date();
+  const postDates = new Map(
+    (await getPostSummaries()).map((post) => [postPath(post.publication, post.slug), post.date]),
+  );
   const routes = (await Promise.all(pageRoutes().filter((route) => !EXCLUDE.has(route)).map(expand)))
     .flat()
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-  return routes.map((route) => ({
-    url: route === "/" ? SITE : SITE + route,
-    lastModified,
-    changeFrequency: "weekly",
-    priority: route === "/" ? 1 : 0.7,
-  }));
+  return routes.map((route) => {
+    const postDate = postDates.get(route);
+    return {
+      url: route === "/" ? SITE : SITE + route,
+      // Posts carry their real publish date; a lastmod that always means
+      // "rebuilt" teaches crawlers to ignore it.
+      lastModified: postDate ? new Date(postDate) : buildTime,
+      changeFrequency: "weekly",
+      priority: route === "/" ? 1 : HIGH_PRIORITY.has(route) ? 0.9 : 0.7,
+    };
+  });
 }
