@@ -19,6 +19,7 @@ type BlogLayoutProps = {
     coverImage: string;
     category: string;
     excerpt: string;
+    chapter?: { number: number; title: string; url: string } | null;
   };
   /** Title/description for hub and publication section pages. */
   seo?: {
@@ -58,6 +59,8 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
           slug={currentPostData.slug}
           path={`/blog/${currentPostData.publication}/${currentPostData.slug}`}
           hasCoverImage={!!currentPostData.coverImage}
+          category={currentPostData.category}
+          chapterTitle={currentPostData.chapter?.title}
         />
       ) : (
         <DefaultSEO
