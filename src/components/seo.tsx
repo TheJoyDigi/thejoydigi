@@ -98,11 +98,23 @@ interface BlogPostSEOProps {
   author: string;
   slug: string;
   hasCoverImage: boolean;
+  /** The post's own frontmatter category (its publication lane). */
+  category?: string;
+  /** The book chapter the post is grounded in, when it has one. */
+  chapterTitle?: string;
   /** Canonical page path. Post pages pass `/blog/<publication>/<slug>` explicitly
    *  (posts nest under their publication section); the `/blog/<slug>` default is
    *  only a fallback for legacy callers like /seo-plan. */
   path?: string;
 }
+
+/** Publication blog names for the JSON-LD isPartOf, keyed by URL segment. */
+const BLOG_NAMES: Record<string, string> = {
+  "value-created": "Value, Created",
+  "oc-pack": "The OC Pack",
+  "money-mastered": "Money, Mastered",
+  "anthropic-blogcast": "Anthropic Blogcast",
+};
 
 export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
   title,
@@ -111,6 +123,8 @@ export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
   author,
   slug,
   hasCoverImage,
+  category,
+  chapterTitle,
   path,
 }) => {
   const pagePath = path ?? `/blog/${slug}`;
@@ -126,32 +140,24 @@ export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
     day: "numeric",
   });
 
+  // The blog this post belongs to, from its /blog/<publication>/<slug> path.
+  const publicationSlug = pagePath.split("/")[2] ?? "value-created";
+  const blogName = BLOG_NAMES[publicationSlug] ?? "Value, Created";
+  const blogUrl = `${SITE_URL}/blog/${publicationSlug}`;
+  // The post's own topic: its chapter when it has one, else its category.
+  const topicTags = [category, chapterTitle].filter(Boolean) as string[];
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: title,
     description,
-    image: [imageUrl],
     datePublished: date,
-    dateModified: date,
-    author: {
-      "@type": "Organization",
-      name: "The Joy Digi",
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "The Joy Digi",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/icon-512.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": pageUrl,
-    },
+    author: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
+    publisher: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
+    mainEntityOfPage: pageUrl,
+    image: imageUrl,
+    isPartOf: { "@type": "Blog", name: blogName, url: blogUrl },
   };
 
   return (
@@ -182,14 +188,8 @@ export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
         article: {
           publishedTime: date,
           authors: [author],
-          section: "Digital Solutions Blog",
-          tags: [
-            "web development",
-            "digital transformation",
-            "mobile apps",
-            "user experience",
-            "technical SEO",
-          ],
+          section: category ?? blogName,
+          tags: topicTags.length ? topicTags : [blogName],
         },
         siteName: "TheJoyDigi",
       }}
@@ -201,7 +201,7 @@ export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
       additionalMetaTags={[
         {
           name: "keywords",
-          content: `website design, web development, mobile app development, progressive web apps, technical SEO, digital analytics, ${title.toLowerCase()}`,
+          content: [...topicTags, title.toLowerCase()].join(", "),
         },
         {
           name: "robots",
