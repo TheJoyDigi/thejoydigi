@@ -173,6 +173,49 @@ Ch 28), the diamond-water paradox as a title (a student's question), and
 chapter tie; if its draft reads as financial advice, swap in a Ch 23 post,
 "how do I find where my customers gather."
 
+**Ring 5: The Compass** (how a founder chooses where to stand and what to keep: focus, direction, and the long game)
+
+_Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly refresh rule: 12 topics, in priority order, clustered around the proven winners (Ch 21 outsourcing, Ch 2 marginal value, Ch 32 teaching, Ch 23 pricing) and the chapters with the thinnest coverage. Cadence stays 2 posts per week, top of the ring first._
+
+1. How Do I Decide What to Delegate First in My Business? (Ch 21) — slug: what-to-delegate-first **Published 2026-12-22**
+   (https://www.thejoydigi.com/blog/value-created/what-to-delegate-first).
+   Target query: what to delegate first as a founder. The pencil logic applied in order: trade first for the work that is lowest in value per hour and highest in hours. List a week of tasks, mark each by what it earns and what it drains, and hand off the bottom of the list before the middle. Siblings: outsource-or-do-it-myself, what-should-a-founder-never-outsource.
+
+2. How Do I Know When to Hire My First Employee? (Ch 21) — slug: when-to-hire-first-employee
+   Target query: when to hire your first employee. Hiring is the same trade as outsourcing, made permanent. Three signs the work is ready for a person: it repeats, it has a clear done-state, and your time on it blocks higher-value work. Includes the cost of waiting too long vs hiring too early. Siblings: train-someone-to-do-what-i-do, how-to-make-my-business-run-without-me.
+
+3. How Do I Know If a New Customer Segment Is Worth Chasing? (Ch 23) — slug: is-a-new-customer-segment-worth-chasing
+   Target query: how to know if a new customer segment is worth pursuing. Every segment prices your offer differently, so test before you pivot the whole business. One small offer, one invented-composite segment, a fixed number of conversations, and a clear read on price and pain. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
+
+4. Should I Raise My Prices Every Year? (Ch 23) — slug: should-i-raise-prices-every-year
+   Target query: should I raise my prices every year small business. A price is an opinion that should be updated as your skill, proof, and demand grow. A simple yearly review with three inputs, how to tell customers without apology, and when to hold. Siblings: is-my-price-too-low, how-to-price-my-services.
+
+5. How Do I Know When One More Customer Isn't Worth It? (Ch 2) — slug: when-is-a-customer-not-worth-it
+   Target query: when to fire a bad customer. The marginal customer can cost more than they pay: extra time, discounts, and attention drawn from your best accounts. A quick marginal-value check on a customer, and three polite ways to say no or reprice. Siblings: should-i-offer-volume-discounts, why-am-i-busy-but-not-making-money.
+
+6. Should I Create a Cheaper Version of My Product? (Ch 2) — slug: should-i-create-a-cheaper-version-of-my-product
+   Target query: should I offer a cheaper version of my product. Willingness to pay falls with each extra unit, and tiers let you serve buyers the full price misses without cutting it for everyone. When a lite version widens the market, and when it only cannibalizes your best sale. Siblings: should-i-offer-volume-discounts, is-my-price-too-low.
+
+7. How Do I Package What I Know Into a Paid Product? (Ch 32) — slug: package-what-i-know-into-a-paid-product
+   Target query: how to turn expertise into a paid product. Knowledge is the one asset you can sell and keep. Pick the one problem you solve most often, shape the answer as a course, template, or workshop, and sell it once before you build it. Siblings: should-i-teach-to-grow-my-business, turn-lessons-into-business-assets.
+
+8. How Do I Teach Customers So They Trust Me Before They Buy? (Ch 32) — slug: teach-customers-before-they-buy
+   Target query: how to use teaching to get customers. The sequel to teaching as a growth move, narrowed to the sales path: one useful lesson placed where a buyer is already searching. What to give away, how to invite the next step, and how to count the students who became buyers. Siblings: should-i-teach-to-grow-my-business, how-to-build-trust-with-customers-when-new.
+
+9. How Do I Find Out Which Customers Are Most Valuable to Me? (Ch 23) — slug: how-to-find-my-most-valuable-customers
+   Target query: how to identify your best customers small business. Not every customer is worth the same, to them or to you. Rank buyers by what they pay, how much they cost to serve, and what they bring with them, then build the next offer around the top few. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
+
+10. How Do I Stay Focused When Every Idea Looks Good? (Ch 30) — slug: how-to-stay-focused-as-a-founder
+    Target query: how to stay focused as a founder. Choosing a mountain means saying no to many good ones. One page, one problem, a 90-day commitment, and a parking lot for the rest, so ideas get tested instead of chased. Siblings: how-to-choose-what-to-build-next, when-to-stop-adding-features.
+
+11. How Do I Get Better at My Craft While Running the Business? (Ch 8) — slug: improve-my-skills-while-running-a-business
+    Target query: how to keep improving skills as a business owner. Knowledge is the raw material, and it goes stale if you only spend it. A weekly practice block, one master to study per quarter, and a rule for turning each project into one lesson learned. Siblings: find-a-mentor-solo-founder, how-does-compounding-work-in-a-small-business.
+
+12. How Do I Keep Customers Coming Back Without Discounting? (Ch 19) — slug: keep-customers-coming-back-without-discounts
+    Target query: how to get repeat customers without discounts. A brand is a promise kept, and each kept promise is stored value that a coupon cannot buy. Make one promise specific, keep it every time, and add one small follow-up that earns the second purchase. Siblings: how-to-build-a-brand-with-no-budget, what-does-great-customer-service-do-for-a-small-business.
+
+**Editorial note (Claude, 2026-12-22):** Ring 5 deepens the clusters that already rank (outsourcing, marginal value, teaching, pricing) with the next question a founder asks after each winner: what to delegate, when to hire, when to raise, when to tier, how to package teaching. It then closes with focus, skill growth, and repeat business, the least-covered chapters (30, 8, 19). Overlap risks avoided: #1 orders the handoff and does not repeat the 80 percent test or the crown-jewel post, #2 is about timing a hire and not training one, #8 is the sales path of teaching and not the general growth case, and #9 and #3 stay on who the customer is and not what the price should be. Rejected: "how do I scale my business" (a head term owned by big sites, and Ch 24 already covers leverage), "how do I price a digital product" (too close to the Ch 16 pricing post), and "should I work for free to get experience" (duplicates the Ch 28 give-first post).
+
 ## Published so far
 
 _Post URLs nest under the publication (`/blog/value-created/<slug>` since
@@ -214,3 +257,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-16: https://www.thejoydigi.com/blog/value-created/how-small-business-stores-value (Ch 22) — Ring 4 #10 (The Exchange).
 - 2026-12-17: https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business (Ch 32) — Ring 4 #11 (The Exchange).
 - 2026-12-18: https://www.thejoydigi.com/blog/value-created/train-someone-to-do-what-i-do (Ch 32) — Ring 4 #12 (The Exchange). Ring 4 complete.
+- 2026-12-22: https://www.thejoydigi.com/blog/value-created/what-to-delegate-first (Ch 21) — Ring 5 #1 (The Compass). Ring 5 opens.
