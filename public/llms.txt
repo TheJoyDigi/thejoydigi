@@ -1,0 +1,40 @@
+# The Joy Digi
+
+> The Joy Digi publishes Value, Created, a book and free audiobook about how businesses create value, price it, and keep it, written for early-stage founders and small-business owners in plain language. The blog answers one founder search question per post, each grounded in a chapter of the book.
+
+## Value, Created
+
+- [Value, Created blog](https://www.thejoydigi.com/blog/value-created): Founder questions on pricing, outsourcing, trust, distribution, and growth, answered from the book.
+- [What is value creation for founders](https://www.thejoydigi.com/blog/value-created/what-is-value-creation-for-founders)
+- [Value creation vs value capture](https://www.thejoydigi.com/blog/value-created/value-creation-vs-value-capture)
+- [Is price the same as value](https://www.thejoydigi.com/blog/value-created/is-price-the-same-as-value)
+
+## Pricing
+
+- [How to price my services](https://www.thejoydigi.com/blog/value-created/how-to-price-my-services)
+- [Is my price too low](https://www.thejoydigi.com/blog/value-created/is-my-price-too-low)
+- [Should I offer volume discounts](https://www.thejoydigi.com/blog/value-created/should-i-offer-volume-discounts)
+- [Sell to a different market to charge more](https://www.thejoydigi.com/blog/value-created/sell-to-a-different-market-to-charge-more)
+
+## Doing the work, and trading it
+
+- [Outsource or do it myself](https://www.thejoydigi.com/blog/value-created/outsource-or-do-it-myself)
+- [What should a founder never outsource](https://www.thejoydigi.com/blog/value-created/what-should-a-founder-never-outsource)
+- [How do I decide what to delegate first](https://www.thejoydigi.com/blog/value-created/what-to-delegate-first)
+- [When to stop adding features](https://www.thejoydigi.com/blog/value-created/when-to-stop-adding-features)
+- [Why am I busy but not making money](https://www.thejoydigi.com/blog/value-created/why-am-i-busy-but-not-making-money)
+- [How to make my business run without me](https://www.thejoydigi.com/blog/value-created/how-to-make-my-business-run-without-me)
+
+## Customers, trust, and growth
+
+- [How to get first paying customers](https://www.thejoydigi.com/blog/value-created/how-to-get-first-paying-customers)
+- [How to get customers without running ads](https://www.thejoydigi.com/blog/value-created/how-to-get-customers-without-running-ads)
+- [How to build trust with customers when new](https://www.thejoydigi.com/blog/value-created/how-to-build-trust-with-customers-when-new)
+- [How to give value first without getting taken advantage of](https://www.thejoydigi.com/blog/value-created/how-to-give-value-first-without-getting-taken-advantage-of)
+- [How to build a brand with no budget](https://www.thejoydigi.com/blog/value-created/how-to-build-a-brand-with-no-budget)
+- [Should I teach to grow my business](https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business)
+
+## Optional
+
+- [All blog posts](https://www.thejoydigi.com/blog)
+- [Sitemap](https://www.thejoydigi.com/sitemap.xml)
