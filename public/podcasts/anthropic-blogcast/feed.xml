@@ -613,5 +613,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:09:36</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 67: Getting the Most Out of Opus 5.6</title>
+<description>Alex and Jordan break down the developer guide to handing Opus 5.6 bigger jobs, working from drawings and screenshots, and controlling how much it checks its work</description>
+<pubDate>Tue, 22 Dec 2026 09:55:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep67-getting-the-most-out-of-opus-5-6.mp3" length="7746081" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep67-2026-12-22</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:08:04</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
