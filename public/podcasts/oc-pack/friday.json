@@ -1,43 +1,43 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-25",
   "subject": "Your Friday 5: dog things for this weekend · The OC Pack",
   "headline": "5 dog things to do in Orange County this weekend.",
-  "intro": "A big adoption day in Tustin, a pet friendly Christmas night in Santa Ana, the last Santa Paws Sunday of the season, and the two winter beach walks from this week's episode. Here is the weekend:",
+  "intro": "Christmas weekend is a quiet one for big events, and a good one for long walks. A shelter dog outing in Tustin, the year round dog beach, two big off leash parks, and a canyon loop in Orange. Here is the weekend:",
   "picks": [
     {
-      "name": "Santa Paws Adoption Event at OC Animal Care, Tustin",
-      "detail": "Saturday, 11 AM to 5 PM at OC Animal Care, 1630 Victory Road. Adoption fees are waived for dogs over 25 pounds, and all other pets are $25, per the shelter. The day includes Whisker Wonderland, Pooches on the Patio, resource booths and photos with Surfer Santa."
+      "name": "Dog's Day Out at OC Animal Care, Tustin",
+      "detail": "Saturday and Sunday, sign up at OC Animal Care, 1630 Victory Road in Tustin, to take a shelter dog out for a morning in Orange County. Registration runs Wednesday through Sunday, 8 AM to noon, dogs are back by noon, and participants are 18 or older with a license and a signed waiver."
     },
     {
-      "name": "Christmas on Main Street, Santa Ana",
-      "detail": "Saturday, 5 to 9 PM at the Heritage Museum of Orange County, 3101 West Harvard Street. This pet friendly evening brings 75 or more vendors, live performances, character meet and greets and food to the historic grounds. Sip, shop and stroll the themed spaces with your dog."
+      "name": "Huntington Dog Beach, Huntington Beach",
+      "detail": "Friday through Sunday, 5 AM to 10 PM, between Seapoint and Goldenwest on Pacific Coast Highway. Open every day year round. Dogs must be leashed in the lots and on the bluff, and the sand is unfenced, so only let your dog off leash with solid recall and keep them in sight."
     },
     {
-      "name": "Santa Paws at Pacific City, Huntington Beach",
-      "detail": "Sunday, 4 to 6 PM at 21010 Pacific Coast Highway, at Santa's vintage Airstream on the Ocean Deck. This is the final Santa Paws session of the season. The visit is free and photo packages start at $44.99. Reservations are recommended and walk-ups are welcome."
+      "name": "Irvine Central Bark, Irvine",
+      "detail": "Friday through Sunday, 6:30 AM to 10 PM at 6405 Oak Canyon in Irvine. Almost three acres of fenced off leash field, with a separate area for small and frail dogs, water, covered seating and lights. Entry and parking are free. Check city field conditions after rain."
     },
     {
-      "name": "Corona del Mar State Beach, Newport Beach",
-      "detail": "Friday through Sunday, plan for the bookends: dogs are allowed on the sand before 10 AM and after 4:30 PM only, always on a leash of 6 feet or less, and never off leash. The beach is open 6 AM to 10 PM. In December the 4:30 PM return lands right around sunset."
+      "name": "Costa Mesa Bark Park, Costa Mesa",
+      "detail": "Friday, Saturday and Sunday, 7:30 AM to 8:45 PM at 890 Arlington Drive, inside TeWinkle Park. Two fenced off leash acres, with a separate area for small, elderly and disabled dogs, water and trees. The park is closed Wednesdays, and rain can close it, so check before you go."
     },
     {
-      "name": "Crystal Cove State Park bluff trail, Newport Coast",
-      "detail": "Friday through Sunday, 6 AM to sunset for day use. Dogs are welcome on paved areas only, on a leash of 6 feet or less, and are not allowed on the beach or in the backcountry. Walk the paved bluff top trail for ocean views the whole way, and stay on the pavement."
+      "name": "Peters Canyon Regional Park, Orange",
+      "detail": "Friday through Sunday, 7 AM to sunset at 8548 East Canyon View Avenue in Orange. Walk the reservoir and canyon trails with your dog on a leash of 6 feet or less. Parking is $3 a day, the lot closes at sunset, and trails can close for up to three days after rain."
     }
   ],
   "trailGuide": {
-    "name": "Crystal Cove State Park paved bluff trail, Newport Coast",
-    "parking": "Day use parking is $15 per vehicle, or $20 on special holiday and seasonal rates, at the park lots; Los Trancos runs hourly, so check the park page before you go",
-    "shade": "Mostly open bluff with little shade, so a morning walk is easiest and bring water for you and your dog",
-    "leash": "Keep your dog on a leash of 6 feet or less on paved areas only; no beach or backcountry access for dogs",
-    "note": "About two and a half miles of flat paved bluff above the shoreline, with the historic cottages and tide pools below for the humans to look at from the path. Your dog's day here is the view from up top."
+    "name": "Peters Canyon Regional Park reservoir loop, Orange",
+    "parking": "$3 per vehicle per day at the Canyon View Avenue lot, paid at a machine that takes $1 bills, quarters and Visa or Mastercard; the lot closes at sunset",
+    "shade": "Mostly open canyon and reservoir edges with little shade, with some trees near the creek; go in the morning and bring water for you and your dog",
+    "leash": "Dogs are welcome on a leash of 6 feet or less at all times",
+    "note": "Start on the Lake View Trail around the 55 acre reservoir for the flattest loop, and turn back before the big hill if your dog is new to longer walks. Check OC Parks alerts after rain, since trails can stay closed for days."
   },
   "vetPlaybook": {
-    "title": "Dental cleaning: what actually drives the bill",
-    "detail": "Anesthesia, the cleaning itself, dental X-rays and any teeth that need treatment once the vet can see below the gumline move the total more than the base cleaning price. Ask for a written estimate with each line explained, what extractions could add, and what follow up care is included, before you book."
+    "title": "Emergency visit: what drives the cost on a holiday weekend",
+    "detail": "The emergency exam, stabilization, imaging or lab work to find the problem, and any overnight monitoring move the bill more than the visit fee itself. Ask what is needed now versus what can wait for your regular vet, ask for a written estimate by range, and ask who to call for updates before you say yes."
   },
   "episode": {
-    "title": "The OC Pack — Episode 11: Winter Beach Rules: Corona del Mar and Crystal Cove",
-    "url": "https://www.thejoydigi.com/podcasts/oc-pack/11"
+    "title": "The OC Pack — Episode 12: What a Dog Year Costs in OC",
+    "url": "https://www.thejoydigi.com/podcasts/oc-pack/12"
   }
 }
