@@ -181,7 +181,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/what-to-delegate-first).
    Target query: what to delegate first as a founder. The pencil logic applied in order: trade first for the work that is lowest in value per hour and highest in hours. List a week of tasks, mark each by what it earns and what it drains, and hand off the bottom of the list before the middle. Siblings: outsource-or-do-it-myself, what-should-a-founder-never-outsource.
 
-2. How Do I Know When to Hire My First Employee? (Ch 21) — slug: when-to-hire-first-employee
+2. How Do I Know When to Hire My First Employee? (Ch 21) — slug: when-to-hire-first-employee **Published 2026-12-23**
+   (https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee).
    Target query: when to hire your first employee. Hiring is the same trade as outsourcing, made permanent. Three signs the work is ready for a person: it repeats, it has a clear done-state, and your time on it blocks higher-value work. Includes the cost of waiting too long vs hiring too early. Siblings: train-someone-to-do-what-i-do, how-to-make-my-business-run-without-me.
 
 3. How Do I Know If a New Customer Segment Is Worth Chasing? (Ch 23) — slug: is-a-new-customer-segment-worth-chasing
@@ -258,3 +259,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-17: https://www.thejoydigi.com/blog/value-created/should-i-teach-to-grow-my-business (Ch 32) — Ring 4 #11 (The Exchange).
 - 2026-12-18: https://www.thejoydigi.com/blog/value-created/train-someone-to-do-what-i-do (Ch 32) — Ring 4 #12 (The Exchange). Ring 4 complete.
 - 2026-12-22: https://www.thejoydigi.com/blog/value-created/what-to-delegate-first (Ch 21) — Ring 5 #1 (The Compass). Ring 5 opens.
+- 2026-12-23: https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee (Ch 21) — Ring 5 #2 (The Compass).
