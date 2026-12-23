@@ -3,8 +3,8 @@ title: "How to Scan Old Family Photos With Your Phone (No Scanner Needed)"
 excerpt: "You do not need a scanner, and your original photos never have to leave home. An iPhone scans with the Notes app, an Android phone with Google Drive. Soft daylight instead of flash, one photo at a time, the frame filled edge to edge: two careful minutes produces a file clean enough to restore and print large."
 date: "2026-12-22"
 coverImage: "/posts/how-to-scan-old-family-photos-with-your-phone/cover.webp"
-category: "Value, Created"
-publication: "value-created"
+category: "TheJoyDigi Journal"
+publication: "journal"
 ---
 
 You do not need a scanner, and you do not need to hand your original photos to anyone. The phone in your pocket already has a document scanner built in, and used well it produces a file clean enough to restore and print large.
