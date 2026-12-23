@@ -48,6 +48,15 @@ export const PUBLICATIONS: Publication[] = [
     launched: true,
   },
   {
+    slug: "journal",
+    name: "TheJoyDigi Journal",
+    tagline: "Notes from the shop: photo restoration, keepsakes, and tools for hosts and families.",
+    description:
+      "Shop-side writing from TheJoyDigi: how to restore and print old family photos, keepsakes worth making well, and practical tools for hosts and families.",
+    lane: "TheJoyDigi shop: restoration, keepsakes, host tools",
+    launched: true,
+  },
+  {
     slug: "anthropic-blogcast",
     name: "Anthropic Blogcast",
     tagline: "The SI industry, explained.",

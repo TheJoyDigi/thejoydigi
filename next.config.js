@@ -50,6 +50,13 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/services", destination: "/", permanent: true },
+      // TheJoyDigi Journal launch (2026-12-23): the photo scanning post
+      // moved from Value, Created to the shop's own publication.
+      {
+        source: "/blog/value-created/how-to-scan-old-family-photos-with-your-phone",
+        destination: "/blog/journal/how-to-scan-old-family-photos-with-your-phone",
+        permanent: true,
+      },
       { source: "/services/:path*", destination: "/", permanent: true },
       ...Object.entries(movedPosts).map(([slug, publication]) => ({
         source: `/blog/${slug}`,
