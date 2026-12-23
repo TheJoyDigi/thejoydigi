@@ -622,5 +622,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:08:04</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 68: Claude Opus 5.6 and Sonnet 5.6: More Intelligence, Same Price</title>
+<description>Alex and Jordan break down Anthropic&#x27;s Opus 5.6 and Sonnet 5.6 launch: stronger coding and vision, 3D builds, same pricing, and stricter safeguards for biology, cryptography, and pretraining research.</description>
+<pubDate>Wed, 23 Dec 2026 09:53:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep68-claude-opus-5-6-and-sonnet-5-6.mp3" length="11475531" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep68-2026-12-23</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:11:57</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
