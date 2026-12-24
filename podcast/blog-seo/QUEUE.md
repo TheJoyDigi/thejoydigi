@@ -185,7 +185,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee).
    Target query: when to hire your first employee. Hiring is the same trade as outsourcing, made permanent. Three signs the work is ready for a person: it repeats, it has a clear done-state, and your time on it blocks higher-value work. Includes the cost of waiting too long vs hiring too early. Siblings: train-someone-to-do-what-i-do, how-to-make-my-business-run-without-me.
 
-3. How Do I Know If a New Customer Segment Is Worth Chasing? (Ch 23) — slug: is-a-new-customer-segment-worth-chasing
+3. How Do I Know If a New Customer Segment Is Worth Chasing? (Ch 23) — slug: is-a-new-customer-segment-worth-chasing **Published 2026-12-24**
+   (https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing).
    Target query: how to know if a new customer segment is worth pursuing. Every segment prices your offer differently, so test before you pivot the whole business. One small offer, one invented-composite segment, a fixed number of conversations, and a clear read on price and pain. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
 
 4. Should I Raise My Prices Every Year? (Ch 23) — slug: should-i-raise-prices-every-year
@@ -260,3 +261,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-18: https://www.thejoydigi.com/blog/value-created/train-someone-to-do-what-i-do (Ch 32) — Ring 4 #12 (The Exchange). Ring 4 complete.
 - 2026-12-22: https://www.thejoydigi.com/blog/value-created/what-to-delegate-first (Ch 21) — Ring 5 #1 (The Compass). Ring 5 opens.
 - 2026-12-23: https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee (Ch 21) — Ring 5 #2 (The Compass).
+- 2026-12-24: https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing (Ch 23) — Ring 5 #3 (The Compass).
