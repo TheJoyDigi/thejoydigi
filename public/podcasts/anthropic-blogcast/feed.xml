@@ -631,5 +631,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:57</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 69: Updating Claude&#x27;s Constitution: Character, Roles, and a World of Agents</title>
+<description>Anthropic publishes version two of Claude&#x27;s constitution: a shorter, clearer document reframed around role and character, with new guidance for autonomous multi-agent work.</description>
+<pubDate>Thu, 24 Dec 2026 09:59:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep69-updating-claudes-constitution.mp3" length="11400716" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep69-2026-12-24</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:11:52</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
