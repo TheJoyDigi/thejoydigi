@@ -41,6 +41,14 @@ const SKINS: Record<string, { bg: string; text: string; sub: string; cta: string
     label: "Audio series",
     unit: "levels",
   },
+  "the-marketing-engineer": {
+    bg: "bg-[#14467C] bg-[linear-gradient(rgba(255,255,255,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:28px_28px]",
+    text: "text-white",
+    sub: "text-white/80",
+    cta: "border-[2.5px] border-[#0A1F33] bg-[#FFC53D] text-[#0A1F33] shadow-[4px_4px_0_#0A1F33] group-hover:-translate-y-0.5",
+    label: "Audiobook series",
+    unit: "chapters",
+  },
   "anthropic-blogcast": {
     bg: "bg-[#101418] bg-[radial-gradient(circle_at_85%_25%,rgba(226,114,91,0.35),transparent_55%)]",
     text: "text-[#F4EFE6]",
@@ -55,7 +63,7 @@ export default function Podcasts({ shows }: { shows: ShowCard[] }) {
   return (
     <MainLayout
       title="Podcasts | The Joy Digi"
-      description="Podcasts produced by The Joy Digi: Money, Mastered — an audiobook on money and investing — The OC Pack, the weekly show for Orange County pet parents, Value, Created — an audiobook on the secret of value creation — and Incentives, Decoded, a 32-chapter series on the hidden payoffs behind how people act."
+      description="Podcasts produced by The Joy Digi: Money, Mastered — an audiobook on money and investing — The OC Pack, the weekly show for Orange County pet parents, Value, Created — an audiobook on the secret of value creation — Incentives, Decoded, a 32-chapter series on the hidden payoffs behind how people act, and The Marketing Engineer, a 32-chapter series on marketing as an engineering discipline."
     >
       <Head>
         <link
@@ -81,6 +89,12 @@ export default function Podcasts({ shows }: { shows: ShowCard[] }) {
           type="application/rss+xml"
           title="Incentives, Decoded"
           href="https://www.thejoydigi.com/podcasts/incentives-decoded/feed.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="The Marketing Engineer"
+          href="https://www.thejoydigi.com/podcasts/the-marketing-engineer/feed.xml"
         />
         <link
           rel="alternate"
@@ -129,7 +143,7 @@ export default function Podcasts({ shows }: { shows: ShowCard[] }) {
 }
 
 export const getStaticProps: GetStaticProps = async () => {
-  const shows = ["incentives-decoded", "money-mastered", "oc-pack", "value-created", "anthropic-blogcast"].map((slug) => {
+  const shows = ["the-marketing-engineer", "incentives-decoded", "money-mastered", "oc-pack", "value-created", "anthropic-blogcast"].map((slug) => {
     const s = getShow(slug);
     return {
       slug,
