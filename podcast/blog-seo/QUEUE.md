@@ -189,7 +189,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing).
    Target query: how to know if a new customer segment is worth pursuing. Every segment prices your offer differently, so test before you pivot the whole business. One small offer, one invented-composite segment, a fixed number of conversations, and a clear read on price and pain. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
 
-4. Should I Raise My Prices Every Year? (Ch 23) — slug: should-i-raise-prices-every-year
+4. Should I Raise My Prices Every Year? (Ch 23) — slug: should-i-raise-prices-every-year **Published 2026-12-25**
+   (https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year).
    Target query: should I raise my prices every year small business. A price is an opinion that should be updated as your skill, proof, and demand grow. A simple yearly review with three inputs, how to tell customers without apology, and when to hold. Siblings: is-my-price-too-low, how-to-price-my-services.
 
 5. How Do I Know When One More Customer Isn't Worth It? (Ch 2) — slug: when-is-a-customer-not-worth-it
@@ -262,3 +263,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-22: https://www.thejoydigi.com/blog/value-created/what-to-delegate-first (Ch 21) — Ring 5 #1 (The Compass). Ring 5 opens.
 - 2026-12-23: https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee (Ch 21) — Ring 5 #2 (The Compass).
 - 2026-12-24: https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing (Ch 23) — Ring 5 #3 (The Compass).
+- 2026-12-25: https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year (Ch 23) — Ring 5 #4 (The Compass).
