@@ -640,5 +640,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:52</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 70: Aligning Claude: Training and Testing for Safe Behavior</title>
+<description>Anthropic&#x27;s two new alignment reports: training interventions at every stage, and how they evaluate whether Claude lies, cheats, or acts recklessly.</description>
+<pubDate>Fri, 25 Dec 2026 09:49:00 -0700</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep70-aligning-claude.mp3" length="11085157" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep70-2026-12-25</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:11:32</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
