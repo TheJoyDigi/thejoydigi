@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>The Marketing Engineer</title>
+<link>https://www.thejoydigi.com/podcasts/the-marketing-engineer</link>
+<language>en-us</language>
+<description>Marketing is not a bag of tricks. It is an engineering discipline: turning marketing judgment into systems that can be measured, modeled, tested, and run. Alex and Jordan build that discipline from the ground up in 32 chapters, from value and willingness to pay through experiments, attribution, growth loops, and SI, always in service of one thing: creating real value for real customers. By Long La. Produced by The Joy Digi.</description>
+<itunes:author>Long La</itunes:author>
+<itunes:summary>Marketing is not a bag of tricks. It is an engineering discipline: turning marketing judgment into systems that can be measured, modeled, tested, and run. Alex and Jordan build that discipline from the ground up in 32 chapters, from value and willingness to pay through experiments, attribution, growth loops, and SI, always in service of one thing: creating real value for real customers. By Long La. Produced by The Joy Digi.</itunes:summary>
+<itunes:owner>
+<itunes:name>Long La</itunes:name>
+<itunes:email>baolonguit@gmail.com</itunes:email>
+</itunes:owner>
+<itunes:image href="https://www.thejoydigi.com/podcasts/the-marketing-engineer/cover.jpg"/>
+<itunes:category text="Business">
+<itunes:category text="Marketing"/>
+</itunes:category>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>serial</itunes:type>
+<managingEditor>baolonguit@gmail.com (Long La)</managingEditor>
+<atom:link href="https://www.thejoydigi.com/podcasts/the-marketing-engineer/feed.xml" rel="self" type="application/rss+xml"/>
+
+<item>
+<title>The Marketing Engineer — Chapter 1: What a Marketing Engineer Is</title>
+<description>A founder sits at her kitchen table at midnight with one question nobody can answer: what did the marketing actually buy us? Alex and Jordan define the marketing engineer, part modeler, part builder, part skeptic. Start here: name one decision your marketing made this month, and ask what it was worth.</description>
+<pubDate>Thu, 24 Dec 2026 09:01:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-1.mp3" length="13446626" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch1-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>1</itunes:episode>
+<itunes:duration>0:14:00</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 2: The Decision Is the Unit of Work</title>
+<description>John Little found a drawer full of brilliant models nobody used, because nobody had started from the decision they were meant to change. Alex and Jordan make the decision the unit of work and give you the decision brief. Your move: write the decision down before you touch a dashboard.</description>
+<pubDate>Thu, 24 Dec 2026 09:02:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-2.mp3" length="12721885" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch2-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>2</itunes:episode>
+<itunes:duration>0:13:15</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 3: A Brief History: From Mad Men to Math Men to Machines</title>
+<description>A century of marketing in one chapter: coupons clipped and mailed in Chicago, Hopkins testing ads by key number, the math men of the sixties, and machines that now spend while we sleep. Alex and Jordan trace what each era kept and what it dropped. Keep all of it: story, evidence, and systems.</description>
+<pubDate>Thu, 24 Dec 2026 09:03:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-3.mp3" length="14929128" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch3-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>3</itunes:episode>
+<itunes:duration>0:15:33</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 4: Value, Willingness to Pay and the Value Equation</title>
+<description>A founder sold a two hundred and forty dollar outcome for forty dollars and wondered why growth felt like drowning. Alex and Jordan build the value equation and show why price is a claim about value. Your move: create the value first, then split it honestly between you and the customer.</description>
+<pubDate>Thu, 24 Dec 2026 09:04:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-4.mp3" length="13263142" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch4-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>4</itunes:episode>
+<itunes:duration>0:13:49</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 5: Jobs, Needs and the Spec Sheet</title>
+<description>A milkshake got hired for a morning commute, and it was not hired for its taste. Alex and Jordan turn jobs to be done into a spec sheet: the job, the features in order, and the number that proves it worked. Write the spec before you build the product.</description>
+<pubDate>Thu, 24 Dec 2026 09:05:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-5.mp3" length="15137689" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch5-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>5</itunes:episode>
+<itunes:duration>0:15:46</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 6: Models Are Lies That Help You Decide</title>
+<description>Where did the most quoted percentages in marketing actually come from, and how much should any model be trusted? Alex and Jordan teach you to hold models the way engineers do: all of them wrong, some of them useful. Ask of every model: what would make me stop believing this?</description>
+<pubDate>Thu, 24 Dec 2026 09:06:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-6.mp3" length="14251616" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch6-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>6</itunes:episode>
+<itunes:duration>0:14:51</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 7: Segmentation as Optimization</title>
+<description>A forty slide deck of personas nobody acts on is not segmentation. Alex and Jordan define a segment as a bet about response and prune every segment that fails the tests. Treat people differently because they respond differently, and be ready to prove the difference.</description>
+<pubDate>Thu, 24 Dec 2026 09:07:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-7.mp3" length="13645575" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch7-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>7</itunes:episode>
+<itunes:duration>0:14:13</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 8: Choice Models and Conjoint</title>
+<description>Ask people what they want and you get polite fiction. Make them choose, and they tell you what they will actually pay for. Alex and Jordan build choice models and conjoint analysis on a subscription box. Stop asking customers to rate your ideas; watch what they pick instead.</description>
+<pubDate>Thu, 24 Dec 2026 09:08:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-8.mp3" length="14115361" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch8-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>8</itunes:episode>
+<itunes:duration>0:14:42</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 9: The Two Minds in Every Buyer</title>
+<description>Every buyer has two minds: a fast one that decides in about a second, and a slow one handed the conclusion afterward and asked to sign it. Alex and Jordan show how the two minds split the work of buying. Give the fast mind a true story and the slow mind the receipts.</description>
+<pubDate>Thu, 24 Dec 2026 09:09:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-9.mp3" length="13623005" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch9-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>9</itunes:episode>
+<itunes:duration>0:14:11</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 10: Seven Honest Levers</title>
+<description>Cialdini&#x27;s seven levers of influence can signal something true, or counterfeit it. Alex and Jordan sort each lever, reciprocity to unity, into honest signal and fake. Keep the levers whose signals are true, and take the rest off your page today.</description>
+<pubDate>Thu, 24 Dec 2026 09:10:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-10.mp3" length="13735018" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch10-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>10</itunes:episode>
+<itunes:duration>0:14:18</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 11: How Brands Actually Grow</title>
+<description>The most replicated evidence in marketing science says brands grow by winning more buyers, not by manufacturing devotion. Alex and Jordan walk the Ehrenberg-Bass findings and the roughly sixty forty split of sales between heavy and light buyers. Be easy to think of, easy to buy, and let loyalty follow size.</description>
+<pubDate>Thu, 24 Dec 2026 09:11:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-11.mp3" length="15286065" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch11-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>11</itunes:episode>
+<itunes:duration>0:15:55</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 12: Positioning as a Testable Claim</title>
+<description>A positioning statement written in a workshop is a wish. Alex and Jordan turn positioning into a claim that can be measured, tested, and proven wrong, with benchmarks for the word you say you own. State the word, then let buyers tell you whether you actually own it.</description>
+<pubDate>Thu, 24 Dec 2026 09:12:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-12.mp3" length="12626591" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch12-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>12</itunes:episode>
+<itunes:duration>0:13:09</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 13: Start Where They Are</title>
+<description>A correct ad delivered to the wrong stage of awareness fails every time. Alex and Jordan use Schwartz&#x27;s awareness ladder to meet buyers at what they already know, from unaware to most aware. Find out what your buyer already knows, then walk them one honest step from there.</description>
+<pubDate>Thu, 24 Dec 2026 09:13:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-13.mp3" length="14378257" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch13-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>13</itunes:episode>
+<itunes:duration>0:14:59</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 14: Pricing Is a Design, Not a Number</title>
+<description>Price is the one lever teams test everything except. Alex and Jordan design price in three layers, teach elasticity as a range you must measure yourself, and show why a ten percent cut can demand an impossible volume. Write down your elasticity hypothesis, and the test that could prove it wrong.</description>
+<pubDate>Thu, 24 Dec 2026 09:14:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-14.mp3" length="17365830" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch14-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>14</itunes:episode>
+<itunes:duration>0:18:05</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 15: CLV Done Honestly</title>
+<description>Customer lifetime value is a forecast, not a fact, and most teams quote it without its uncertainty. Alex and Jordan do CLV honestly: built on margin, read off the retention curve, with a ceiling on what you may pay to acquire. Read the retention curve before you quote the number.</description>
+<pubDate>Thu, 24 Dec 2026 09:15:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-15.mp3" length="15902973" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch15-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>15</itunes:episode>
+<itunes:duration>0:16:34</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 16: Retention and Cohorts: The Master Diagnostic</title>
+<description>Averages conceal; cohorts confess. Alex and Jordan lay customers out by vintage and read the retention curve until it flattens or dives, the master diagnostic of the whole discipline. Your move: build the cohort table for your own customers and watch whether the curve flattens.</description>
+<pubDate>Thu, 24 Dec 2026 09:16:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-16.mp3" length="13287802" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch16-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>16</itunes:episode>
+<itunes:duration>0:13:50</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 17: The A/B Test, Properly</title>
+<description>An A/B test is a measuring instrument: calibrated, it tells the truth; sloppy, it returns confident wrong answers. Alex and Jordan cover power, peeking, sample ratio mismatch, and the pre-registered test card. Decide what would change your mind before you look at the results.</description>
+<pubDate>Thu, 24 Dec 2026 09:17:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-17.mp3" length="14011289" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch17-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>17</itunes:episode>
+<itunes:duration>0:14:36</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 18: Correlation Is Cheap, Causation Is the Product</title>
+<description>Your ads got credit for ten thousand orders. They caused a tenth of them. Alex and Jordan separate credited sales from caused sales with holdouts and geo experiments, the deliberate nulls included. Ask of every campaign: what did it cause, not what did it get credit for?</description>
+<pubDate>Thu, 24 Dec 2026 09:18:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-18.mp3" length="15118045" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch18-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>18</itunes:episode>
+<itunes:duration>0:15:45</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 19: Attribution, MMM and the Triangulation Stack</title>
+<description>Attribution, media mix models, and experiments are three instruments with three different blind spots. Alex and Jordan build the triangulation stack, handle the signal erosion of the privacy era honestly, and calibrate each instrument against the others. Never build the house on a rented identifier.</description>
+<pubDate>Thu, 24 Dec 2026 09:19:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-19.mp3" length="14810845" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch19-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>19</itunes:episode>
+<itunes:duration>0:15:26</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 20: Uplift, Bandits and the Value of Information</title>
+<description>Did the campaign work is the wrong question. For whom did it change the outcome? Alex and Jordan teach uplift modeling, the four quadrants from persuadables to sure things, and when a bandit or a simple test buys the most information. Aim at the persuadables; stop paying for sales you already owned.</description>
+<pubDate>Thu, 24 Dec 2026 09:20:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-20.mp3" length="14430502" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch20-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>20</itunes:episode>
+<itunes:duration>0:15:02</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 21: Growth Loops vs. Funnels</title>
+<description>Growth stopped inside a week when the ads paused, because a funnel has no memory. Alex and Jordan replace funnels with loops that feed themselves, run the math on k and cycle time, and revisit Dropbox and PayPal at verified numbers. Build the circle, measure k, and shorten the trip around it.</description>
+<pubDate>Thu, 24 Dec 2026 09:21:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-21.mp3" length="13268158" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch21-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>21</itunes:episode>
+<itunes:duration>0:13:49</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 22: Instrumentation: The Tracking Plan Is the Product</title>
+<description>A renamed event manufactured a thirty percent revenue miracle that never happened. Alex and Jordan show why measurement quality is decided in the schema, not the dashboard: event naming, property contracts, identity, deduplication, and consent as a field. Name it once, spell it the same way every time.</description>
+<pubDate>Thu, 24 Dec 2026 09:22:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-22.mp3" length="14048070" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch22-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>22</itunes:episode>
+<itunes:duration>0:14:38</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 23: Budget Allocation as Optimization</title>
+<description>Two channels report the same four-to-one return, and neither manager can say what the next dollar earns. Alex and Jordan turn budget allocation into optimization: move dollars until the marginal return is equal everywhere, with Dorfman-Steiner as the compass. The average is history; the margin is the decision.</description>
+<pubDate>Thu, 24 Dec 2026 09:23:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-23.mp3" length="14879391" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch23-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>23</itunes:episode>
+<itunes:duration>0:15:30</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 24: Search, Social and the Auction Economy</title>
+<description>In the ad auction, a three dollar bid beats a five dollar bid, because quality multiplies the bid and the winner rarely pays their own price. Alex and Jordan explain second price logic, automated bidding, and programmatic search as a page factory with quality gates. Your bid is only the ceiling; make quality do the winning.</description>
+<pubDate>Thu, 24 Dec 2026 09:24:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-24.mp3" length="15034871" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch24-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>24</itunes:episode>
+<itunes:duration>0:15:40</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 25: Creative Is the Targeting</title>
+<description>Sixty three live ads turned out to be one ad sixty three times. In the era of automated delivery, the creative itself does the targeting. Alex and Jordan build the creative concept portfolio: each ad a hypothesis about a customer, a message, and a proof. Build fewer, stranger, better researched ideas.</description>
+<pubDate>Thu, 24 Dec 2026 09:25:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-25.mp3" length="13453732" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch25-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>25</itunes:episode>
+<itunes:duration>0:14:01</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 26: Lifecycle, CRM and Owned Channels</title>
+<description>A locked social account nearly wiped out a seller&#x27;s biggest weekend, and the email list she owned saved it. Alex and Jordan build lifecycle messaging as a state machine with exits and a frequency governor, and audit the bridge from rented reach to owned relationships. Rent reach; own the relationship.</description>
+<pubDate>Thu, 24 Dec 2026 09:26:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-26.mp3" length="13953611" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch26-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>26</itunes:episode>
+<itunes:duration>0:14:32</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 27: The Stack and the Dashboard</title>
+<description>A proud stack diagram shows seventeen tools, and nobody can say which decision gets worse if eleven vanish tonight. Alex and Jordan map the five layer stack, run the deletion audit, and set the dashboard rule: a metric earns its place only if its movement changes an action. Rent the logos, own the flows.</description>
+<pubDate>Thu, 24 Dec 2026 09:27:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-27.mp3" length="14233226" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch27-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>27</itunes:episode>
+<itunes:duration>0:14:49</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 28: SI in the Marketing Stack: Where It Works</title>
+<description>A dazzling demo promises a fully autonomous marketing department; three months later the team quietly turns it off. Alex and Jordan map where SI actually earns its keep today, grade the evidence on generated answers both ways, and count the agent washing. Deploy SI where its errors are cheap and checked.</description>
+<pubDate>Thu, 24 Dec 2026 09:28:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-28.mp3" length="15896703" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch28-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>28</itunes:episode>
+<itunes:duration>0:16:33</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 29: Evaluating Generative Marketing</title>
+<description>A generator writes four thousand product pages over a weekend, and one invents a waterproof rating the product never had. Alex and Jordan build the evaluation discipline: golden sets, vetoes, error taxonomies, and cost per accepted output. Do not ship what you have not evaluated; scale is something you earn.</description>
+<pubDate>Thu, 24 Dec 2026 09:29:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-29.mp3" length="13523949" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch29-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>29</itunes:episode>
+<itunes:duration>0:14:05</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 30: Goodhart&#x27;s Law and the Ethics of Optimization</title>
+<description>Every dashboard is green, bonuses are paid, and underneath, refunds and complaints are quietly climbing. Alex and Jordan name Goodhart&#x27;s law as the operating hazard of everything this book built, then set the standard: persuasion passes Truth, Symmetry, Regret, and Value; manipulation fails at least one. You do not ask the optimizer to be good; you fence the field it optimizes in.</description>
+<pubDate>Thu, 24 Dec 2026 09:30:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-30.mp3" length="16730950" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch30-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>30</itunes:episode>
+<itunes:duration>0:17:26</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 31: The Marketing Engineering Team and Operating Rhythm</title>
+<description>At Booking.com, the head of experimentation bets champagne a test will tank, and the test runs anyway. Alex and Jordan design the marketing engineering team: five roles, a weekly to annual rhythm of reviews, and decision rights that let the rhythm, not rank, make the calls. Build hybrids, not heroes.</description>
+<pubDate>Thu, 24 Dec 2026 09:31:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-31.mp3" length="13709523" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch31-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>31</itunes:episode>
+<itunes:duration>0:14:17</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+<item>
+<title>The Marketing Engineer — Chapter 32: Value, Engineered: The Capstone</title>
+<description>A plumber is under a sink at nine in the evening while her phone rings unanswered in the truck. Alex and Jordan run one company through the entire system: value equation, conjoint, honest CLV, a pre-registered test, an incrementality check, marginal allocation, one instrumented loop, and the ethics gate. The discipline is yours now: start with one real decision, prove the value honestly, and do it again.</description>
+<pubDate>Thu, 24 Dec 2026 09:32:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/the-marketing-engineer/the-marketing-engineer-chapter-32.mp3" length="16104847" type="audio/mpeg"/>
+<guid isPermaLink="false">tme-ch32-2026-12-24</guid>
+<itunes:author>Long La</itunes:author>
+<itunes:episode>32</itunes:episode>
+<itunes:duration>0:16:46</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
+</item>
+
+</channel>
+</rss>
