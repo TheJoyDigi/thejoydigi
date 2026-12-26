@@ -193,7 +193,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year).
    Target query: should I raise my prices every year small business. A price is an opinion that should be updated as your skill, proof, and demand grow. A simple yearly review with three inputs, how to tell customers without apology, and when to hold. Siblings: is-my-price-too-low, how-to-price-my-services.
 
-5. How Do I Know When One More Customer Isn't Worth It? (Ch 2) — slug: when-is-a-customer-not-worth-it
+5. How Do I Know When One More Customer Isn't Worth It? (Ch 2) — slug: when-is-a-customer-not-worth-it **Published 2026-12-26**
+   (https://www.thejoydigi.com/blog/value-created/when-is-a-customer-not-worth-it).
    Target query: when to fire a bad customer. The marginal customer can cost more than they pay: extra time, discounts, and attention drawn from your best accounts. A quick marginal-value check on a customer, and three polite ways to say no or reprice. Siblings: should-i-offer-volume-discounts, why-am-i-busy-but-not-making-money.
 
 6. Should I Create a Cheaper Version of My Product? (Ch 2) — slug: should-i-create-a-cheaper-version-of-my-product
@@ -264,3 +265,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-23: https://www.thejoydigi.com/blog/value-created/when-to-hire-first-employee (Ch 21) — Ring 5 #2 (The Compass).
 - 2026-12-24: https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing (Ch 23) — Ring 5 #3 (The Compass).
 - 2026-12-25: https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year (Ch 23) — Ring 5 #4 (The Compass).
+- 2026-12-26: https://www.thejoydigi.com/blog/value-created/when-is-a-customer-not-worth-it (Ch 2) — Ring 5 #5 (The Compass).
