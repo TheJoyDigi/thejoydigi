@@ -197,7 +197,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/when-is-a-customer-not-worth-it).
    Target query: when to fire a bad customer. The marginal customer can cost more than they pay: extra time, discounts, and attention drawn from your best accounts. A quick marginal-value check on a customer, and three polite ways to say no or reprice. Siblings: should-i-offer-volume-discounts, why-am-i-busy-but-not-making-money.
 
-6. Should I Create a Cheaper Version of My Product? (Ch 2) — slug: should-i-create-a-cheaper-version-of-my-product
+6. Should I Create a Cheaper Version of My Product? (Ch 2) — slug: should-i-create-a-cheaper-version-of-my-product **Published 2026-12-27**
+   (https://www.thejoydigi.com/blog/value-created/should-i-create-a-cheaper-version-of-my-product).
    Target query: should I offer a cheaper version of my product. Willingness to pay falls with each extra unit, and tiers let you serve buyers the full price misses without cutting it for everyone. When a lite version widens the market, and when it only cannibalizes your best sale. Siblings: should-i-offer-volume-discounts, is-my-price-too-low.
 
 7. How Do I Package What I Know Into a Paid Product? (Ch 32) — slug: package-what-i-know-into-a-paid-product
@@ -266,3 +267,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-24: https://www.thejoydigi.com/blog/value-created/is-a-new-customer-segment-worth-chasing (Ch 23) — Ring 5 #3 (The Compass).
 - 2026-12-25: https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year (Ch 23) — Ring 5 #4 (The Compass).
 - 2026-12-26: https://www.thejoydigi.com/blog/value-created/when-is-a-customer-not-worth-it (Ch 2) — Ring 5 #5 (The Compass).
+- 2026-12-27: https://www.thejoydigi.com/blog/value-created/should-i-create-a-cheaper-version-of-my-product (Ch 2) — Ring 5 #6 (The Compass).
