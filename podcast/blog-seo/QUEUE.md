@@ -201,7 +201,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/should-i-create-a-cheaper-version-of-my-product).
    Target query: should I offer a cheaper version of my product. Willingness to pay falls with each extra unit, and tiers let you serve buyers the full price misses without cutting it for everyone. When a lite version widens the market, and when it only cannibalizes your best sale. Siblings: should-i-offer-volume-discounts, is-my-price-too-low.
 
-7. How Do I Package What I Know Into a Paid Product? (Ch 32) — slug: package-what-i-know-into-a-paid-product
+7. How Do I Package What I Know Into a Paid Product? (Ch 32) — slug: package-what-i-know-into-a-paid-product **Published 2026-12-28**
+   (https://www.thejoydigi.com/blog/value-created/package-what-i-know-into-a-paid-product).
    Target query: how to turn expertise into a paid product. Knowledge is the one asset you can sell and keep. Pick the one problem you solve most often, shape the answer as a course, template, or workshop, and sell it once before you build it. Siblings: should-i-teach-to-grow-my-business, turn-lessons-into-business-assets.
 
 8. How Do I Teach Customers So They Trust Me Before They Buy? (Ch 32) — slug: teach-customers-before-they-buy
@@ -268,3 +269,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-25: https://www.thejoydigi.com/blog/value-created/should-i-raise-prices-every-year (Ch 23) — Ring 5 #4 (The Compass).
 - 2026-12-26: https://www.thejoydigi.com/blog/value-created/when-is-a-customer-not-worth-it (Ch 2) — Ring 5 #5 (The Compass).
 - 2026-12-27: https://www.thejoydigi.com/blog/value-created/should-i-create-a-cheaper-version-of-my-product (Ch 2) — Ring 5 #6 (The Compass).
+- 2026-12-28: https://www.thejoydigi.com/blog/value-created/package-what-i-know-into-a-paid-product (Ch 32) — Ring 5 #7 (The Compass).
