@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14100d">
+<title>Musa Specialty Coffee — Concept Homepage</title>
+<meta name="description" content="Concept homepage for Musa Specialty Coffee, a mobile coffee cart serving LA and Orange County.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314100d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c9803a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14100d;--cream:#f3ead9;--copper:#c9803a;
+  --copper-deep:#80491a;
+  --line-d:rgba(243,234,217,.18);--line-l:rgba(20,16,13,.2);
+  --mute-d:rgba(243,234,217,.72);--mute-l:rgba(20,16,13,.72);
+  --pad:clamp(18px,4.5vw,64px);
+  --disp:"Archivo","Arial Black",system-ui,sans-serif;
+  --lab:"Space Grotesk",ui-monospace,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font:400 16px/1.6 var(--disp);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+section,footer{scroll-margin-top:var(--nav-h,64px)}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.lab{font-family:var(--lab);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.disp{font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:.015em;line-height:.98}
+h2.disp{font-size:clamp(32px,6.4vw,88px);text-wrap:balance}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--cream);color:var(--ink);padding:10px 14px}
+
+.concept{background:var(--cream);color:var(--ink);text-align:center;padding:7px 16px;font:500 12px/1.45 var(--lab);letter-spacing:.02em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,16,13,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line-d)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding-top:10px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-weight:900;font-stretch:125%;font-size:22px;letter-spacing:.16em}
+.brand span{font:500 9px/1 var(--lab);letter-spacing:.34em;margin-top:5px;color:var(--copper)}
+.links{grid-column:1/-1;order:3;display:flex;justify-content:space-between;border-top:1px solid var(--line-d);margin-top:10px}
+.links a{padding:11px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.links a:hover::after{transform:scaleX(1)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 22px;border:1px solid currentColor;font:700 12px/1.2 var(--lab);letter-spacing:.18em;text-transform:uppercase;text-align:center;cursor:pointer;background:transparent;color:inherit;transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.btn i{font-style:normal;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover i{transform:translateX(5px)}
+.btn-c{background:var(--copper);border-color:var(--copper);color:var(--ink)}
+.btn-c:hover{background:var(--cream);border-color:var(--cream)}
+.btn-o:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.nav .btn{min-height:40px;padding:10px 14px;letter-spacing:.12em;font-size:11px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;padding-top:28px;padding-bottom:0}
+.shot{order:-1;position:relative;margin:0 10px 0 0}
+.shot::before{content:"";position:absolute;inset:12px -10px -12px 12px;border:1px solid var(--copper)}
+.shot .frame{position:relative;overflow:hidden;aspect-ratio:3/2;background:#221a14}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+.shot figcaption{position:relative;margin-top:22px;font:400 11px/1.4 var(--lab);letter-spacing:.08em;color:var(--mute-d);text-align:right}
+.hero h1{font-size:clamp(28px,9.4vw,72px);overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero .sub{margin-top:20px;max-width:44ch;font-size:17px;color:var(--mute-d)}
+.live{margin-top:22px;display:flex;gap:13px;align-items:flex-start;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:14px 0;font:500 14px/1.5 var(--lab)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--copper);margin-top:6px;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,128,58,.7)}70%,100%{box-shadow:0 0 0 10px rgba(201,128,58,0)}}
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-d);margin-top:14px}
+.stats div{padding:18px 8px 22px;border-left:1px solid var(--line-d);min-width:0}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font:500 clamp(24px,4.6vw,48px)/1.1 var(--lab);letter-spacing:-.02em}
+.stats span{display:block;margin-top:6px;font:500 10px/1.5 var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d)}
+
+/* shared section head */
+.light{background:var(--cream);color:var(--ink)}
+.sec{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
+.head{display:grid;gap:16px;border-top:1px solid currentColor;padding-top:18px;margin-bottom:clamp(34px,5vw,64px)}
+.head .lab{color:var(--copper)}
+.light .head .lab{color:var(--copper-deep)}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr)}
+.step{display:grid;grid-template-columns:clamp(64px,19vw,104px) minmax(0,1fr);gap:14px;padding:28px 0;border-top:1px solid var(--line-l)}
+.num{font:400 clamp(48px,14vw,76px)/.9 var(--lab);letter-spacing:-.05em;color:var(--copper-deep)}
+.step h3,.pk h3{font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--mute-l);font-size:15.5px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
+.pic{overflow:hidden;aspect-ratio:4/5;background:#221a14}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.05)}
+.pics .pic+.pic{margin-top:36px}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.group+.group{margin-top:52px}
+.group h3{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--cream)}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:72px;padding:14px 0;border-bottom:1px solid var(--line-d);transition:padding .3s,background-color .3s}
+.rows li:hover{padding-left:14px;padding-right:14px;background:rgba(201,128,58,.1)}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(15px,2.3vw,21px);line-height:1.3}
+.tag{font:700 9.5px/1 var(--lab);letter-spacing:.16em;border:1px solid var(--copper);color:var(--copper);padding:5px 7px}
+.price{font:500 clamp(18px,2.6vw,26px)/1 var(--lab);font-variant-numeric:tabular-nums}
+.foot-note{margin-top:22px;color:var(--mute-d);font:400 13px/1.6 var(--lab)}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+
+/* markets */
+.mk-grid{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink)}
+.mk{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;transition:background-color .4s,color .4s}
+.mk+.mk{border-top:1px solid var(--ink)}
+.mk.next{background:var(--ink);color:var(--cream)}
+.mk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
+.badge{font:700 10px/1 var(--lab);letter-spacing:.18em;text-transform:uppercase;background:var(--copper);color:var(--ink);padding:8px 10px}
+.badge:empty{display:none}
+.day{font-size:clamp(34px,6vw,72px)}
+.date{font:500 clamp(30px,4.4vw,52px)/1 var(--lab);letter-spacing:-.03em;color:var(--copper-deep)}
+.mk.next .date{color:var(--copper)}
+.mk h3{font-size:18px;line-height:1.35;font-weight:800}
+.mk address{font-style:normal;font-size:14.5px;opacity:.8}
+.hours{margin-top:auto;border-top:1px solid currentColor;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 17px/1.4 var(--lab)}
+.hours a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+.mk-foot{display:grid;gap:22px;margin-top:28px;align-items:center}
+.mk-foot p{font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.45}
+.mk-foot p small{display:block;margin-top:10px;font:400 13px/1.6 var(--lab);color:var(--mute-l)}
+.mk-foot p a{text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:4px;overflow-wrap:anywhere}
+.mk-foot .pic{aspect-ratio:16/9}
+
+/* events */
+.events{background:radial-gradient(90% 55% at 85% 0%,rgba(201,128,58,.34),transparent 70%),#2b1a0d;border-top:6px solid var(--copper)}
+.events h2.disp{font-size:clamp(40px,10.5vw,136px)}
+.events .intro{max-width:54ch;font-size:clamp(17px,2vw,20px);color:var(--mute-d)}
+.pks{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line-d)}
+.pk{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;transition:transform .35s}
+.pk+.pk{border-top:1px solid var(--line-d)}
+.pk:hover{transform:translateY(-6px)}
+.pk.hot{background:var(--cream);color:var(--ink)}
+.pk h3{font-size:21px}
+.pk .big{font:400 clamp(60px,8vw,104px)/.9 var(--lab);letter-spacing:-.06em;color:var(--copper)}
+.pk.hot .big{color:var(--copper-deep)}
+.pk .big small{display:block;font:500 11px/1.6 var(--lab);letter-spacing:.18em;text-transform:uppercase;color:inherit;margin-top:12px}
+.pk ul{list-style:none;font:500 14px/1.5 var(--lab)}
+.pk li{border-top:1px solid var(--line-d);padding:11px 0}
+.pk.hot li{border-color:var(--line-l)}
+.pk .btn{margin-top:auto}
+.pk.hot .btn{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.pk.hot .btn:hover{background:var(--copper);border-color:var(--copper);color:var(--ink)}
+.incl{margin-top:20px;font:500 14px/1.6 var(--lab)}
+.incl small{display:block;color:var(--mute-d);font-size:12.5px}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:clamp(56px,8vw,104px);scroll-margin-top:var(--nav-h,64px)}
+.book h3.disp{font-size:clamp(26px,3.6vw,46px);margin-bottom:18px}
+.proof{margin-top:30px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips li{border:1px solid var(--line-d);padding:9px 13px;font:500 13px/1.4 var(--lab);transition:border-color .25s,color .25s}
+.chips li:hover{border-color:var(--copper);color:var(--copper)}
+.panel{background:var(--cream);color:var(--ink);padding:clamp(20px,3.6vw,48px)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.f{display:flex;flex-direction:column;min-width:0}
+.f label{font:700 11px/1.4 var(--lab);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.f label span{font-weight:400;opacity:.7}
+.f input,.f select,.f textarea{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;color:var(--ink);font:500 16px/1.4 var(--lab);padding:10px 0;min-height:46px;transition:border-color .2s,box-shadow .2s}
+.f input[type=date]{-webkit-appearance:none;appearance:none}
+.f textarea{resize:vertical;min-height:88px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--copper-deep);box-shadow:0 2px 0 var(--copper-deep)}
+.f [aria-invalid=true]{border-color:#a32a12;box-shadow:0 2px 0 #a32a12}
+.err{font:500 12.5px/1.4 var(--lab);color:#a32a12;min-height:18px;margin-top:5px}
+form .btn{width:100%}
+.panel form .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.done{display:none}
+.done:focus{outline:none}
+.done .mark{font:400 80px/1 var(--lab);color:var(--copper-deep)}
+.done p{font:600 clamp(19px,2.4vw,26px)/1.45 var(--disp);margin:16px 0 28px}
+
+/* footer */
+.find{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line-d)}
+.find>div{padding:24px 0;border-bottom:1px solid var(--line-d);min-width:0}
+.find .lab{color:var(--copper);display:block;margin-bottom:10px}
+.find a{display:inline-block;font-weight:700;font-size:clamp(16px,1.7vw,20px);overflow-wrap:anywhere;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
+.find a:hover{color:var(--copper);border-color:var(--copper)}
+.wordmark{font-weight:900;font-stretch:125%;font-size:clamp(56px,20vw,270px);line-height:.85;letter-spacing:.04em;text-align:center;color:var(--copper);margin:56px 0 36px;white-space:nowrap}
+.legal{font:400 12.5px/1.8 var(--lab);color:var(--mute-d);text-align:center;padding-bottom:34px}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (min-width:600px){
+  .ctas{flex-direction:row;flex-wrap:wrap}
+  form{grid-template-columns:1fr 1fr}
+  .wide{grid-column:1/-1}
+}
+@media (min-width:760px){
+  .nav .wrap{grid-template-columns:1fr auto 1fr;padding-top:0;min-height:68px}
+  .links{grid-column:auto;order:0;gap:36px;border:0;margin:0}
+  .nav .btn{justify-self:end;padding:10px 20px}
+  .head{grid-template-columns:1fr 3fr;gap:32px}
+  .story{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:24px 28px 8px;border-left:1px solid var(--line-l)}
+  .step:first-child{border-left:0;padding-left:0}
+  .num{font-size:clamp(76px,9vw,128px)}
+  .pics{grid-template-columns:7fr 5fr;gap:24px;margin-top:48px}
+  .pics .pic{aspect-ratio:4/3}
+  .pics .pic+.pic{aspect-ratio:4/5;margin-top:0}
+  .mk-grid{grid-template-columns:1fr 1fr}
+  .mk+.mk{border-top:0;border-left:1px solid var(--ink)}
+  .mk-foot{grid-template-columns:1fr 1fr;gap:40px}
+  .find{grid-template-columns:1.3fr 1.3fr 1fr}
+  .find>div{padding:28px 24px;border-left:1px solid var(--line-d)}
+  .find>div:first-child{border-left:0;padding-left:0}
+}
+@media (min-width:980px){
+  .hero .wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:28px;min-height:calc(100svh - var(--nav-h,69px));align-content:center;padding-top:36px}
+  .copy{grid-column:1/7;grid-row:1;position:relative;z-index:2;align-self:center}
+  .shot{grid-column:7/13;grid-row:1;order:0;align-self:center}
+  .shot .frame{aspect-ratio:4/5;max-height:calc(100svh - 280px);min-height:440px;width:100%}
+  .shot img{object-position:58% 50%}
+  .hero h1{font-size:clamp(42px,4.4vw,62px)}
+  .stats{grid-column:1/-1;margin-top:0}
+  .menu-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px}
+  .side{grid-template-columns:1fr;position:sticky;top:96px;align-self:start}
+  .side .pic{aspect-ratio:1;max-height:calc((100vh - 130px)/2);width:100%}
+  .pks{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .pk+.pk{border-top:0;border-left:1px solid var(--line-d)}
+  .book{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+}
+@media (max-width:359px){
+  .nav .btn{padding:9px 10px;letter-spacing:.08em;font-size:10px}
+  .stats span{letter-spacing:.06em;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .btn:hover,.pk:hover,.shot:hover img,.pic:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="concept">Concept homepage designed for Musa Specialty Coffee — menu details are samples the owner can correct.</p>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Musa Specialty Coffee, top of page"><b>MUSA</b><span>SPECIALTY COFFEE</span></a>
+    <nav class="links lab" aria-label="Main">
+      <a href="#menu">Menu</a><a href="#markets">Markets</a><a href="#events">Events</a>
+    </nav>
+    <a class="btn btn-c" href="#events">Book the cart</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <figure class="shot">
+      <div class="frame"><img src="images/hero-cart.jpg" width="1200" height="800" alt="A cream-colored coffee trailer with an espresso bar, string lights and market stalls behind it" fetchpriority="high"></div>
+      <figcaption>Illustrative photography — not Musa’s actual cart.</figcaption>
+    </figure>
+    <div class="copy">
+      <h1 class="disp" id="h1">May Musa <em>elevate</em> your coffee movement.</h1>
+      <p class="sub">Specialty coffee from a mobile cart — farmers markets and private events across LA &amp; Orange County.</p>
+      <p class="live"><span class="dot" aria-hidden="true"></span><span id="live">Markets every Tuesday in Fullerton and Sunday in Irvine.</span></p>
+      <div class="ctas">
+        <a class="btn btn-c" href="#events">Book the cart for your event <i aria-hidden="true">→</i></a>
+        <a class="btn btn-o" href="#markets">See this week’s markets <i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>5.0</strong><span>Rated by market customers</span></div>
+      <div><strong>2026</strong><span>Established</span></div>
+      <div><strong>LA+OC</strong><span>Markets and events</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="story" aria-labelledby="story-h">
+  <div class="wrap sec">
+    <div class="head rv"><p class="lab">The story</p><h2 class="disp" id="story-h">Built from ground zero.</h2></div>
+    <div class="story">
+      <article class="step rv"><p class="num" aria-hidden="true">01</p><div><h3>From ground zero</h3><p>A specialty coffee brand built from scratch at Orange County farmers markets.</p></div></article>
+      <article class="step rv"><p class="num" aria-hidden="true">02</p><div><h3>The cart</h3><p>Custom-built stainless steel, a red wood top and a white canopy.</p></div></article>
+      <article class="step rv"><p class="num" aria-hidden="true">03</p><div><h3>Japan, studied</h3><p>An October 2026 trip through Japan’s specialty coffee scene and coffee omakase, brought home to the cart.</p></div></article>
+    </div>
+    <div class="pics rv">
+      <div class="pic"><img src="images/espresso.jpg" width="1000" height="1000" loading="lazy" alt="Espresso pouring from a portafilter into a cream cup"></div>
+      <div class="pic"><img src="images/pour-over.jpg" width="1000" height="1000" loading="lazy" alt="Water pouring from a copper kettle into a pour-over dripper"></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap sec">
+    <div class="head rv"><p class="lab">The menu</p><h2 class="disp" id="menu-h">On the cart.</h2></div>
+    <div class="menu-grid">
+      <div>
+        <div class="group rv">
+          <h3 class="lab"><span>Espresso</span><span>USD</span></h3>
+          <ul class="rows">
+            <li><span class="item">Espresso</span><span class="price">$4.00</span></li>
+            <li><span class="item">Cortado</span><span class="price">$4.50</span></li>
+            <li><span class="item">Cappuccino</span><span class="price">$5.00</span></li>
+            <li><span class="item">Caffè Latte</span><span class="price">$5.50</span></li>
+            <li><span class="item">Cream Latte <span class="tag">Market favorite</span></span><span class="price">$6.50</span></li>
+            <li><span class="item">Cold Brew</span><span class="price">$5.00</span></li>
+          </ul>
+        </div>
+        <div class="group rv">
+          <h3 class="lab"><span>Matcha &amp; more</span><span>USD</span></h3>
+          <ul class="rows">
+            <li><span class="item">Ceremonial Matcha Latte <span class="tag">Signature</span></span><span class="price">$7.00</span></li>
+            <li><span class="item">Dairy-Free Matcha Latte</span><span class="price">$7.00</span></li>
+          </ul>
+          <p class="foot-note">Menu rotates with the season. Prices shown are sample prices.</p>
+        </div>
+      </div>
+      <div class="side rv">
+        <div class="pic"><img src="images/latte-art.jpg" width="1000" height="1000" loading="lazy" alt="Latte with leaf-shaped latte art, seen from above"></div>
+        <div class="pic"><img src="images/cold-brew.jpg" width="1000" height="1000" loading="lazy" alt="Tall glass of cold brew over ice"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="markets" aria-labelledby="mk-h">
+  <div class="wrap sec">
+    <div class="head rv"><p class="lab">Weekly markets</p><h2 class="disp" id="mk-h">Find us twice a week.</h2></div>
+    <div class="mk-grid rv">
+      <article class="mk" data-market="tue">
+        <div class="mk-top"><p class="lab">Every week</p><p class="badge"></p></div>
+        <p class="disp day">Tuesday</p>
+        <p class="date">3–7 PM</p>
+        <h3>Placentia Certified Farmers Market</h3>
+        <address>Fullerton Crossroads Center<br>3334 Yorba Linda Blvd, Fullerton</address>
+        <p class="hours"><span>3–7 PM</span><a href="https://www.google.com/maps/search/?api=1&amp;query=3334+Yorba+Linda+Blvd+Fullerton+CA" target="_blank" rel="noopener">Directions ↗</a></p>
+      </article>
+      <article class="mk" data-market="sun">
+        <div class="mk-top"><p class="lab">Every week</p><p class="badge"></p></div>
+        <p class="disp day">Sunday</p>
+        <p class="date">10 AM–2 PM</p>
+        <h3>Stonegate Farmers Market</h3>
+        <address>Stonegate Elementary (formerly Great Park)<br>100 Honors, Irvine</address>
+        <p class="hours"><span>10 AM–2 PM</span><a href="https://www.google.com/maps/search/?api=1&amp;query=100+Honors+Irvine+CA+92620" target="_blank" rel="noopener">Directions ↗</a></p>
+      </article>
+    </div>
+    <div class="mk-foot rv">
+      <div class="pic"><img src="images/beans.jpg" width="1000" height="1000" loading="lazy" alt="Copper scoop resting in roasted coffee beans"></div>
+      <p>Plus pop-ups and events across LA &amp; OC — follow <a href="https://www.instagram.com/musaspecialtycoffee/" target="_blank" rel="noopener">@musaspecialtycoffee</a> for drops.<small>Dates follow the regular weekly schedule, in Pacific time. Check Instagram for holiday or weather changes.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events" aria-labelledby="ev-h">
+  <div class="wrap sec">
+    <div class="rv">
+      <p class="lab" style="color:var(--copper);margin-bottom:20px">Private events</p>
+      <h2 class="disp" id="ev-h">The cart, at your event.</h2>
+    </div>
+    <div class="head rv" style="margin-top:36px"><p class="lab">How booking works</p><p class="intro">Today bookings happen by Instagram DM. This is the upgrade — one form, real details, a reply within two business days.</p></div>
+
+    <div class="pks rv">
+      <article class="pk">
+        <p class="lab">Package 01</p>
+        <h3>Market Style</h3>
+        <p class="big">50<small>Up to 50 guests</small></p>
+        <ul><li>2-hour service window</li><li>Full market menu</li></ul>
+        <a class="btn" href="#inquire" data-guests="50">Ask about this <i aria-hidden="true">→</i></a>
+      </article>
+      <article class="pk hot">
+        <p class="lab">Package 02 · Featured</p>
+        <h3>Celebration</h3>
+        <p class="big">150<small>Up to 150 guests</small></p>
+        <ul><li>3-hour service window</li><li>Full menu + matcha bar</li></ul>
+        <a class="btn" href="#inquire" data-guests="150">Ask about this <i aria-hidden="true">→</i></a>
+      </article>
+      <article class="pk">
+        <p class="lab">Package 03</p>
+        <h3>Full Production</h3>
+        <p class="big">150+<small>150+ guests</small></p>
+        <ul><li>Custom service window</li><li>Second barista + custom menu</li></ul>
+        <a class="btn" href="#inquire" data-guests="">Ask about this <i aria-hidden="true">→</i></a>
+      </article>
+    </div>
+    <p class="incl">Every package: cart, barista, cups, and setup included. Serving LA &amp; Orange County.<small>Packages are samples; Musa sets the final details and quotes.</small></p>
+
+    <div class="book" id="inquire">
+      <div class="rv">
+        <h3 class="disp">Tell us about the day.</h3>
+        <p style="color:var(--mute-d);max-width:40ch">Date, crowd and place are enough to start the conversation.</p>
+        <div class="proof">
+          <p class="lab" style="color:var(--copper)">Recent events</p>
+          <ul class="chips">
+            <li>Kumon Tustin awards ceremonies</li>
+            <li>Private birthday, Los Angeles</li>
+            <li>Coffee Rave with Nowhere Running, Venice</li>
+            <li>Fairmont Schools</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel rv">
+        <form id="form" novalidate>
+          <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+          <div class="f"><label for="contact">Email or phone</label><input id="contact" name="contact" autocomplete="email" required aria-describedby="contact-e"><p class="err" id="contact-e"></p></div>
+          <div class="f"><label for="date">Event date</label><input id="date" name="date" type="date" required aria-describedby="date-e"><p class="err" id="date-e"></p></div>
+          <div class="f"><label for="type">Event type</label>
+            <select id="type" name="type" required aria-describedby="type-e">
+              <option value="">Choose one</option><option>Wedding</option><option>School or corporate</option><option>Private party</option><option>Brand or commercial</option><option>Community event</option><option>Other</option>
+            </select><p class="err" id="type-e"></p></div>
+          <div class="f"><label for="guests">Guest count</label><input id="guests" name="guests" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="guests-e"><p class="err" id="guests-e"></p></div>
+          <div class="f"><label for="venue">City or venue</label><input id="venue" name="venue" required aria-describedby="venue-e"><p class="err" id="venue-e"></p></div>
+          <div class="f wide"><label for="msg">Message <span>(optional)</span></label><textarea id="msg" name="message" rows="3"></textarea></div>
+          <div class="wide"><button class="btn btn-c" type="submit">Send request <i aria-hidden="true">→</i></button></div>
+        </form>
+        <div class="done" id="done" tabindex="-1" role="status">
+          <div class="mark" aria-hidden="true">✓</div>
+          <p>Request received — Musa replies within two business days. (Concept form — nothing was sent.)</p>
+          <button class="btn" type="button" id="again">Start another request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap sec" style="padding-bottom:0">
+    <div class="head rv"><p class="lab">Contact</p><h2 class="disp">Find the cart.</h2></div>
+    <div class="find rv">
+      <div><span class="lab">Markets</span>
+        <p><a href="#markets">Tuesday · Fullerton · 3–7 PM</a><br><a href="#markets">Sunday · Irvine · 10 AM–2 PM</a></p></div>
+      <div><span class="lab">Email</span><a href="mailto:musacoffeecompany@gmail.com">musacoffeecompany@<wbr>gmail.com</a></div>
+      <div><span class="lab">Instagram</span><a href="https://www.instagram.com/musaspecialtycoffee/" target="_blank" rel="noopener">@musaspecialtycoffee</a></div>
+    </div>
+    <p class="wordmark" aria-hidden="true">MUSA</p>
+    <div class="legal">
+      <p>Concept sample built by Long La for Musa Specialty Coffee — not Musa's official site.</p>
+      <p>Sample menu prices — final menu set by Musa.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var doc=document.documentElement, $=function(id){return document.getElementById(id)};
+
+  /* keep anchor offsets in step with the real nav height */
+  function navH(){doc.style.setProperty("--nav-h",$("nav").offsetHeight+"px")}
+  navH(); addEventListener("resize",navH);
+
+  /* scroll reveal */
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    doc.classList.add("js");
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+    },{rootMargin:"0px 0px -6% 0px"});
+    document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  }
+
+  /* market schedule: the visitor's current moment, read on the markets' Pacific clock */
+  var MARKETS=[
+    {key:"tue",dow:2,start:900,end:1140,day:"Tuesday",where:"Placentia market at Fullerton Crossroads",hours:"3–7 PM"},
+    {key:"sun",dow:0,start:600,end:840,day:"Sunday",where:"Stonegate market, Irvine",hours:"10 AM–2 PM"}
+  ];
+  function pacificNow(){
+    var p={};
+    try{
+      new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"})
+        .formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+    }catch(e){
+      var d=new Date();p={year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),minute:d.getMinutes()};
+    }
+    return {y:p.year,m:p.month,d:p.day,min:(p.hour%24)*60+p.minute};
+  }
+  function fmt(date,opts){opts.timeZone="UTC";return new Intl.DateTimeFormat("en-US",opts).format(date)}
+  function schedule(){
+    var n=pacificNow(), today=new Date(Date.UTC(n.y,n.m-1,n.d)), dow=today.getUTCDay();
+    var list=MARKETS.map(function(m){
+      var diff=(m.dow-dow+7)%7;
+      if(diff===0 && n.min>=m.end) diff=7;
+      return {m:m,diff:diff,date:new Date(today.getTime()+diff*864e5),open:diff===0 && n.min>=m.start};
+    }).sort(function(a,b){return a.diff-b.diff});
+    list.forEach(function(x,i){
+      var card=document.querySelector('[data-market="'+x.m.key+'"]');
+      card.classList.toggle("next",i===0);
+      card.querySelector(".date").textContent=fmt(x.date,{month:"short",day:"numeric"});
+      card.querySelector(".badge").textContent=x.open?"Open now":x.diff===0?"Today":i===0?(x.diff===1?"Next up · Tomorrow":"Next up"):"";
+    });
+    var f=list[0], when=fmt(f.date,{weekday:"long",month:"short",day:"numeric"});
+    var lead=f.open?"Scheduled right now, "+when:f.diff===0?"Today, "+when:"Next market: "+when;
+    $("live").textContent=lead+" — "+f.m.where+" · "+f.m.hours;
+    $("date").min=today.toISOString().slice(0,10);
+  }
+  schedule(); setInterval(schedule,60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)schedule()});
+
+  /* inquiry form (concept only: nothing leaves the page) */
+  var form=$("form"), done=$("done"), tried=false;
+  var rules={
+    name:function(v){return v.length>1?"":"Please enter your name."},
+    contact:function(v){
+      var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      var phone=/^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g,"").length>=10 && v.replace(/\D/g,"").length<=15;
+      return email||phone?"":"Enter a valid email or a 10-digit phone number."},
+    date:function(v){return !v?"Pick your event date.":v<$("date").min?"Choose today or a later date.":""},
+    type:function(v){return v?"":"Choose an event type."},
+    guests:function(v){return /^\d+$/.test(v)&&+v>0?"":"Enter a whole number of guests."},
+    venue:function(v){return v.length>1?"":"Tell us the city or venue."}
+  };
+  function check(id){
+    var el=$(id), msg=el.validity.badInput?(id==="date"?"Enter a complete date.":"Enter a whole number of guests."):rules[id](el.value.trim());
+    el.setAttribute("aria-invalid",msg?"true":"false");
+    $(id+"-e").textContent=msg;
+    return !msg;
+  }
+  ["input","change"].forEach(function(type){
+    form.addEventListener(type,function(e){if(tried && rules[e.target.id])check(e.target.id)});
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); tried=true; schedule();
+    var bad=Object.keys(rules).filter(function(id){return !check(id)});
+    if(bad.length){$(bad[0]).focus();return}
+    form.style.display="none"; done.style.display="block"; done.focus();
+  });
+  $("again").addEventListener("click",function(){
+    form.reset(); tried=false;
+    Object.keys(rules).forEach(function(id){$(id).removeAttribute("aria-invalid");$(id+"-e").textContent=""});
+    done.style.display="none"; form.style.display=""; $("name").focus();
+  });
+  document.querySelectorAll("[data-guests]").forEach(function(a){
+    a.addEventListener("click",function(){if(a.dataset.guests && !$("guests").value)$("guests").placeholder="Up to "+a.dataset.guests});
+  });
+})();
+</script>
+</body>
+</html>
