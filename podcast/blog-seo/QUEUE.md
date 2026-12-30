@@ -209,7 +209,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/teach-customers-before-they-buy).
    Target query: how to use teaching to get customers. The sequel to teaching as a growth move, narrowed to the sales path: one useful lesson placed where a buyer is already searching. What to give away, how to invite the next step, and how to count the students who became buyers. Siblings: should-i-teach-to-grow-my-business, how-to-build-trust-with-customers-when-new.
 
-9. How Do I Find Out Which Customers Are Most Valuable to Me? (Ch 23) — slug: how-to-find-my-most-valuable-customers
+9. How Do I Find Out Which Customers Are Most Valuable to Me? (Ch 23) — slug: how-to-find-my-most-valuable-customers **Published 2026-12-30**
+   (https://www.thejoydigi.com/blog/value-created/how-to-find-my-most-valuable-customers).
    Target query: how to identify your best customers small business. Not every customer is worth the same, to them or to you. Rank buyers by what they pay, how much they cost to serve, and what they bring with them, then build the next offer around the top few. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
 
 10. How Do I Stay Focused When Every Idea Looks Good? (Ch 30) — slug: how-to-stay-focused-as-a-founder
@@ -272,3 +273,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-27: https://www.thejoydigi.com/blog/value-created/should-i-create-a-cheaper-version-of-my-product (Ch 2) — Ring 5 #6 (The Compass).
 - 2026-12-28: https://www.thejoydigi.com/blog/value-created/package-what-i-know-into-a-paid-product (Ch 32) — Ring 5 #7 (The Compass).
 - 2026-12-29: https://www.thejoydigi.com/blog/value-created/teach-customers-before-they-buy (Ch 32) — Ring 5 #8 (The Compass).
+- 2026-12-30: https://www.thejoydigi.com/blog/value-created/how-to-find-my-most-valuable-customers (Ch 23) — Ring 5 #9 (The Compass).
