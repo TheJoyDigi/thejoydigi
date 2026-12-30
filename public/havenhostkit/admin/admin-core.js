@@ -112,7 +112,9 @@
     { id: "ornament", label: "Ornament" },
     { id: "ornament_memorial", label: "Ornament, memorial" },
     { id: "restoration", label: "Family restoration" },
-    { id: "colorize_addon", label: "Colorize add-on" }
+    { id: "colorize_addon", label: "Colorize add-on" },
+    { id: "valentine_gift", label: "Valentine gift" },
+    { id: "valentine_memorial", label: "Valentine memorial" }
   ];
 
   function productLabel(variant) {
