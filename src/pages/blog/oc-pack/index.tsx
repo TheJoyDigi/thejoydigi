@@ -64,6 +64,10 @@ export default function OcPackSection({ publication, posts }: SectionProps) {
               ·{" "}
               <Link href="/oc-pack-weekend" className="b-inline-link">
                 This weekend&apos;s guide
+              </Link>{" "}
+              ·{" "}
+              <Link href="/blog/oc-pack/author" className="b-inline-link">
+                The author
               </Link>
             </p>
           </header>
