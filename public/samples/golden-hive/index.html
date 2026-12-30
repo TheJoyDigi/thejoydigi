@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hive Apiary &amp; Preserves | Raw honey &amp; small-batch jam, Irvine</title>
+<meta name="description" content="Sample website. Raw honey and small-batch preserves from a fictional family apiary in Irvine, Orange County.">
+<meta name="theme-color" content="#fbf3e0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.5v15L16 31 3 23.500v-15z' fill='%23e8a01c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf3e0; --paper:#fffaf0; --butter:#f7e3b0; --honey:#e8a01c; --sun:#ffd044;
+  --amber:#9a4f07; --brown:#2c1808; --brown-2:#5c4331; --line:rgba(44,24,8,.14);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --hex:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
+  --head:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--brown);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.05;margin:0;font-weight:560;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.6vw,4.4rem)}
+h2 em,h1 em{font-style:italic;font-weight:400;color:var(--amber);font-variation-settings:"SOFT" 100}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+main{overflow-x:clip}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--brown);color:var(--cream);padding:.6rem 1rem;border-radius:8px}
+.skip:focus{top:1rem}
+.eyebrow{display:flex;align-items:center;gap:.65rem;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:.8rem;height:.9rem;background:var(--honey);clip-path:var(--hex);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.8rem 1.6rem;border-radius:999px;border:1.5px solid var(--brown);background:var(--brown);color:var(--paper);font-weight:550;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s,color .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(44,24,8,.6)}
+.btn:active{transform:translateY(0)}
+.btn .arrow{transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--brown)}
+.btn-ghost:hover{background:var(--brown);color:var(--paper)}
+.btn-honey{background:var(--honey);border-color:var(--honey);color:var(--brown)}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(251,243,224,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.site-head.stuck{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(44,24,8,.7)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--head)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;line-height:1.1}
+.brand svg{width:38px;height:42px;flex:none;transition:transform .6s var(--ease)}
+.brand:hover svg{transform:rotate(60deg)}
+.brand b{display:block;font:650 1.3rem/1.1 var(--serif);letter-spacing:-.01em}
+.brand small{display:block;font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;color:var(--brown-2)}
+.nav{display:flex;gap:2rem}
+.nav a{text-decoration:none;font-weight:500;padding:.5rem 0;position:relative;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:.2rem;height:2px;background:var(--honey);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.badge{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;padding:0 .35rem;margin-left:.3rem;border-radius:999px;background:var(--honey);font-size:.75rem;font-weight:700;vertical-align:1px}
+.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.call{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1.5px solid var(--brown);text-decoration:none;font-weight:600;white-space:nowrap;transition:background-color .25s,color .25s}
+.call:hover{background:var(--brown);color:var(--paper)}
+.call svg{width:17px;height:17px;flex:none}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head));display:flex;align-items:center;padding:clamp(2.5rem,6vh,4.5rem) 0;isolation:isolate}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.1rem,8.4vw,7.2rem);line-height:.96;font-weight:580;letter-spacing:-.035em}
+.hero h1 .ln{display:block}
+.hero h1 em{color:var(--amber)}
+.lede{max-width:33rem;font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--brown-2);margin:1.7rem 0 2.1rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-note{margin-top:1.8rem;font-size:.92rem;color:var(--brown-2);display:flex;align-items:center;gap:.6rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#3f7d2c;box-shadow:0 0 0 4px rgba(63,125,44,.18);flex:none}
+.enter{animation:enter 1s var(--ease) both;animation-delay:calc(var(--i,0) * 110ms)}
+@keyframes enter{from{opacity:0;transform:translateY(34px)}}
+.hero-art{position:relative;justify-self:center;width:min(100%,460px)}
+.arch{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -34px rgba(99,52,4,.6);background:var(--butter)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:62% 60%;animation:settle 1.8s var(--ease) both}
+@keyframes settle{from{transform:scale(1.14)}}
+.arch-line{position:absolute;inset:-16px -16px 16px 16px;border:1.5px solid var(--honey);border-radius:999px 999px 40px 40px;z-index:-1}
+.seal{position:absolute;left:-52px;bottom:42px;width:142px;height:142px;border-radius:50%;background:var(--sun);box-shadow:0 16px 30px -14px rgba(44,24,8,.55)}
+.seal svg{width:100%;height:100%;animation:spin 24s linear infinite}
+.seal span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:italic 600 1.15rem/1.05 var(--serif)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;right:-18px;top:38%;background:var(--paper);border-radius:18px;padding:.75rem 1.1rem;box-shadow:0 18px 34px -18px rgba(44,24,8,.55);font-size:.82rem;line-height:1.35;animation:bob 6s ease-in-out infinite}
+.tag b{display:block;font:600 1.05rem var(--serif)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.deco{position:absolute;z-index:-1;pointer-events:none}
+.blob{border-radius:44% 56% 62% 38%/46% 40% 60% 54%;filter:blur(2px);animation:morph 16s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:60% 40% 36% 64%/55% 62% 38% 45%;transform:rotate(18deg)}}
+.b1{width:46vw;height:46vw;max-width:640px;max-height:640px;right:-10vw;top:4%;background:radial-gradient(circle at 35% 35%,#ffe08a,#f6c653 60%,rgba(246,198,83,.35))}
+.b2{width:300px;height:300px;left:-130px;bottom:2%;background:rgba(232,160,28,.2)}
+.comb{width:230px;aspect-ratio:1.1;animation:bob 9s ease-in-out infinite}
+.comb svg{width:100%;height:100%;fill:none;stroke:var(--honey);stroke-width:2}
+.c1{left:44%;top:6%;opacity:.55}
+.c2{right:2%;bottom:5%;width:170px;opacity:.75;animation-delay:-4s}
+.hex{width:34px;aspect-ratio:.87;background:var(--honey);clip-path:var(--hex);animation:bob 7s ease-in-out infinite}
+.h1a{left:5%;top:9%;opacity:.55}
+.h2a{left:53%;bottom:11%;width:54px;background:var(--sun);animation-delay:-3s}
+.h3a{right:6%;top:9%;width:22px;background:var(--amber);animation-delay:-5s}
+
+/* marquee */
+.marquee{background:var(--brown);color:var(--butter);overflow:hidden;padding:1.05rem 0;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:2}
+.track{display:flex;width:max-content;animation:scroll 36s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track ul{display:flex;list-style:none;margin:0;padding:0}
+.track li{display:flex;align-items:center;white-space:nowrap;font:italic 400 clamp(1.3rem,2.6vw,1.9rem) var(--serif)}
+.track li::after{content:"";width:.6rem;height:.69rem;margin:0 1.8rem;background:var(--honey);clip-path:var(--hex)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section.block{padding:clamp(5rem,10vw,8.5rem) 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;margin-bottom:clamp(2.5rem,5vw,3.8rem)}
+.sec-head p.side{max-width:24rem;color:var(--brown-2)}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2.5rem,7vw,6rem);align-items:center}
+.story-art{position:relative;padding:0 0 3.5rem}
+.story-art .main{width:88%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.story-art .inset{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:10px solid var(--cream)}
+.story-copy p{color:var(--brown-2);margin-top:1.3rem;max-width:36rem}
+.story-copy p.big{font:300 clamp(1.35rem,2.2vw,1.75rem)/1.45 var(--serif);color:var(--brown);margin-top:2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;margin:2.4rem 0 0;padding:0}
+.chips li{display:flex;align-items:center;gap:.7rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.25rem .7rem .8rem;font-weight:550;transition:transform .35s var(--ease),border-color .25s}
+.chips li:hover{transform:translateY(-4px);border-color:var(--honey)}
+.chips i{width:34px;height:38px;clip-path:var(--hex);background:var(--butter);display:grid;place-items:center;font:600 .9rem var(--serif);font-style:normal}
+
+/* products */
+#products{background:var(--paper);border-radius:clamp(28px,5vw,56px)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 1.4rem;list-style:none;margin:0;padding:0}
+.card{height:100%;display:flex;flex-direction:column;transition:transform .45s var(--ease)}
+.card:hover{transform:translateY(-8px)}
+.photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--butter);transition:box-shadow .45s var(--ease)}
+.card:hover .photo{box-shadow:0 30px 44px -28px rgba(99,52,4,.75)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .photo img{transform:scale(1.07)}
+.flag{position:absolute;left:.8rem;top:.8rem;background:var(--sun);border-radius:999px;padding:.25rem .75rem;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-size:1.35rem;margin-top:1.1rem}
+.size{font-size:.85rem;color:var(--amber);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:.35rem}
+.desc{color:var(--brown-2);font-size:.97rem;line-height:1.5;margin:.55rem 0 1.1rem;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:.85rem}
+.price{font:600 1.45rem var(--serif)}
+.add{min-width:7.2rem;min-height:44px;border-radius:999px;border:1.5px solid var(--brown);background:transparent;font-weight:600;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.add:hover{background:var(--brown);color:var(--paper)}
+.add:active{transform:scale(.94)}
+.add.done,.add.done:hover{background:var(--honey);border-color:var(--honey);color:var(--brown)}
+
+/* markets */
+.cutoff{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem}
+.pill{display:inline-flex;align-items:center;gap:.7rem;border-radius:999px;padding:.8rem 1.4rem;font-weight:600;font-size:1.05rem}
+.pill-dark{background:var(--brown);color:var(--paper)}
+.pill-sun{background:var(--sun)}
+.pill svg{width:22px;height:22px;flex:none}
+.next-line{font:italic 400 1.25rem var(--serif);margin-bottom:2.2rem;display:flex;gap:.8rem;align-items:center}
+.markets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;list-style:none;margin:0;padding:0}
+.market{height:100%;position:relative;overflow:hidden;background:var(--paper);border:1.5px solid var(--line);border-radius:26px;padding:2rem 1.8rem 1.8rem;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .3s}
+.market:hover{transform:translateY(-7px);box-shadow:0 26px 40px -28px rgba(44,24,8,.65)}
+.day{font:italic 400 clamp(2.6rem,4.4vw,3.7rem)/1 var(--serif);letter-spacing:-.03em}
+.date{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin:.55rem 0 1.6rem;min-height:1.3em}
+.market h3{font-size:1.35rem;line-height:1.2;margin-bottom:1.2rem;flex:1}
+.market dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.market dt{color:var(--brown-2)}
+.market dd{margin:0;font-weight:600;text-align:right}
+.status{align-self:flex-start;border-radius:999px;background:var(--brown);color:var(--paper);font-size:.8rem;font-weight:600;letter-spacing:.05em;padding:.35rem .9rem;margin-bottom:1.1rem}
+.market.hl{background:var(--sun);border-color:var(--brown)}
+.market.hl .date{color:var(--brown)}
+.market.hl dt{color:var(--brown)}
+.market.hl::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,var(--brown) 0 24px,transparent 24px 48px)}
+.market:not(.hl) .day{margin-top:2.75rem}
+
+/* pre-order */
+#preorder{background:var(--brown);color:var(--paper);border-radius:clamp(28px,5vw,56px) clamp(28px,5vw,56px) 0 0;--line:rgba(255,250,240,.18)}
+#preorder h2 em,#preorder .eyebrow{color:var(--sun)}
+#preorder .side{color:#e5d3b8}
+#preorder :focus-visible{outline-color:var(--sun)}
+.paper{color:var(--brown);background:var(--paper);border-radius:28px;--line:rgba(44,24,8,.14)}
+.paper :focus-visible{outline-color:var(--amber)!important}
+.order{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:1.5rem;align-items:start}
+.form-pane{padding:clamp(1.25rem,3.5vw,2.5rem)}
+fieldset{border:0;margin:0 0 2.4rem;padding:0;min-width:0}
+legend{font:600 1.45rem var(--serif);padding:0;margin-bottom:.9rem}
+.lines{list-style:none;margin:0;padding:0}
+.line{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.line .name{flex:1;min-width:0;line-height:1.3;font-weight:550}
+.line .name small{display:block;font-weight:400;color:var(--brown-2)}
+.step{display:flex;align-items:center;flex:none;border:1.5px solid var(--line);border-radius:999px;transition:border-color .25s,background-color .25s}
+.line.on .step{border-color:var(--honey);background:#fdf0cc}
+.step button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;font-size:1.35rem;line-height:1;transition:background-color .2s}
+.step button:hover{background:var(--butter)}
+.step input{width:2.4rem;border:0;background:transparent;text-align:center;font-weight:700;padding:0;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.picks{display:grid;gap:.7rem}
+.pick{display:flex;gap:.9rem;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:.85rem 1.1rem;cursor:pointer;transition:border-color .25s,background-color .25s,transform .3s var(--ease)}
+.pick:hover{transform:translateX(4px);border-color:var(--honey)}
+.pick:has(input:checked){border-color:var(--brown);background:#fdf0cc}
+.pick input{width:20px;height:20px;accent-color:var(--amber);flex:none;margin:0}
+.pick b{display:block;line-height:1.3}
+.pick small{display:block;color:var(--brown-2)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field label{display:block;font-weight:600;margin-bottom:.35rem}
+.field input{width:100%;min-height:52px;border:1.5px solid rgba(44,24,8,.28);border-radius:14px;background:#fff;padding:.7rem 1rem;transition:border-color .25s,box-shadow .25s}
+.field input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(232,160,28,.25)}
+.field input[aria-invalid="true"]{border-color:#a3290f}
+.err{color:#a3290f;font-size:.92rem;font-weight:550;margin-top:.35rem}
+.err:empty{display:none}
+.rule{display:flex;gap:.8rem;align-items:center;background:var(--butter);border-radius:16px;padding:.9rem 1.1rem;font-weight:600;margin-bottom:1.3rem;line-height:1.35}
+.rule::before{content:"";width:1.1rem;height:1.26rem;background:var(--amber);clip-path:var(--hex);flex:none}
+.submit{width:100%;font-size:1.1rem;min-height:58px}
+.summary{position:sticky;top:calc(var(--head) + 1rem);padding:clamp(1.25rem,3vw,2rem);background:var(--butter)}
+.summary h3{font-size:1.7rem;margin-bottom:1rem}
+.sum-list{list-style:none;margin:0;padding:0}
+.sum-list li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed rgba(44,24,8,.25);line-height:1.4}
+.sum-list span:last-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--brown-2);padding:.4rem 0 .8rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.2rem;font:600 1.3rem var(--serif)}
+.total output{font-size:2.6rem;letter-spacing:-.03em}
+.pay{font-size:.88rem;color:var(--brown-2);margin-top:.8rem}
+.confirm{max-width:640px;margin:0 auto;padding:clamp(1.5rem,5vw,3rem);text-align:center;animation:enter .7s var(--ease) both}
+.check{width:76px;height:84px;margin:0 auto 1.2rem;background:var(--honey);clip-path:var(--hex);display:grid;place-items:center;font-size:2.2rem;font-weight:700}
+.confirm h3{font-size:clamp(1.9rem,5vw,2.8rem);overflow-wrap:anywhere}
+.confirm h3:focus{outline:none}
+.confirm .sum-list{text-align:left;margin-top:1.6rem}
+.confirm .total{text-align:left}
+.where{margin-top:1.4rem;background:var(--butter);border-radius:16px;padding:1rem}
+.where b{display:block}
+.note{margin:1.2rem 0 1.6rem;color:var(--brown-2);font-size:.95rem}
+
+/* footer */
+footer{background:var(--brown);color:#e5d3b8;padding:0 0 3rem}
+.foot{border-top:1px solid rgba(255,250,240,.18);padding-top:3.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem}
+.foot .wordmark{font:italic 400 clamp(2.4rem,5vw,4rem)/1 var(--serif);color:var(--paper);margin-bottom:1rem}
+.foot a{color:var(--sun);font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,250,240,.14)}
+.foot li span:last-child{text-align:right;white-space:nowrap}
+.disclaimer{margin-top:3rem;border:1.5px dashed rgba(255,208,68,.6);border-radius:16px;padding:1rem 1.25rem;color:var(--paper);font-size:.95rem}
+
+/* floating order bar (small screens) */
+.bar{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:40;display:none;justify-content:space-between;white-space:nowrap;box-shadow:0 16px 30px -10px rgba(44,24,8,.6);transition:opacity .3s,transform .4s var(--ease),visibility .3s}
+.bar.off{opacity:0;visibility:hidden;transform:translateY(20px)}
+
+/* reveal (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .order{grid-template-columns:minmax(0,1fr)}
+  .summary{position:static}
+  .bar{display:flex}
+}
+@media (max-width:860px){
+  :root{--head:112px}
+  .head-in{flex-wrap:wrap;row-gap:0;padding-top:.6rem}
+  .nav{order:3;width:100%;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);font-size:.98rem}
+  .hero-grid,.story-grid,.foot{grid-template-columns:minmax(0,1fr)}
+  .hero-art{width:min(86%,420px);margin-top:1rem}
+  .markets{grid-template-columns:minmax(0,1fr)}
+  .market:not(.hl) .day{margin-top:0}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c1,.h1a,.h3a{display:none}
+  .hero h1{font-size:clamp(3.4rem,16vw,5.5rem)}
+  .story-art{max-width:520px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 2rem)}
+  .call span{display:none}
+  .call{width:44px;padding:0;justify-content:center}
+  .ctas .btn{width:100%}
+  .bar{font-size:.95rem;padding-inline:1.1rem}
+  .seal{left:-24px;width:118px;height:118px;bottom:20px}
+  .seal span{font-size:.95rem}
+  .tag{right:-12px}
+  .products{gap:2rem .8rem}
+  .photo{border-radius:16px}
+  .card h3{font-size:1.1rem}
+  .desc{font-size:.88rem}
+  .buy{flex-direction:column;align-items:stretch;gap:.5rem}
+  .add{min-width:0;width:100%}
+  .flag{font-size:.62rem;left:.5rem;top:.5rem}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .line{gap:.65rem}
+  .line img{width:44px;height:44px;border-radius:10px}
+  .line .name{font-size:.95rem}
+  .step button{width:38px;height:40px}
+  .step input{width:1.8rem}
+}
+@media (max-width:359px){
+  .products{grid-template-columns:minmax(0,1fr)}
+  .line img{display:none}
+  .brand b{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .deco{translate:none!important}
+  .track{width:auto;justify-content:center}
+  .track ul{flex-wrap:wrap;justify-content:center;row-gap:.3rem}
+  .track ul[aria-hidden],.track li.dup{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Golden Hive Apiary and Preserves, back to top">
+      <svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 0l19 10.500v21L19 42 0 31.500v-21z" fill="#e8a01c"/><path d="M19 9c5 6.500 8 10.500 8 15a8 8 0 0 1-16 0c0-4.500 3-8.500 8-15z" fill="#2c1808"/></svg>
+      <span><b>Golden Hive</b><small>Apiary &amp; Preserves</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#story">Story</a>
+      <a href="#products">Products</a>
+      <a href="#markets">Markets</a>
+      <a href="#preorder">Pre-Order<span class="badge" id="navBadge" hidden></span></a>
+    </nav>
+    <a class="call" href="tel:+19495550137" aria-label="Call Golden Hive at (949) 555-0137">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+      <span>(949) 555-0137</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="deco blob b1" data-speed=".18" aria-hidden="true"></div>
+  <div class="deco blob b2" data-speed="-.12" aria-hidden="true"></div>
+  <div class="deco comb c1" data-speed=".3" aria-hidden="true"><svg viewBox="0 0 176 160"><path id="cell" d="M44 4l26 15v30L44 64 18 49V19z"/><use href="#cell" x="52"/><use href="#cell" x="26" y="45"/><use href="#cell" x="78" y="45"/><use href="#cell" x="52" y="90"/></svg></div>
+  <div class="deco comb c2" data-speed="-.2" aria-hidden="true"><svg viewBox="0 0 176 160"><use href="#cell"/><use href="#cell" x="52"/><use href="#cell" x="26" y="45"/><use href="#cell" x="78" y="45"/></svg></div>
+  <div class="deco hex h1a" data-speed=".45" aria-hidden="true"></div>
+  <div class="deco hex h2a" data-speed="-.3" aria-hidden="true"></div>
+  <div class="deco hex h3a" data-speed=".6" aria-hidden="true"></div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow enter">Family apiary · Irvine, since 2016</p>
+      <h1 id="heroTitle">
+        <span class="ln enter" style="--i:1">Honey, just</span>
+        <span class="ln enter" style="--i:2">as the <em>bees</em></span>
+        <span class="ln enter" style="--i:3"><em>left it.</em></span>
+      </h1>
+      <p class="lede enter" style="--i:4">Raw honey that is never heated or pressure-filtered, and preserves made from market fruit in small batches the same week.</p>
+      <div class="ctas enter" style="--i:5">
+        <a class="btn" href="#products">Shop the market list <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#preorder">Pre-order for pickup</a>
+      </div>
+      <p class="hero-note enter" style="--i:6"><span class="dot" aria-hidden="true"></span><span id="heroMarket">At three Irvine markets every week</span></p>
+    </div>
+    <div class="hero-art enter" style="--i:2">
+      <div class="arch-line" aria-hidden="true"></div>
+      <div class="arch"><img src="images/wildflower-honey.jpg" width="1600" height="1600" fetchpriority="high" alt="A jar of golden wildflower honey with a wooden dipper and honeycomb on a sunlit table"></div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 142 142"><defs><path id="ring" d="M71 71m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/></defs><text font-family="Outfit, sans-serif" font-size="11.500" font-weight="600" fill="#2c1808"><textPath href="#ring" textLength="340">NEVER HEATED • SMALL BATCH • FAMILY RUN • </textPath></text></svg>
+        <span>100%<br>raw</span>
+      </div>
+      <div class="tag" aria-hidden="true"><b>Wildflower</b>12 oz · $12.00</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <ul aria-label="What we stand for">
+      <li>Raw Honey</li><li>Small Batch</li><li>Orange County Markets</li><li>Never Heated</li><li>Family Run</li>
+      <li class="dup" aria-hidden="true">Raw Honey</li><li class="dup" aria-hidden="true">Small Batch</li><li class="dup" aria-hidden="true">Orange County Markets</li><li class="dup" aria-hidden="true">Never Heated</li><li class="dup" aria-hidden="true">Family Run</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Raw Honey</li><li>Small Batch</li><li>Orange County Markets</li><li>Never Heated</li><li>Family Run</li>
+      <li>Raw Honey</li><li>Small Batch</li><li>Orange County Markets</li><li>Never Heated</li><li>Family Run</li>
+    </ul>
+  </div>
+</div>
+
+<section class="block" id="story" aria-labelledby="storyTitle">
+  <div class="wrap story-grid">
+    <div class="story-art reveal">
+      <img class="main" src="images/raw-comb-honey.jpg" loading="lazy" width="1600" height="1600" alt="Squares of raw honeycomb in a glass dish">
+      <img class="inset" src="images/strawberry-jam.jpg" loading="lazy" width="1600" height="1600" alt="An open jar of strawberry jam surrounded by fresh strawberries">
+    </div>
+    <div class="story-copy reveal" style="--d:120ms">
+      <p class="eyebrow">Our story</p>
+      <h2 id="storyTitle">Two hives in a <em>backyard.</em></h2>
+      <p class="big">The Alvarez family started in 2016 with two backyard hives in Irvine.</p>
+      <p>Today we keep about 40. The honey is never heated or pressure-filtered, so it reaches your jar with the character it had in the comb.</p>
+      <p>The preserves follow the same idea. We buy fruit at the market and cook it in small batches that same week.</p>
+      <ul class="chips" aria-label="Golden Hive at a glance">
+        <li><i aria-hidden="true">40</i>~40 hives</li>
+        <li><i aria-hidden="true">✓</i>Never heated or filtered</li>
+        <li><i aria-hidden="true">3</i>3 markets weekly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="products" aria-labelledby="productsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">The market list</p><h2 id="productsTitle">From the hive <em>&amp; the kettle</em></h2></div>
+      <p class="side">Tap “Add” to build a pickup order. You pay when you collect it at the market.</p>
+    </div>
+    <ul class="products" id="productGrid"></ul>
+    <noscript><p>Turn on JavaScript to see the market list and pre-order online, or call (949) 555-0137.</p></noscript>
+  </div>
+</section>
+
+<section class="block" id="markets" aria-labelledby="marketsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Market schedule</p><h2 id="marketsTitle">Come say <em>hello.</em></h2></div>
+      <p class="side">Three Irvine markets, every week. Taste before you choose your jar.</p>
+    </div>
+    <div class="cutoff reveal">
+      <p class="pill pill-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pre-orders close Friday 6 PM</p>
+      <p class="pill pill-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 10L12 3l10 7zM5 10v11M19 10v11"/></svg>Look for the yellow canopy</p>
+    </div>
+    <p class="next-line reveal" id="nextLine" aria-live="polite"></p>
+    <ul class="markets" id="marketGrid"></ul>
+  </div>
+</section>
+
+<section class="block" id="preorder" aria-labelledby="preorderTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Pre-order for pickup</p><h2 id="preorderTitle">We’ll set it <em>aside.</em></h2></div>
+      <p class="side">Choose your jars and a market. Your order waits under the yellow canopy.</p>
+    </div>
+
+    <form class="order" id="orderForm" novalidate>
+      <div class="paper form-pane">
+        <fieldset aria-describedby="itemsErr">
+          <legend>1. Your jars</legend>
+          <ul class="lines" id="lineList"></ul>
+          <p class="err" id="itemsErr" role="alert"></p>
+        </fieldset>
+        <fieldset id="marketField" aria-describedby="marketErr">
+          <legend>2. Pickup market</legend>
+          <div class="picks" id="pickList"></div>
+          <p class="err" id="marketErr" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend>3. Your details</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="nameErr">
+              <p class="err" id="nameErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="phoneErr">
+              <p class="err" id="phoneErr" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+        <p class="rule">Pre-orders close Friday 6 PM for weekend pickup</p>
+        <button class="btn btn-honey submit" type="submit">Place pre-order <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+
+      <aside class="paper summary" id="summary" aria-labelledby="sumTitle">
+        <h3 id="sumTitle">Order summary</h3>
+        <p class="empty" id="sumEmpty">Your basket is empty. Add a jar to get started.</p>
+        <ul class="sum-list" id="sumList"></ul>
+        <p class="total"><span>Total</span><output id="sumTotal" aria-live="polite">$0.00</output></p>
+        <p class="pay">Sample checkout. No payment is taken.</p>
+      </aside>
+    </form>
+
+    <div class="paper confirm" id="confirm" hidden>
+      <div class="check" aria-hidden="true">✓</div>
+      <h3 id="confirmTitle" tabindex="-1"></h3>
+      <ul class="sum-list" id="confirmList"></ul>
+      <p class="total"><span>Total</span><output id="confirmTotal"></output></p>
+      <p class="where"><b id="confirmMarket"></b><span id="confirmWhen"></span></p>
+      <p class="note">Sample checkout — no payment taken; pay at pickup (cash, card or Venmo) on the real site.</p>
+      <button class="btn" type="button" id="restart">Start a new order</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="wordmark">Golden Hive</p>
+        <p>Golden Hive Apiary &amp; Preserves<br>The Alvarez family · Irvine, Orange County</p>
+        <p><a href="tel:+19495550137">(949) 555-0137</a></p>
+      </div>
+      <ul aria-label="Weekly market schedule">
+        <li><span>Wednesday · Kaiser Irvine</span><span>9 AM–2 PM</span></li>
+        <li><span>Saturday · Irvine Certified (Mariners Church)</span><span>8 AM–12 PM</span></li>
+        <li><span>Sunday · Stonegate</span><span>10 AM–2 PM</span></li>
+      </ul>
+    </div>
+    <p class="disclaimer">Sample website — demo products. Golden Hive Apiary &amp; Preserves is a fictional business, created to showcase design work.</p>
+  </div>
+</footer>
+
+<a class="btn bar off" id="bar" href="#summary"><span id="barText"></span><span>Review order →</span></a>
+<p class="sr" role="status" id="announce"></p>
+
+<script>
+(() => {
+'use strict';
+
+const PRODUCTS = [
+  ['wildflower-honey','Wildflower Honey','12 oz',12,"Our signature jar — whatever's blooming within three miles of the hives.",'Jar of wildflower honey with a wooden dipper and honeycomb','Signature'],
+  ['orange-blossom-honey','Orange Blossom Honey','12 oz',13,'Single-apiary citrus-grove honey with a floral finish.','Jar of orange blossom honey beside a cut orange and white blossoms'],
+  ['raw-comb-honey','Raw Comb Honey','8 oz',16,'Cut comb straight from the frame. Spread it, chew it, show it off.','Blocks of raw honeycomb in a glass dish'],
+  ['strawberry-jam','Strawberry Jam','8 oz',9,'Market strawberries, lemon, and just enough sugar. Small batches.','Open jar of strawberry jam with fresh strawberries'],
+  ['orange-marmalade','Orange Marmalade','8 oz',9,'Bitter orange and a whisper of our own honey.','Jar of orange marmalade with sliced oranges and peel'],
+  ['whipped-honey-butter','Whipped Honey Butter','6 oz',8,'Honey folded into cultured butter. Dangerous on warm sourdough.','Open jar of whipped honey butter with a butter knife'],
+  ['beeswax-candle','Beeswax Candle','6 oz',14,'Hand-poured from our own cappings wax, unscented except for the wax itself.','Lit beeswax pillar candle with honeycomb and dried flowers'],
+  ['csa-season-box','Honey Share CSA','Season Box',60,"One jar of every varietal as it's extracted, plus first taste of limited batches.",'Wooden crate packed with honey jars, preserves, comb and a candle','Season share']
+].map(([id,name,size,price,desc,alt,flag]) => ({id,name,size,price,desc,alt,flag}));
+
+const MARKETS = [
+  {id:'wed', dow:3, day:'Wednesday', name:'Kaiser Irvine Farmers Market', hours:'9 AM–2 PM'},
+  {id:'sat', dow:6, day:'Saturday', name:"Irvine Certified Farmers' Market (Mariners Church)", short:"Irvine Certified Farmers' Market", hours:'8 AM–12 PM'},
+  {id:'sun', dow:0, day:'Sunday', name:'Stonegate Farmers Market', hours:'10 AM–2 PM'}
+];
+
+const MAX = 99;
+const qty = Object.fromEntries(PRODUCTS.map(p => [p.id, 0]));
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toFixed(2);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+/* ---------- build products, order lines, markets ---------- */
+$('productGrid').innerHTML = PRODUCTS.map((p, i) => `
+  <li class="reveal" style="--d:${(i % 4) * 90}ms">
+    <article class="card">
+      <div class="photo">
+        <img src="images/${p.id}.jpg" alt="${p.alt}" loading="lazy" width="1600" height="1600">
+        ${p.flag ? `<span class="flag">${p.flag}</span>` : ''}
+      </div>
+      <h3>${p.name}</h3>
+      <p class="size">${p.size}</p>
+      <p class="desc">${p.desc}</p>
+      <div class="buy">
+        <span class="price">${money(p.price)}</span>
+        <button type="button" class="add" data-add="${p.id}" aria-label="Add ${p.name} to pre-order">Add +</button>
+      </div>
+    </article>
+  </li>`).join('');
+
+$('lineList').innerHTML = PRODUCTS.map(p => `
+  <li class="line" data-line="${p.id}">
+    <img src="images/${p.id}.jpg" alt="" loading="lazy" width="56" height="56">
+    <label class="name" for="q-${p.id}">${p.name}<small>${p.size} · ${money(p.price)}</small></label>
+    <div class="step">
+      <button type="button" data-step="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button>
+      <input id="q-${p.id}" type="number" inputmode="numeric" min="0" max="${MAX}" value="0" data-qty="${p.id}">
+      <button type="button" data-step="1" data-id="${p.id}" aria-label="Add one ${p.name}">+</button>
+    </div>
+  </li>`).join('');
+
+$('pickList').innerHTML = MARKETS.map(m => `
+  <label class="pick">
+    <input type="radio" name="market" value="${m.id}" required>
+    <span><b>${m.day} · ${m.short || m.name}</b><small>${m.hours} · Irvine</small></span>
+  </label>`).join('');
+
+/* ---------- which market is today / next ---------- */
+function paintMarkets() {
+  const now = new Date();
+  const away = m => (m.dow - now.getDay() + 7) % 7;
+  const next = MARKETS.reduce((a, b) => away(b) < away(a) ? b : a);
+  const isToday = away(next) === 0;
+
+  $('marketGrid').innerHTML = MARKETS.map((m, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + away(m))
+      .toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    const hl = m === next;
+    return `
+    <li class="reveal" style="--d:${i * 110}ms">
+      <article class="market${hl ? ' hl' : ''}"${hl ? ' aria-current="date"' : ''}>
+        ${hl ? `<p class="status">${isToday ? 'Today — find us here' : 'Next market'}</p>` : ''}
+        <p class="day">${m.day}</p>
+        <p class="date">${date}</p>
+        <h3>${m.name}</h3>
+        <dl><dt>Hours</dt><dd>${m.hours}</dd><dt>City</dt><dd>Irvine</dd></dl>
+      </article>
+    </li>`;
+  }).join('');
+
+  const label = `${next.day} · ${next.short || next.name}`;
+  $('nextLine').innerHTML = '<span class="dot" aria-hidden="true"></span>';
+  $('nextLine').append(`${isToday ? 'Today' : 'Next market'}: ${label}`);
+  $('heroMarket').textContent = `${isToday ? 'At market today' : 'Next market'}: ${label}`;
+}
+paintMarkets();
+
+/* ---------- order state ---------- */
+const chosen = () => PRODUCTS.filter(p => qty[p.id] > 0);
+const count = () => chosen().reduce((n, p) => n + qty[p.id], 0);
+const total = () => chosen().reduce((n, p) => n + qty[p.id] * p.price, 0);
+
+function summaryRows(list) {
+  list.replaceChildren(...chosen().map(p => {
+    const li = el('li');
+    li.append(el('span', '', `${qty[p.id]} × ${p.name} (${p.size})`), el('span', '', money(qty[p.id] * p.price)));
+    return li;
+  }));
+}
+
+let barHidden = false;
+function render() {
+  PRODUCTS.forEach(p => {
+    const input = $('q-' + p.id);
+    input.value = qty[p.id];
+    input.closest('.line').classList.toggle('on', qty[p.id] > 0);
+  });
+  const n = count();
+  summaryRows($('sumList'));
+  $('sumEmpty').hidden = n > 0;
+  $('sumTotal').textContent = money(total());
+  $('navBadge').hidden = n === 0;
+  $('navBadge').textContent = n;
+  $('barText').textContent = `${n} ${n === 1 ? 'item' : 'items'} · ${money(total())}`;
+  $('bar').classList.toggle('off', n === 0 || barHidden);
+  if (n) $('itemsErr').textContent = '';
+}
+
+function setQty(id, value) {
+  const v = Math.min(MAX, Math.max(0, Math.floor(Number(value) || 0)));
+  const grew = v > qty[id];
+  qty[id] = v;
+  render();
+  if (grew) {
+    const badge = $('navBadge');
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+}
+
+const timers = new WeakMap();
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) {
+    if (!$('confirm').hidden) resetOrder();
+    const id = add.dataset.add;
+    const full = qty[id] >= MAX;
+    setQty(id, qty[id] + 1);
+    add.textContent = full ? 'Max 99' : 'Added ✓';
+    add.classList.add('done');
+    clearTimeout(timers.get(add));
+    timers.set(add, setTimeout(() => { add.textContent = 'Add +'; add.classList.remove('done'); }, 1300));
+    $('announce').textContent = `${PRODUCTS.find(p => p.id === id).name}: ${qty[id]} in your order.`;
+    return;
+  }
+  const step = e.target.closest('[data-step]');
+  if (step) setQty(step.dataset.id, qty[step.dataset.id] + Number(step.dataset.step));
+});
+
+const form = $('orderForm');
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.qty) {
+    // let the field be empty while typing; it is normalised on change
+    if (t.value !== '') setQty(t.dataset.qty, t.value);
+  } else if (t.name === 'market') {
+    $('marketErr').textContent = '';
+  } else if (t.name === 'name' || t.name === 'phone') {
+    t.removeAttribute('aria-invalid');
+    $(t.id + 'Err').textContent = '';
+  }
+});
+form.addEventListener('change', e => {
+  if (e.target.dataset.qty) setQty(e.target.dataset.qty, e.target.value);
+});
+
+/* ---------- submit / confirm / reset ---------- */
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  const phone = $('phone').value.trim();
+  const market = MARKETS.find(m => m.id === new FormData(form).get('market'));
+  let first = null;
+  const check = (ok, errId, message, focusEl) => {
+    $(errId).textContent = ok ? '' : message;
+    if (!ok && !first) first = focusEl;
+    return ok;
+  };
+  check(count() > 0, 'itemsErr', 'Add at least one item to your order.', $('q-' + PRODUCTS[0].id));
+  check(!!market, 'marketErr', 'Choose a pickup market.', form.querySelector('[name="market"]'));
+  $('name').setAttribute('aria-invalid', String(!check(name !== '', 'nameErr', 'Enter your name.', $('name'))));
+  $('phone').setAttribute('aria-invalid', String(!check(phone.replace(/\D/g, '').length >= 10, 'phoneErr', 'Enter a phone number with area code.', $('phone'))));
+  if (first) { first.focus(); return; }
+
+  $('confirmTitle').textContent = `Thank you, ${name}!`;
+  summaryRows($('confirmList'));
+  $('confirmTotal').textContent = money(total());
+  $('confirmMarket').textContent = `Pickup: ${market.day} · ${market.name}`;
+  $('confirmWhen').textContent = `${market.hours}, Irvine. Look for the yellow canopy.`;
+  form.hidden = true;
+  $('confirm').hidden = false;
+  barHidden = true;
+  $('bar').classList.add('off');
+  $('confirmTitle').focus({preventScroll:true});
+  $('confirm').scrollIntoView({block:'center'});
+});
+
+function resetOrder() {
+  form.reset();
+  PRODUCTS.forEach(p => qty[p.id] = 0);
+  form.querySelectorAll('.err').forEach(n => n.textContent = '');
+  form.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
+  form.hidden = false;
+  $('confirm').hidden = true;
+  barHidden = false;
+  render();
+}
+$('restart').addEventListener('click', () => {
+  resetOrder();
+  $('preorder').scrollIntoView();
+  $('q-' + PRODUCTS[0].id).focus({preventScroll:true});
+});
+
+render();
+
+/* ---------- motion ---------- */
+const reveals = document.querySelectorAll('.reveal');
+if (reduced || !('IntersectionObserver' in window)) {
+  reveals.forEach(n => n.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), {rootMargin:'0px 0px -8% 0px'});
+  reveals.forEach(n => io.observe(n));
+}
+
+// hide the floating bar while the order section is on screen
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([en]) => {
+    barHidden = en.isIntersecting || !$('confirm').hidden;
+    render();
+  }).observe($('preorder'));
+}
+
+const layers = document.querySelectorAll('[data-speed]');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = window.scrollY;
+  $('siteHead').classList.toggle('stuck', y > 8);
+  if (!reduced && y < window.innerHeight * 1.5) {
+    layers.forEach(n => n.style.translate = `0 ${(y * n.dataset.speed).toFixed(1)}px`);
+  }
+}
+window.addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+}, {passive:true});
+onScroll();
+})();
+</script>
+</body>
+</html>
