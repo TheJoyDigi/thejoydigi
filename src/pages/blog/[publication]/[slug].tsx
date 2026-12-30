@@ -55,7 +55,13 @@ export default function BlogPost({ post, relatedPosts }: BlogPostProps) {
           </p>
           <h1 className="b-title">{post.title}</h1>
           <div className="b-byline">
-            <span className="b-byline__name">Long La</span>
+            <span className="b-byline__name">
+              {isOcPack ? (
+                <Link href="/blog/oc-pack/author">The OC Pack</Link>
+              ) : (
+                "Long La"
+              )}
+            </span>
             <span>
               <time dateTime={post.date}>{post.dateLabel}</time>
             </span>

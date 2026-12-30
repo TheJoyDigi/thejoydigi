@@ -55,7 +55,11 @@ const BlogLayout: React.FC<BlogLayoutProps> = ({
           title={currentPostData.title}
           description={currentPostData.excerpt}
           date={currentPostData.date}
-          author="Long La"
+          author={
+            currentPostData.publication === "oc-pack"
+              ? "The OC Pack"
+              : "Long La"
+          }
           slug={currentPostData.slug}
           path={`/blog/${currentPostData.publication}/${currentPostData.slug}`}
           hasCoverImage={!!currentPostData.coverImage}

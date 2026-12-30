@@ -147,14 +147,34 @@ export const BlogPostSEO: React.FC<BlogPostSEOProps> = ({
   // The post's own topic: its chapter when it has one, else its category.
   const topicTags = [category, chapterTitle].filter(Boolean) as string[];
 
+  // The OC Pack is a news desk: its articles carry NewsArticle markup
+  // under The OC Pack byline, with The OC Pack as author and publisher.
+  const isOcPack = publicationSlug === "oc-pack";
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": isOcPack ? "NewsArticle" : "BlogPosting",
     headline: title,
     description,
     datePublished: date,
-    author: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
-    publisher: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
+    dateModified: date,
+    author: isOcPack
+      ? {
+          "@type": "Organization",
+          name: "The OC Pack",
+          url: `${SITE_URL}/blog/oc-pack/author`,
+        }
+      : { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
+    publisher: isOcPack
+      ? {
+          "@type": "Organization",
+          name: "The OC Pack",
+          url: blogUrl,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/blog/oc-pack/monogram.jpg`,
+          },
+        }
+      : { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
     mainEntityOfPage: pageUrl,
     image: imageUrl,
     isPartOf: { "@type": "Blog", name: blogName, url: blogUrl },
