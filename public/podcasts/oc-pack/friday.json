@@ -1,43 +1,43 @@
 {
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "subject": "Your Friday 5: dog things for this weekend · The OC Pack",
   "headline": "5 dog things to do in Orange County this weekend.",
-  "intro": "Christmas weekend is a quiet one for big events, and a good one for long walks. A shelter dog outing in Tustin, the year round dog beach, two big off leash parks, and a canyon loop in Orange. Here is the weekend:",
+  "intro": "New year weekend is a good one to start slow and get outside. A redwood walk in Brea, two off leash parks with long hours, a bay trail in Newport Beach, and a canyon dog park in Laguna Beach. Here is the weekend:",
   "picks": [
     {
-      "name": "Dog's Day Out at OC Animal Care, Tustin",
-      "detail": "Saturday and Sunday, sign up at OC Animal Care, 1630 Victory Road in Tustin, to take a shelter dog out for a morning in Orange County. Registration runs Wednesday through Sunday, 8 AM to noon, dogs are back by noon, and participants are 18 or older with a license and a signed waiver."
+      "name": "Fullerton Pooch Park, Fullerton",
+      "detail": "Friday through Sunday, 7 AM to 9 PM at 201 South Basque Avenue in Fullerton, next to the Hunt Branch Library. Three fenced areas, including a small dog area for dogs under 25 pounds. Off leash inside the fences only, and the park is closed every Wednesday for maintenance."
     },
     {
-      "name": "Huntington Dog Beach, Huntington Beach",
-      "detail": "Friday through Sunday, 5 AM to 10 PM, between Seapoint and Goldenwest on Pacific Coast Highway. Open every day year round. Dogs must be leashed in the lots and on the bluff, and the sand is unfenced, so only let your dog off leash with solid recall and keep them in sight."
+      "name": "Carbon Canyon Regional Park, Brea",
+      "detail": "Friday through Sunday, 7 AM to 6 PM at 4442 Carbon Canyon Road in Brea. Walk the 1.1 mile nature trail to Orange County's only redwood grove, a 3 acre stand of coastal redwoods. Dogs stay on a leash of 6 feet or less, and parking is $5 per vehicle daily starting January 1."
     },
     {
-      "name": "Irvine Central Bark, Irvine",
-      "detail": "Friday through Sunday, 6:30 AM to 10 PM at 6405 Oak Canyon in Irvine. Almost three acres of fenced off leash field, with a separate area for small and frail dogs, water, covered seating and lights. Entry and parking are free. Check city field conditions after rain."
+      "name": "Upper Newport Bay Nature Preserve, Newport Beach",
+      "detail": "Friday through Sunday, 7 AM to sunset at 2301 University Drive in Newport Beach. Walk the bluff trails above the bay with your dog on a leash of 6 feet or less, and check signs for trails where dogs are not allowed. Winter birds are in the bay now, so keep your dog close."
     },
     {
-      "name": "Costa Mesa Bark Park, Costa Mesa",
-      "detail": "Friday, Saturday and Sunday, 7:30 AM to 8:45 PM at 890 Arlington Drive, inside TeWinkle Park. Two fenced off leash acres, with a separate area for small, elderly and disabled dogs, water and trees. The park is closed Wednesdays, and rain can close it, so check before you go."
+      "name": "Laguna Beach Dog Park, Laguna Beach",
+      "detail": "Friday through Sunday, 6 AM until dusk at 20672 Laguna Canyon Road in Laguna Beach. Two fenced off leash acres, with a smaller area for small breeds, a dog drinking fountain and benches. Closed every Wednesday, and it usually closes during and after rain while the ground is wet."
     },
     {
-      "name": "Peters Canyon Regional Park, Orange",
-      "detail": "Friday through Sunday, 7 AM to sunset at 8548 East Canyon View Avenue in Orange. Walk the reservoir and canyon trails with your dog on a leash of 6 feet or less. Parking is $3 a day, the lot closes at sunset, and trails can close for up to three days after rain."
+      "name": "Baron Von Willard Dog Park, San Clemente",
+      "detail": "Friday through Sunday, 6 AM to sunset at 301 Avenida La Pata in San Clemente. A gated off leash park with a drinking fountain and a limit of three dogs per owner. Dogs stay leashed outside the gate, and the park closes Tuesdays until 1 PM and can close after rain."
     }
   ],
   "trailGuide": {
-    "name": "Peters Canyon Regional Park reservoir loop, Orange",
-    "parking": "$3 per vehicle per day at the Canyon View Avenue lot, paid at a machine that takes $1 bills, quarters and Visa or Mastercard; the lot closes at sunset",
-    "shade": "Mostly open canyon and reservoir edges with little shade, with some trees near the creek; go in the morning and bring water for you and your dog",
-    "leash": "Dogs are welcome on a leash of 6 feet or less at all times",
-    "note": "Start on the Lake View Trail around the 55 acre reservoir for the flattest loop, and turn back before the big hill if your dog is new to longer walks. Check OC Parks alerts after rain, since trails can stay closed for days."
+    "name": "Upper Newport Bay Nature Preserve bluff trails, Newport Beach",
+    "parking": "Lot at 2301 University Drive by the Peter and Mary Muth Interpretive Center. OC Parks listed no fees collected at this time, so check the park page before you go for any fee change",
+    "shade": "Mostly open bluffs in grassland and coastal sage scrub with little shade. Go in the morning and bring water for you and your dog",
+    "leash": "Dogs are welcome on designated trails on a leash of 6 feet or less at all times, and some trails are closed to dogs, so follow the signs",
+    "note": "Start from the Muth Center and follow the bluff trails for flat bay views, turning back when your dog has had enough. Stay on trail and out of the mudflats, and give wintering birds plenty of space."
   },
   "vetPlaybook": {
-    "title": "Emergency visit: what drives the cost on a holiday weekend",
-    "detail": "The emergency exam, stabilization, imaging or lab work to find the problem, and any overnight monitoring move the bill more than the visit fee itself. Ask what is needed now versus what can wait for your regular vet, ask for a written estimate by range, and ask who to call for updates before you say yes."
+    "title": "Vaccines: what drives the cost of a routine visit",
+    "detail": "The bill usually turns on which vaccines your dog actually needs, the exam that goes with them, and whether boosters are due. Core vaccines differ from lifestyle vaccines for dogs who board, hike, or visit dog parks. Ask your vet which ones are required, which are recommended for your dog's routine, and what can be spaced out safely, and ask for the list in writing before you book."
   },
   "episode": {
-    "title": "The OC Pack — Episode 12: What a Dog Year Costs in OC",
-    "url": "https://www.thejoydigi.com/podcasts/oc-pack/12"
+    "title": "The OC Pack — Episode 13: A Foster for the Holidays",
+    "url": "https://www.thejoydigi.com/podcasts/oc-pack/13"
   }
 }
