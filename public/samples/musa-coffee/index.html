@@ -79,13 +79,6 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 .stats strong{display:block;font:500 clamp(22px,3.2vw,36px)/1.1 var(--lab);letter-spacing:-.02em}
 .stats span{display:block;margin-top:6px;font:500 10px/1.5 var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-l)}
 
-/* rising line: from ground zero */
-.rise{margin:8px 0 0}
-.rise svg{display:block;width:100%;height:48px}
-.rise path{fill:none;stroke:var(--copper);stroke-width:1.5}
-.rise circle{fill:var(--copper)}
-.rise svg{opacity:.55}
-
 /* shared section head */
 .light{background:var(--cream);color:var(--ink)}
 .sec{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
@@ -94,6 +87,9 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 .light .head .lab{color:var(--copper-deep)}
 
 /* story */
+#story{position:relative}
+#story::before{content:"";position:absolute;top:0;left:0;right:0;height:clamp(280px,32vw,440px);background:radial-gradient(closest-side,rgba(201,138,106,.32),rgba(201,138,106,.14) 55%,rgba(201,138,106,0));pointer-events:none}
+#story>.wrap{position:relative;z-index:1}
 .story{display:grid;grid-template-columns:minmax(0,1fr)}
 .step{display:grid;grid-template-columns:clamp(64px,19vw,104px) minmax(0,1fr);gap:14px;padding:28px 0;border-top:1px solid var(--line-l)}
 .num{font:400 clamp(44px,12vw,56px)/.9 var(--disp);letter-spacing:-.02em;color:var(--copper-deep)}
@@ -230,7 +226,6 @@ footer :focus-visible{outline-color:var(--copper-lt)}
   .shot img{object-position:58% 50%}
   .hero h1{font-size:clamp(40px,4.2vw,54px)}
   .stats{grid-column:1/-1;margin-top:0}
-  .hero .rise{grid-column:1/-1}
   .story{grid-template-columns:repeat(5,minmax(0,1fr))}
   .step{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:24px 18px 8px;border-left:1px solid var(--line-l)}
   .step:first-child{border-left:0;padding-left:0}
@@ -289,13 +284,11 @@ footer :focus-visible{outline-color:var(--copper-lt)}
       <div><strong>2026</strong><span>Established</span></div>
       <div><strong>LA+OC</strong><span>Markets and events</span></div>
     </div>
-    <div class="rise" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="xMinYMid meet" focusable="false"><path d="M2 42 L250 35 C292 34 308 22 350 21 L594 8"/><circle cx="594" cy="8" r="3.5"/></svg></div>
   </div>
 </section>
 
 <section class="light" id="story" aria-labelledby="story-h">
   <div class="wrap sec">
-    <div class="rise" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="xMinYMid meet" focusable="false"><path d="M2 42 L250 35 C292 34 308 22 350 21 L594 8"/><circle cx="594" cy="8" r="3.5"/></svg></div>
     <div class="head rv"><p class="lab">The story</p><h2 class="disp" id="story-h">Built from ground zero.</h2></div>
     <div class="story">
       <article class="step rv"><p class="num" aria-hidden="true">01</p><div><h3>From ground zero</h3><p>“Serving specialty coffee from ground zero.” Day one was a farmers market in Placentia, February 2026 — a brand built from scratch, one market at a time.</p></div></article>
@@ -374,7 +367,6 @@ footer :focus-visible{outline-color:var(--copper-lt)}
 
 <section class="events" id="events" aria-labelledby="ev-h">
   <div class="wrap sec">
-    <div class="rise" aria-hidden="true"><svg viewBox="0 0 600 48" preserveAspectRatio="xMinYMid meet" focusable="false"><path d="M2 42 L250 35 C292 34 308 22 350 21 L594 8"/><circle cx="594" cy="8" r="3.5"/></svg></div>
     <div class="rv">
       <p class="lab" style="color:var(--copper);margin-bottom:20px">Private events</p>
       <h2 class="disp" id="ev-h">The cart, at your event.</h2>
