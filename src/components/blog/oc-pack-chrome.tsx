@@ -20,6 +20,11 @@ export function OcPackMasthead({ category: _category }: { category: string }) {
       <div className="ocp-mast__text">
         <span className="ocp-mast__name">The OC Pack</span>
         <span className="ocp-mast__tag">Life with dogs in Orange County.</span>
+        <nav className="ocp-mast__nav" aria-label="About The OC Pack">
+          <Link href="/blog/oc-pack/about">About</Link>
+          <Link href="/blog/oc-pack/author">Author</Link>
+          <Link href="/blog/oc-pack/contact">Contact</Link>
+        </nav>
       </div>
     </div>
   );
@@ -47,6 +52,8 @@ export function OcPackEndBand() {
       <p className="ocp-endband__links">
         <Link href="/podcasts/oc-pack">Listen to the podcast</Link>
         <Link href="/oc-pack-weekend">This weekend&apos;s guide</Link>
+        <Link href="/blog/oc-pack/about">About The OC Pack</Link>
+        <Link href="/blog/oc-pack/contact">Contact</Link>
       </p>
     </section>
   );
