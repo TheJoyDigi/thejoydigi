@@ -88,14 +88,15 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 
 /* story */
 #story{position:relative}
-#story::before{content:"";position:absolute;top:0;left:0;right:0;height:clamp(280px,32vw,440px);background:radial-gradient(closest-side,rgba(201,138,106,.32),rgba(201,138,106,.14) 55%,rgba(201,138,106,0));pointer-events:none}
+#story::before{content:"";position:absolute;top:0;left:0;right:0;height:clamp(280px,32vw,440px);background:radial-gradient(closest-side,rgba(201,138,106,.32),rgba(201,138,106,.14) 55%,rgba(201,138,106,0));opacity:var(--glow,.65);pointer-events:none}
 #story>.wrap{position:relative;z-index:1}
-.story{display:grid;grid-template-columns:minmax(0,1fr)}
-.step{display:grid;grid-template-columns:clamp(64px,19vw,104px) minmax(0,1fr);gap:14px;padding:28px 0;border-top:1px solid var(--line-l)}
-.num{font:400 clamp(44px,12vw,56px)/.9 var(--disp);letter-spacing:-.02em;color:var(--copper-deep)}
-.step h3,.pk h3{font-family:var(--disp);font-weight:600;letter-spacing:-.005em;line-height:1.15}
-.step h3{font-size:20px;margin-bottom:8px}
-.step p{color:var(--mute-l);font-size:15.5px}
+.prose{display:grid;grid-template-columns:minmax(0,1fr)}
+.tale{max-width:62ch;font-size:17px;line-height:1.75}
+.tale p+p{margin-top:1.5em}
+.tale .lead{font:italic 400 clamp(24px,3.4vw,38px)/1.3 var(--disp);color:var(--copper-deep);text-wrap:balance}
+.tale .lead+p{margin-top:clamp(28px,4vw,44px)}
+.tale .pull{margin-top:clamp(52px,7vw,88px);font:italic 500 clamp(22px,2.6vw,30px)/1.35 var(--disp);text-wrap:balance}
+.pk h3{font-family:var(--disp);font-weight:600;letter-spacing:-.005em;line-height:1.15}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
 .pic{overflow:hidden;aspect-ratio:4/5;border-radius:var(--r-lg);background:#e6dbc2}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -118,7 +119,7 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 
 /* markets */
 .mk-grid{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink);border-radius:var(--r-lg);overflow:hidden}
-.mk{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;transition:background-color .4s,color .4s}
+.mk{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;gap:14px;transition:background-color .4s,color .4s,transform .3s ease}
 .mk+.mk{border-top:1px solid var(--ink)}
 .mk.next{background:#f2e0d1;color:var(--ink)}
 .mk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px}
@@ -142,8 +143,10 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 .events .lab[style]{color:var(--copper-deep)!important}
 .events h2.disp{font-size:clamp(36px,6vw,68px)}
 .events .intro{max-width:54ch;font-size:clamp(17px,2vw,20px);color:var(--mute-d)}
-.pks{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink);border-radius:var(--r-lg);overflow:hidden}
-.pk{background:#fffdf6;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;transition:background-color .35s}
+.pks{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink);border-radius:var(--r-lg)}
+.pk{background:#fffdf6;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;position:relative;transition:background-color .35s,transform .3s ease,box-shadow .3s ease}
+.pk:first-child{border-radius:calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0}
+.pk:last-child{border-radius:0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px)}
 .pk+.pk{border-top:1px solid var(--ink)}
 .pk:not(.hot):hover{background:#f7efdd}
 .pk.hot{background:#2a2320;color:var(--cream)}
@@ -170,7 +173,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .f{display:flex;flex-direction:column;min-width:0}
 .f label{font:700 11px/1.4 var(--lab);letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
 .f label span{font-weight:400;opacity:.7}
-.f input,.f select,.f textarea{width:100%;min-width:0;background:rgba(255,253,246,.55);border:1px solid var(--line-l);border-radius:14px;color:var(--ink);font:500 16px/1.4 var(--lab);padding:12px 14px;min-height:46px;transition:border-color .2s,box-shadow .2s}
+.f input,.f select,.f textarea{width:100%;min-width:0;background:rgba(255,253,246,.55);border:1px solid var(--line-l);border-radius:14px;color:var(--ink);font:500 16px/1.4 var(--lab);padding:12px 14px;min-height:46px;transition:border-color .25s ease,box-shadow .25s ease}
 .f input[type=date]{-webkit-appearance:none;appearance:none}
 .f textarea{resize:vertical;min-height:88px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--copper-deep);box-shadow:0 0 0 3px rgba(140,74,47,.18)}
@@ -197,6 +200,41 @@ footer :focus-visible{outline-color:var(--copper-lt)}
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
+
+/* hero entrance: animates from an offset to the natural state, so nothing is hidden by default */
+@media (prefers-reduced-motion:no-preference){
+  .anim .hero h1,.anim .hero .sub,.anim .hero .live,.anim .hero .ctas,.anim .hero .stats{animation:lift-in .8s cubic-bezier(.2,.7,.2,1) .05s backwards}
+  .anim .hero h1 .beat2{animation:fade-in .8s ease .18s backwards}
+  .anim .hero .sub{animation-delay:.26s}
+  .anim .hero .live{animation-delay:.34s}
+  .anim .hero .ctas{animation-delay:.42s}
+  .anim .hero .stats{animation-delay:.5s}
+  .anim .shot img{animation:settle 2.6s ease-out backwards}
+}
+@keyframes lift-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes settle{from{transform:scale(1.07)}}
+
+/* story unfolds with the scroll */
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .tale .beat{animation:unfold linear both;animation-timeline:view();animation-range:entry 15% cover 42%}
+  }
+}
+@keyframes unfold{from{opacity:.15;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* photo parallax: class added by JS; translate is separate so the hover zoom keeps working */
+.pics.px .pic img{translate:0 var(--py,0px);transform:scale(1.06)}
+.pics.px .pic:hover img{transform:scale(1.11)}
+
+/* market text crossfade */
+#live,.badge{transition:opacity .18s ease}
+.fading{opacity:0}
+
+@media (hover:hover){
+  .pk:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(58,53,47,.18);z-index:1}
+  .mk:hover{transform:translateY(-3px)}
+}
 
 @media (min-width:600px){
   .ctas{flex-direction:row;flex-wrap:wrap}
@@ -226,15 +264,17 @@ footer :focus-visible{outline-color:var(--copper-lt)}
   .shot img{object-position:58% 50%}
   .hero h1{font-size:clamp(40px,4.2vw,54px)}
   .stats{grid-column:1/-1;margin-top:0}
-  .story{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .step{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:24px 18px 8px;border-left:1px solid var(--line-l)}
-  .step:first-child{border-left:0;padding-left:0}
-  .num{font-size:clamp(60px,6.4vw,84px)}
+  .prose{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .tale{grid-column:4/12;font-size:18px}
+  .pics{margin-left:calc(100% / 12);margin-top:clamp(72px,8vw,112px)}
+  .pics .pic+.pic{position:relative;z-index:1;margin:72px 0 0 -64px;border:8px solid var(--cream)}
   .menu-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px}
   .side{grid-template-columns:1fr;position:sticky;top:96px;align-self:start}
   .side .pic{aspect-ratio:1;max-height:calc((100vh - 130px)/2);width:100%}
   .pks{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
   .pk+.pk{border-top:0;border-left:1px solid var(--ink)}
+  .pk:first-child{border-radius:calc(var(--r-lg) - 1px) 0 0 calc(var(--r-lg) - 1px)}
+  .pk:last-child{border-radius:0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0}
   .book{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
 }
 @media (max-width:359px){
@@ -245,7 +285,10 @@ footer :focus-visible{outline-color:var(--copper-lt)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
-  .btn:hover,.shot:hover img,.pic:hover img{transform:none}
+  .btn:hover,.shot:hover img,.pic:hover img,.pics.px .pic img,.pics.px .pic:hover img,.pk:hover,.mk:hover{transform:none}
+  .pics.px .pic img{translate:none}
+  #story::before{opacity:.65}
+  .fading{opacity:1}
 }
 </style>
 </head>
@@ -271,7 +314,7 @@ footer :focus-visible{outline-color:var(--copper-lt)}
       <figcaption>Illustrative photography — not Musa’s actual cart.</figcaption>
     </figure>
     <div class="copy">
-      <h1 class="disp" id="h1">May Musa <em>elevate</em> your coffee movement.</h1>
+      <h1 class="disp" id="h1">May Musa <em>elevate</em> <span class="beat2">your coffee movement.</span></h1>
       <p class="sub">Specialty coffee from a mobile cart — farmers markets and private events across LA &amp; Orange County.</p>
       <p class="live"><span class="dot" aria-hidden="true"></span><span id="live">Markets every Tuesday in Fullerton and Sunday in Irvine.</span></p>
       <div class="ctas">
@@ -290,12 +333,15 @@ footer :focus-visible{outline-color:var(--copper-lt)}
 <section class="light" id="story" aria-labelledby="story-h">
   <div class="wrap sec">
     <div class="head rv"><p class="lab">The story</p><h2 class="disp" id="story-h">Built from ground zero.</h2></div>
-    <div class="story">
-      <article class="step rv"><p class="num" aria-hidden="true">01</p><div><h3>From ground zero</h3><p>“Serving specialty coffee from ground zero.” Day one was a farmers market in Placentia, February 2026 — a brand built from scratch, one market at a time.</p></div></article>
-      <article class="step rv"><p class="num" aria-hidden="true">02</p><div><h3>The cart</h3><p>Custom-built stainless steel, a red wood top and a white canopy. Its colors set the palette for everything Musa does.</p></div></article>
-      <article class="step rv"><p class="num" aria-hidden="true">03</p><div><h3>Japan, studied</h3><p>An October 2026 trip through Japan’s specialty coffee scene and coffee omakase — “on our bucket list since day one” — brought home to the cart.</p></div></article>
-      <article class="step rv"><p class="num" aria-hidden="true">04</p><div><h3>The signature</h3><p>Ceremonial matcha — the signature. Reviewers single it out, and it comes dairy-free, too.</p></div></article>
-      <article class="step rv"><p class="num" aria-hidden="true">05</p><div><h3>The movement</h3><p>“May MUSA elevate your coffee movement.” Markets twice a week, plus private events across LA &amp; Orange County.</p></div></article>
+    <div class="prose">
+      <div class="tale">
+        <p class="beat lead">“Serving specialty coffee from ground zero.”</p>
+        <p class="beat">Musa started the way the line says: from ground zero. Day one was a farmers market in Placentia in February 2026 — a custom-built cart of stainless steel with a red wood top, rolled out of a white Sprinter van and set up under a white canopy. No storefront, no shortcuts. One market at a time.</p>
+        <p class="beat">The cart set the tone for everything after. Stainless steel, red wood, white canopy — its colors became the brand’s colors, and the standard stayed the same: specialty coffee, made carefully, out in the open where people can watch it happen.</p>
+        <p class="beat">In October 2026 came the trip that had been “on our bucket list since day one” — Japan, taken slowly: its specialty coffee scene, and coffee omakase at its most precise. What traveled home shows up at the cart every market day, most clearly in the matcha. The ceremonial matcha latte is the signature, the drink reviewers single out — and it comes dairy-free, too.</p>
+        <p class="beat">Twice a week the canopy goes up — Tuesdays in Fullerton, Sundays in Irvine — and in between, the cart rolls out to private events across LA and Orange County.</p>
+        <p class="beat pull">“May MUSA elevate your coffee movement.”</p>
+      </div>
     </div>
     <div class="pics rv">
       <div class="pic"><img src="/samples/musa-coffee/images/espresso.jpg" width="1000" height="1000" loading="lazy" alt="Espresso pouring from a portafilter into a cream cup"></div>
@@ -340,8 +386,8 @@ footer :focus-visible{outline-color:var(--copper-lt)}
 <section class="light" id="markets" aria-labelledby="mk-h">
   <div class="wrap sec">
     <div class="head rv"><p class="lab">Weekly markets</p><h2 class="disp" id="mk-h">Find us twice a week.</h2></div>
-    <div class="mk-grid rv">
-      <article class="mk" data-market="tue">
+    <div class="mk-grid">
+      <article class="mk rv" data-market="tue">
         <div class="mk-top"><p class="lab">Every week</p><p class="badge"></p></div>
         <p class="disp day">Tuesday</p>
         <p class="date">3–7 PM</p>
@@ -349,7 +395,7 @@ footer :focus-visible{outline-color:var(--copper-lt)}
         <address>Fullerton Crossroads Center<br>3334 Yorba Linda Blvd, Fullerton</address>
         <p class="hours"><span>3–7 PM</span><a href="https://www.google.com/maps/search/?api=1&amp;query=3334+Yorba+Linda+Blvd+Fullerton+CA" target="_blank" rel="noopener">Directions ↗</a></p>
       </article>
-      <article class="mk" data-market="sun">
+      <article class="mk rv" data-market="sun">
         <div class="mk-top"><p class="lab">Every week</p><p class="badge"></p></div>
         <p class="disp day">Sunday</p>
         <p class="date">10 AM–2 PM</p>
@@ -373,22 +419,22 @@ footer :focus-visible{outline-color:var(--copper-lt)}
     </div>
     <div class="head rv" style="margin-top:36px"><p class="lab">How booking works</p><p class="intro">Today bookings happen by Instagram DM. This is the upgrade — one form, real details, a reply within two business days.</p></div>
 
-    <div class="pks rv">
-      <article class="pk">
+    <div class="pks">
+      <article class="pk rv">
         <p class="lab">Package 01</p>
         <h3>Market Style</h3>
         <p class="big">50<small>Up to 50 guests</small></p>
         <ul><li>2-hour service window</li><li>Full market menu</li></ul>
         <a class="btn" href="#inquire" data-guests="50">Ask about this <i aria-hidden="true">→</i></a>
       </article>
-      <article class="pk hot">
+      <article class="pk hot rv">
         <p class="lab">Package 02 · Featured</p>
         <h3>Celebration</h3>
         <p class="big">150<small>Up to 150 guests</small></p>
         <ul><li>3-hour service window</li><li>Full menu + matcha bar</li></ul>
         <a class="btn" href="#inquire" data-guests="150">Ask about this <i aria-hidden="true">→</i></a>
       </article>
-      <article class="pk">
+      <article class="pk rv">
         <p class="lab">Package 03</p>
         <h3>Full Production</h3>
         <p class="big">150+<small>150+ guests</small></p>
@@ -463,13 +509,89 @@ footer :focus-visible{outline-color:var(--copper-lt)}
   function navH(){doc.style.setProperty("--nav-h",$("nav").offsetHeight+"px")}
   navH(); addEventListener("resize",navH);
 
+  var calm=matchMedia("(prefers-reduced-motion: reduce)");
+
   /* scroll reveal */
-  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if("IntersectionObserver" in window && !calm.matches){
     doc.classList.add("js");
+    /* browsers without scroll-driven animations get the story as ordinary reveals */
+    if(!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"))){
+      document.querySelectorAll(".tale .beat").forEach(function(el){el.classList.add("rv")});
+    }
+    /* once revealed, drop the classes so the element's own hover transitions apply again */
+    var reveal=function(el){
+      if(el.classList.contains("in"))return;
+      el.classList.add("in");
+      setTimeout(function(){el.classList.remove("rv","in");el.style.transitionDelay=""},1300);
+    };
     var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+      es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}});
     },{rootMargin:"0px 0px -6% 0px"});
-    document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+    document.querySelectorAll(".rv").forEach(function(el){
+      var i=Array.prototype.filter.call(el.parentNode.children,function(c){return c.classList.contains("rv")}).indexOf(el);
+      if(i>0)el.style.transitionDelay=Math.min(i*.12,.35)+"s";
+      io.observe(el);
+    });
+    /* failsafe: if the observer ever fails, anything scrolled well into view
+       is force-revealed on a sweep; below-fold reveals stay armed so the
+       stagger still plays for a healthy observer */
+    var sweepQueued=false;
+    var sweep=function(){
+      sweepQueued=false;
+      document.querySelectorAll(".rv:not(.in)").forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top<innerHeight*.6&&r.bottom>0){el.style.transitionDelay="";reveal(el);io.unobserve(el)}
+      });
+    };
+    var queueSweep=function(){if(!sweepQueued){sweepQueued=true;requestAnimationFrame(sweep)}};
+    var failsafe=function(){setTimeout(queueSweep,2800)};
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",failsafe);else failsafe();
+    addEventListener("scroll",queueSweep,{passive:true});
+    addEventListener("resize",queueSweep);
+  }
+
+  /* hero entrance, story glow and photo parallax (decorative only) */
+  if(!calm.matches){
+    doc.classList.add("anim");
+    var story=$("story"), pics=story.querySelector(".pics"), frames=pics.querySelectorAll(".pic");
+    var near=true, queued=false, seen="";
+    var paint=function(){
+      queued=false;
+      var vh=innerHeight, r=story.getBoundingClientRect(), key=Math.round(r.top)+"|"+Math.round(r.height)+"|"+vh+"|"+innerWidth;
+      if(key===seen || calm.matches)return;
+      seen=key;
+      /* full strength shortly after the section top passes the viewport top, while the glow is still on screen */
+      var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+120)));
+      var shift=Array.prototype.map.call(frames,function(f){
+        var b=f.getBoundingClientRect(), t=Math.max(-1,Math.min(1,(b.top+b.height/2-vh/2)/((vh+b.height)/2)));
+        /* never travel further than the 1.06 scale covers, so no edge gap */
+        return t*Math.max(0,Math.min(10,f.clientHeight*.03-.5));
+      });
+      story.style.setProperty("--glow",(.55+.45*p).toFixed(3));
+      Array.prototype.forEach.call(frames,function(f,i){f.style.setProperty("--py",shift[i].toFixed(2)+"px")});
+    };
+    var queue=function(){if(near && !queued){queued=true;requestAnimationFrame(paint)}};
+    pics.classList.add("px");
+    addEventListener("scroll",queue,{passive:true});
+    addEventListener("resize",queue,{passive:true});
+    addEventListener("load",queue);
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        near=es[es.length-1].isIntersecting;
+        if(!queued){queued=true;requestAnimationFrame(paint)}
+      },{rootMargin:"200px 0px"}).observe(story);
+    }
+    queue();
+  }
+
+  /* crossfade a line of market text when it changes (first write is instant) */
+  function swap(el,text){
+    if(el.fade){el.next=text;return}
+    var first=!el.painted; el.painted=true;
+    if(el.textContent===text)return;
+    if(first || calm.matches || document.hidden){el.textContent=text;return}
+    el.next=text; el.classList.add("fading");
+    el.fade=setTimeout(function(){el.textContent=el.next;el.classList.remove("fading");el.fade=0},180);
   }
 
   /* market schedule: the visitor's current moment, read on the markets' Pacific clock */
@@ -499,11 +621,11 @@ footer :focus-visible{outline-color:var(--copper-lt)}
       var card=document.querySelector('[data-market="'+x.m.key+'"]');
       card.classList.toggle("next",i===0);
       card.querySelector(".date").textContent=fmt(x.date,{month:"short",day:"numeric"});
-      card.querySelector(".badge").textContent=x.open?"Open now":x.diff===0?"Today":i===0?(x.diff===1?"Next up · Tomorrow":"Next up"):"";
+      swap(card.querySelector(".badge"),x.open?"Open now":x.diff===0?"Today":i===0?(x.diff===1?"Next up · Tomorrow":"Next up"):"");
     });
     var f=list[0], when=fmt(f.date,{weekday:"long",month:"short",day:"numeric"});
     var lead=f.open?"Scheduled right now, "+when:f.diff===0?"Today, "+when:"Next market: "+when;
-    $("live").textContent=lead+" — "+f.m.where+" · "+f.m.hours;
+    swap($("live"),lead+" — "+f.m.where+" · "+f.m.hours);
     $("date").min=today.toISOString().slice(0,10);
   }
   schedule(); setInterval(schedule,60000);
