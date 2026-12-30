@@ -111,6 +111,80 @@ function Facts({ parts, words }: Pick<Props, "parts" | "words">) {
   );
 }
 
+function WhoFor() {
+  const readers = [
+    ["Founders", "starting or growing a company, deciding what to build and who it is for"],
+    ["Operators", "running teams, products, and systems day to day, where value is made or lost in the details"],
+    ["Builders", "makers and creators turning skill and knowledge into something people pay for"],
+  ];
+  return (
+    <section className="px-5 py-24 md:px-8" aria-label="Who this book is for">
+      <div className="mx-auto max-w-6xl">
+        <p className="mb-4 font-[family-name:var(--vc-display)] text-xs tracking-[0.35em] text-[#F2A81D]">Who this book is for</p>
+        <h2 className="!py-0 mb-6 max-w-3xl font-[family-name:var(--vc-serif)] text-4xl md:text-6xl font-medium leading-[1.05] text-[#F4EEDD]">
+          For founders, operators, and <em className="text-[#FFD47E]">builders</em>.
+        </h2>
+        <p className="mb-14 max-w-2xl leading-relaxed text-[#F4EEDD]/70">
+          Value, Created is a book about creating value: what money is made of, and how to create it on purpose. It is written for people building businesses that last, who would rather understand value clearly than chase money blindly.
+        </p>
+        <ul className="grid gap-6 md:grid-cols-3">
+          {readers.map(([who, what]) => (
+            <li key={who} className="rounded-[6px] border border-[#F2A81D]/20 bg-[#080E28] p-6">
+              <p className="font-[family-name:var(--vc-serif)] text-2xl text-[#FFD47E]">{who}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#F4EEDD]/70">{what}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function BookFaq({ faq }: { faq: { q: string; a: string }[] }) {
+  return (
+    <section className="border-t border-[#F2A81D]/15 px-5 py-24 md:px-8" aria-label="Book facts">
+      <div className="mx-auto max-w-4xl">
+        <p className="mb-4 font-[family-name:var(--vc-display)] text-xs tracking-[0.35em] text-[#F2A81D]">Book facts</p>
+        <h2 className="!py-0 mb-14 max-w-3xl font-[family-name:var(--vc-serif)] text-4xl md:text-6xl font-medium leading-[1.05] text-[#F4EEDD]">
+          Questions, answered <em className="text-[#FFD47E]">plainly</em>.
+        </h2>
+        <dl className="space-y-10">
+          {faq.map((item, i) => (
+            <div key={item.q} className="border-l border-[#F2A81D]/25 pl-5">
+              <dt className="font-[family-name:var(--vc-serif)] text-2xl text-[#F4EEDD]">{item.q}</dt>
+              <dd className="mt-2 leading-relaxed text-[#F4EEDD]/70">
+                {i === 4 ? (
+                  <>
+                    On Amazon:{" "}
+                    <a href={PAPERBACK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FFD47E] underline underline-offset-4">
+                      Buy the Value, Created paperback on Amazon
+                    </a>{" "}
+                    or{" "}
+                    <a href={KINDLE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#FFD47E] underline underline-offset-4">
+                      get the Value, Created Kindle edition on Amazon
+                    </a>
+                    .
+                  </>
+                ) : i === 5 ? (
+                  <>
+                    Yes. The complete audiobook is free on this site:{" "}
+                    <a href="https://www.thejoydigi.com/podcasts/value-created" className="font-semibold text-[#FFD47E] underline underline-offset-4">
+                      https://www.thejoydigi.com/podcasts/value-created
+                    </a>
+                    .
+                  </>
+                ) : (
+                  item.a
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Gallery({ samples }: Pick<Props, "samples">) {
   return (
     <section className="px-5 py-24 md:px-8">
@@ -190,6 +264,20 @@ export default function ValueCreatedBook(props: Props) {
   const { title, subtitle, description, parts, words, samples } = props;
   const fullTitle = `${title}: ${subtitle}`;
   const image = `https://www.thejoydigi.com${COVER}`;
+  const chapters = parts.reduce((n, p) => n + p.chapters.length, 0);
+  const faq = [
+    { q: "What is Value, Created?", a: description },
+    { q: "Who is Value, Created for?", a: "Founders, operators, and builders: people building businesses that last, who want to understand what money is made of and how value is created, captured, exchanged, and scaled." },
+    { q: "How long is Value, Created?", a: `${chapters} chapters in ${parts.length} parts, about ${Math.round(words / 1000)},000 words. Every chapter ends with a one-page infographic, three takeaways, and a small exercise.` },
+    { q: "What formats is Value, Created available in?", a: "Paperback and Kindle editions, sold on Amazon, and a free audiobook on this site." },
+    { q: "Where can I buy Value, Created?", a: "On Amazon: Buy the Value, Created paperback on Amazon or get the Value, Created Kindle edition on Amazon." },
+    { q: "Is there an audiobook of Value, Created?", a: "Yes. The complete audiobook is free on this site: https://www.thejoydigi.com/podcasts/value-created." },
+  ];
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -202,6 +290,7 @@ export default function ValueCreatedBook(props: Props) {
     workExample: [
       { "@type": "Book", bookFormat: "https://schema.org/Paperback", isbn: "9798160611600", url: PAPERBACK_URL, offers: { "@type": "Offer", price: PAPERBACK_PRICE.slice(1), priceCurrency: "USD", availability: "https://schema.org/InStock", url: PAPERBACK_URL } },
       { "@type": "Book", bookFormat: "https://schema.org/EBook", url: KINDLE_URL, offers: { "@type": "Offer", price: KINDLE_PRICE.slice(1), priceCurrency: "USD", availability: "https://schema.org/InStock", url: KINDLE_URL } },
+      { "@type": "Book", bookFormat: "https://schema.org/AudiobookFormat", url: "https://www.thejoydigi.com/podcasts/value-created" },
     ],
     author: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
     publisher: { "@type": "Organization", name: "The Joy Digi", url: "https://www.thejoydigi.com" },
@@ -218,11 +307,14 @@ export default function ValueCreatedBook(props: Props) {
       />
       <Head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       </Head>
       <Hero title={title} subtitle={subtitle} description={description} />
       <Facts parts={parts} words={words} />
+      <WhoFor />
       <Gallery samples={samples} />
       <Contents parts={parts} />
+      <BookFaq faq={faq} />
       <OneSentence />
       <Footer />
     </div>
