@@ -337,6 +337,11 @@ a {
 .ocp-mast__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ocp-mast__name { font-family: var(--oc-display), "Titan One", system-ui, sans-serif; font-size: 1.6rem; line-height: 1.1; color: #6B3410; }
 .ocp-mast__tag { font-family: var(--oc-body), "Nunito", system-ui, sans-serif; font-weight: 700; color: rgba(107,52,16,0.82); }
+.ocp-mast__nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-family: var(--oc-body), "Nunito", system-ui, sans-serif; font-weight: 800; font-size: 0.875rem; }
+.ocp-mast__nav a { color: #1F6B5C; text-decoration: underline; text-underline-offset: 3px; }
+.ocp-mast__nav a:hover { color: #6B3410; }
+.b-byline__name a { color: inherit; text-decoration: none; }
+.b-byline__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) {
   .ocp-mast { gap: 12px; padding: 12px 14px; }
   .ocp-mast__logo { width: 56px; height: 56px; }
