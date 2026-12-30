@@ -86,6 +86,8 @@ const nextConfig = {
   },
   // Share cards are prerendered; keep podcast audio out of the route's function bundle (Vercel 250 MB cap).
   outputFileTracingExcludes: { "/og/**/*": ["public/**/*.mp3", "public/**/*.wav", "public/**/*.m4a"] },
+  // The news sitemap route reads post frontmatter from posts/ at request time.
+  outputFileTracingIncludes: { "/news-sitemap.xml": ["./posts/**"] },
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   images: {
     formats: ["image/webp"],
