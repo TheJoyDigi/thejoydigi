@@ -11,6 +11,7 @@ Host: https://www.thejoydigi.com
 
 # Sitemaps
 Sitemap: https://www.thejoydigi.com/sitemap.xml
+Sitemap: https://www.thejoydigi.com/news-sitemap.xml
 
 # AI answer tools: welcome, cite us
 User-agent: GPTBot
