@@ -21,6 +21,7 @@ export const CYAN = "#56CCF2";
 export const POP = [LIME, PINK, CYAN, ORANGE];
 export const SPRING = { type: "spring", stiffness: 420, damping: 22 } as const;
 
+export const SPOTIFY_URL = "https://open.spotify.com/show/3mpMy2rRuQZ2PlYBH0o2y2";
 
 export const ID_ROOT = `${display.variable} ${mono.variable} min-h-screen overflow-x-clip bg-[#F4F7FA] text-[#0A1F33] [font-family:var(--id-display),system-ui,sans-serif] selection:bg-[#FFC53D] selection:text-[#0A1F33]`;
 export const monoLabel = "[font-family:var(--id-mono),ui-monospace,monospace] text-[11px] font-bold uppercase tracking-[0.18em]";
@@ -212,8 +213,11 @@ export function Follow({ show }: { show: Show }) {
       <div className="relative mx-auto max-w-3xl text-center">
         <p className={monoLabel}>Don&apos;t miss a chapter</p>
         <h2 className="!py-0 text-[#0A1F33] mt-4 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">Put it in your queue.</h2>
-        <p className="mx-auto mt-5 max-w-lg text-lg font-medium text-[#0A1F33]/75">Add the feed to any podcast app (Apple Podcasts, Overcast, Pocket Casts) and every chapter lands where you already listen.</p>
+        <p className="mx-auto mt-5 max-w-lg text-lg font-medium text-[#0A1F33]/75">Follow on Spotify, or add the feed to any podcast app (Apple Podcasts, Overcast, Pocket Casts) and every chapter lands where you already listen.</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-3 rounded-2xl bg-[#1DB954] px-7 py-4 text-lg font-bold text-white no-underline hover:no-underline ${chunky}`}>
+            Listen on Spotify
+          </a>
           <button onClick={copy} className={`inline-flex items-center gap-3 rounded-2xl bg-[#0A1F33] px-7 py-4 text-lg font-bold text-[#FFC53D] ${chunky} shadow-[4px_4px_0_#2F6FBE] hover:shadow-[6px_6px_0_#2F6FBE]`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={copied ? "y" : "n"} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.18 }}>
@@ -231,6 +235,11 @@ export function Follow({ show }: { show: Show }) {
 export function Footer() {
   return (
     <footer className="bg-[#0A1F33] px-4 pt-12 pb-36 text-center text-[#F4F7FA]/60">
+      <div className="mb-6 flex flex-wrap justify-center gap-3">
+        <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#F4F7FA]/25 px-5 py-2.5 text-sm font-bold text-[#F4F7FA] no-underline hover:no-underline hover:border-[#1DB954] hover:text-[#1DB954]">
+          Spotify
+        </a>
+      </div>
       <p className="text-sm">
         The Marketing Engineer is produced by{" "}
         <Link href="/" className="font-bold text-[#FFC53D] no-underline hover:underline">
