@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lucy's Sourdough Bakery · Concept sample</title>
+<meta name="description" content="Concept sample for a home sourdough bakery in Lake Forest, California. Not an official site.">
+<meta name="theme-color" content="#faf4e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c07f13'/%3E%3Cpath d='M8 20q8-16 16-8' stroke='%23faf4e8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf4e8;--crust:#38220f;--mid:#6b3f1d;--gold:#c07f13;--line:rgba(56,34,15,.16);
+--serif:"DM Serif Display",Georgia,serif;--sans:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.2,.75,.2,1);--head:76px;--r:22px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--crust);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+em{font-style:italic;color:var(--gold)}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+.eyebrow,.cap{font-size:.76rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--mid)}
+.eyebrow{margin-bottom:1rem}
+.cap{font-weight:500;letter-spacing:.11em;margin-top:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.7rem 1.5rem;border:0;border-radius:999px;background:var(--gold);color:var(--crust);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px rgba(56,34,15,.7)}
+.btn:active{transform:none}
+
+.concept{background:var(--crust);color:var(--cream);text-align:center;font-size:.82rem;line-height:1.4;padding:.45rem 1rem}
+.head{position:sticky;top:0;z-index:50;background:rgba(250,244,232,.94);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--head)}
+.brand{text-decoration:none;line-height:1}
+.brand b{display:block;font:400 1.75rem/1 var(--serif)}
+.brand small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-top:.2rem}
+.nav{display:flex;gap:2rem}
+.nav a{text-decoration:none;font-weight:600;padding:.4rem 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{border-color:var(--gold)}
+.head .btn{min-height:44px;padding:.5rem 1.15rem;font-size:.95rem}
+
+.hero{padding:clamp(2.2rem,6vw,5rem) 0 clamp(3.5rem,7vw,6rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.hero h1{font-size:clamp(2.55rem,5.4vw,4.5rem);line-height:1.04;letter-spacing:-.01em}
+.sub{max-width:33rem;margin-top:1.4rem;font-size:1.15rem;color:var(--mid)}
+.status{display:flex;align-items:center;gap:.8rem;margin-top:1.6rem;padding:.8rem 1.1rem;border:1.5px solid var(--gold);border-radius:var(--r);font-weight:700;line-height:1.4}
+.status::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(192,127,19,.22)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:1.2rem 0 0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;font-weight:600}
+.hero-art{position:relative;width:min(100%,450px);justify-self:center;margin:0}
+.arch{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 36px 60px -34px rgba(56,34,15,.65)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-art figcaption{text-align:center}
+.stamp{position:absolute;left:-58px;bottom:58px;width:150px;height:150px;border-radius:50%;background:var(--gold);color:var(--crust);box-shadow:0 16px 28px -14px rgba(56,34,15,.7)}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp .ring{animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.block{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.story-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2.5rem,7vw,6rem);align-items:center}
+.story-copy p.body{margin-top:1.6rem;font-size:1.18rem;line-height:1.75;color:var(--mid);max-width:36rem}
+.frame{margin:0}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+
+.band{position:relative;height:46vh;min-height:300px;overflow:hidden;overflow:clip;background:var(--crust)}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;max-width:none;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(56,34,15,.05) 30%,rgba(56,34,15,.82))}
+.band p{position:absolute;z-index:1;left:0;right:0;bottom:1.8rem;text-align:center;padding:0 1.25rem;font:italic 400 clamp(1.7rem,3.6vw,2.8rem)/1.2 var(--serif);color:var(--cream);text-shadow:0 2px 14px rgba(56,34,15,.8);text-wrap:balance}
+
+.head-row{margin-bottom:clamp(2rem,4vw,3rem)}
+.group{margin-top:3rem}
+.group-title{font-size:1.6rem;font-style:italic;color:var(--mid);padding-bottom:.6rem;border-bottom:1.5px solid var(--crust)}
+.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;list-style:none;margin:1.3rem 0 0;padding:0}
+.item article{display:grid;grid-template-columns:42% minmax(0,1fr);height:100%;background:#fffaf0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;overflow:clip;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.item article:hover{transform:translateY(-4px);box-shadow:0 24px 36px -28px rgba(56,34,15,.75)}
+.ph{position:relative;min-height:220px;overflow:hidden;border-radius:var(--r)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.item article:hover .ph img{transform:scale(1.06)}
+.info{display:flex;flex-direction:column;justify-content:center;padding:1.2rem 1.4rem}
+.info h4{font-size:1.35rem}
+.info p{margin-top:.5rem;color:var(--mid);font-size:.98rem;line-height:1.5}
+.price{align-self:flex-start;margin-top:.9rem;border-radius:999px;background:var(--gold);padding:.15rem .8rem;font-weight:700}
+.foot-note{margin-top:2rem;font-size:.92rem;color:var(--mid)}
+
+.market-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:#fffaf0;border:1px solid var(--line);border-radius:24px;overflow:hidden;overflow:clip;margin-top:2.2rem}
+.market-card figure{margin:0;position:relative;min-height:420px}
+.market-card figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
+.market-info{padding:clamp(1.5rem,4vw,3.2rem);align-self:center}
+.badge{display:inline-block;background:var(--gold);border-radius:999px;padding:.3rem .95rem;font-weight:700;font-size:.85rem;margin-bottom:1.2rem}
+.market-info h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+.when{margin-top:1rem;font-size:1.3rem;font-weight:700}
+.market-info address{font-style:normal;margin-top:.5rem;color:var(--mid)}
+.booth{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line);font:italic 400 1.3rem/1.35 var(--serif)}
+
+.dark{background:var(--crust);color:var(--cream);--line:rgba(250,244,232,.18)}
+.dark .eyebrow{color:var(--gold)}
+.dark :focus-visible{outline-color:var(--gold)}
+.lead{margin-top:1rem;max-width:34rem}
+.order{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:1.5rem;align-items:start;margin-top:2.5rem}
+.panel{background:var(--cream);color:var(--crust);border-radius:24px;padding:clamp(1.1rem,3vw,2.2rem);--line:rgba(56,34,15,.16)}
+fieldset{border:0;padding:0;margin:0 0 2.2rem;min-width:0}
+legend{font:400 1.5rem var(--serif);padding:0;margin-bottom:.8rem}
+.lines{list-style:none;margin:0;padding:0}
+.line{display:flex;align-items:center;gap:.9rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.line img{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none}
+.line label{flex:1;min-width:0;font-weight:700;line-height:1.3}
+.line small{display:block;font-weight:400;font-size:.9rem;color:var(--mid)}
+.step{display:flex;align-items:center;flex:none;border:1.5px solid var(--line);border-radius:999px}
+.line.on .step{border-color:var(--gold);background:rgba(192,127,19,.16)}
+.step button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:1.3rem;line-height:1}
+.step button:hover{background:rgba(192,127,19,.25)}
+.step input{width:2.2rem;border:0;background:transparent;text-align:center;font-weight:700;padding:0;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pick{display:flex;gap:.8rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:20px;padding:1rem;cursor:pointer}
+.pick:has(input:checked){border-color:var(--gold);background:rgba(192,127,19,.16)}
+.pick input{flex:none;width:20px;height:20px;margin:.15rem 0 0;accent-color:var(--gold)}
+.pick b{display:block;line-height:1.3}
+.pick small{display:block;color:var(--mid)}
+.cutoff{margin-top:.9rem;font-weight:700}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field label{display:block;font-weight:700;margin-bottom:.3rem}
+.field input{width:100%;min-height:50px;padding:.6rem 1rem;border:1.5px solid rgba(56,34,15,.3);border-radius:14px;background:#fff}
+.field input[aria-invalid="true"]{border-color:#9b2c12}
+.err{color:#9b2c12;font-weight:700;font-size:.92rem;margin-top:.4rem}
+.err:empty{display:none}
+.submit{width:100%;min-height:56px;font-size:1.1rem}
+.submit:disabled{opacity:.5;cursor:default}
+.summary{position:sticky;top:calc(var(--head) + 1rem)}
+.summary h3,.confirm h3{font-size:1.7rem;margin-bottom:.8rem}
+.sum{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed rgba(56,34,15,.3);line-height:1.4;text-align:left}
+.sum span:last-child{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.1rem;font:400 1.3rem var(--serif)}
+.total output{font-size:2.5rem}
+.confirm{max-width:620px;margin:2.5rem auto 0;text-align:center;padding:clamp(1.5rem,5vw,3rem)}
+.confirm h3{font-size:clamp(1.7rem,4vw,2.4rem)}
+.confirm h3:focus{outline:none}
+.confirm .total{text-align:left}
+.confirm .who{margin:1.2rem 0;overflow-wrap:anywhere}
+.sample{margin-top:1.6rem;font-size:.92rem;opacity:.88}
+
+footer{background:var(--cream);padding:clamp(4rem,8vw,6.5rem) 0 2.5rem;text-align:center}
+.wordmark{font:400 clamp(5rem,18vw,11rem)/.95 var(--serif)}
+.wordmark em{font-style:italic}
+.tagline{margin:1rem auto 0;max-width:30rem;font:italic 400 1.4rem/1.4 var(--serif);color:var(--mid)}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:2rem}
+.contact a{border:1.5px solid var(--crust);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;text-decoration:none}
+.honest{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mid)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .band img{animation:drift 1ms linear both;animation-timeline:view()}
+    @keyframes drift{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+  }
+}
+/* reveal: hidden only once the script has added .js */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  :root{--head:114px}
+  .head-in{flex-wrap:wrap;row-gap:0;padding-top:.6rem}
+  .nav{order:3;width:100%;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);margin-top:.5rem;font-size:.98rem}
+  .hero-grid,.story-grid,.market-card,.order{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-grid>div{display:contents}
+  .hero-grid .eyebrow,.hero-grid h1{order:-2}
+  .hero-art{order:-1;width:min(84%,400px);align-self:center;margin-top:1.6rem}
+  .frame{width:min(100%,460px);justify-self:center}
+  .menu-list{grid-template-columns:minmax(0,1fr)}
+  .market-card figure{min-height:0;aspect-ratio:4/5;max-height:440px;width:100%}
+  .summary{position:static}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 2rem)}
+  .band{height:34vh;min-height:260px}
+  .item article{grid-template-columns:40% minmax(0,1fr)}
+  .ph{min-height:200px}
+  .info{padding:1rem}
+  .info h4{font-size:1.15rem}
+  .info p{font-size:.9rem}
+  .picks,.fields{grid-template-columns:minmax(0,1fr)}
+  .stamp{left:-22px;bottom:44px;width:116px;height:116px}
+  .line{gap:.6rem}
+  .line img{width:44px;height:44px;border-radius:11px}
+  .line label{font-size:.93rem}
+  .step button{width:38px}
+  .step input{width:1.7rem}
+}
+@media (max-width:359px){.brand b{font-size:1.5rem}.brand small{letter-spacing:.06em;font-size:.55rem}.head-in{gap:.5rem}.line img{display:none}.head .btn{font-size:.76rem;padding-inline:.65rem}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<p class="concept">Concept sample built by Long La for Lucy's Sourdough Bakery — not Lucy's official site.</p>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Lucy's Sourdough Bakery, back to top"><b>Lucy's</b><small>Sourdough Bakery</small></a>
+    <nav class="nav" aria-label="Main"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#market">Market</a><a href="#preorder">Pre-Order</a></nav>
+    <a class="btn" href="#preorder">Pre-order for Saturday</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Lake Forest, California · Home bakery</p>
+      <h1 id="h1">Friendly neighborhood sourdough <em>bread dealer.</em></h1>
+      <p class="sub">Everything sourdough, made from scratch in Lucy's home kitchen — organic flours, no seed oils, and more than 200 loaves a week.</p>
+      <p class="status" id="status">Every Saturday · Mission Viejo Farmers Market · 9 AM–1 PM</p>
+      <ul class="chips"><li>200+ loaves a week</li><li>Organic flours · No seed oils</li><li>Every Saturday · Mission Viejo</li></ul>
+    </div>
+    <figure class="hero-art">
+      <div class="arch"><img src="/samples/lucy-sourdough/images/hero-loaf.jpg" width="900" height="1125" fetchpriority="high" alt="Round scored sourdough loaf on a linen cloth"></div>
+      <div class="stamp" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 150 150"><defs><path id="ringPath" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text font-family="Karla,sans-serif" font-size="11.5" font-weight="700" fill="#38220f"><textPath href="#ringPath" textLength="362" lengthAdjust="spacing">LUCY'S SOURDOUGH · BAKED IN LAKE FOREST ·&#160;</textPath></text></svg>
+        <svg viewBox="0 0 150 150" fill="none" stroke="#38220f" stroke-width="3" stroke-linecap="round"><ellipse cx="75" cy="78" rx="28" ry="21"/><path d="M59 84q14-22 33-14M68 75l8 4M77 68l7 6"/></svg>
+      </div>
+      <figcaption class="cap">Illustrative photography — not Lucy's actual loaves.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="story" aria-labelledby="storyTitle">
+  <div class="wrap story-grid">
+    <div class="story-copy reveal">
+      <p class="eyebrow">Story</p>
+      <h2 id="storyTitle">Two years. <em>Two hundred loaves.</em></h2>
+      <p class="body">Lucy started with just a few orders of loaves a week, taking her time on each one — decorative scoring, fancy designs, scored to perfection. Over two years later, the little home kitchen turns out more than 200 loaves a week, and the decorative loaves had to give. Someday, she hopes to get back to them. What never changed: organic flours, no seed oils, and every recipe handmade from scratch — from her home kitchen to yours.</p>
+    </div>
+    <figure class="frame reveal" style="--d:120ms"><img src="/samples/lucy-sourdough/images/scoring.jpg" width="700" height="875" alt="Hands scoring a round of dough on a floured board"></figure>
+  </div>
+</section>
+
+<div class="band">
+  <img src="/samples/lucy-sourdough/images/crumb.jpg" width="1100" height="1375" alt="">
+  <p>Organic flours. No seed oils. Nothing to hide.</p>
+</div>
+
+<section class="block" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Menu</p><h2 id="menuTitle">The market <em>menu</em></h2></div>
+    <div class="group">
+      <h3 class="group-title reveal">Loaves</h3>
+      <ul class="menu-list">
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/hero-loaf.jpg" width="900" height="1125" alt="Round scored sourdough country loaf on a linen cloth"></div>
+          <div class="info"><h4>Original Country Loaf</h4><p>Her classic loaf: slow-fermented, with a crackled crust.</p><span class="price">$12</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/sandwich.jpg" width="600" height="750" alt="Sliced sourdough sandwich loaf on a wooden board"></div>
+          <div class="info"><h4>Sandwich Loaf</h4><p>Soft and sliceable, made for the weekday.</p><span class="price">$11</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/hatch-cheddar.jpg" width="600" height="750" alt="Sliced jalapeño cheddar sourdough loaf beside roasted chiles"></div>
+          <div class="info"><h4>Roasted Hatch Jalapeño Cheddar</h4><p>Roasted hatch chiles and cheddar folded through the crumb.</p><span class="price">$14</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/rosemary.jpg" width="600" height="750" alt="Rosemary sourdough loaf with muffins and dough rounds beside it"></div>
+          <div class="info"><h4>Rosemary</h4><p>Fresh rosemary on a flour-dusted crust.</p><span class="price">$13</span></div>
+        </article></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="group-title reveal">Minis</h3>
+      <ul class="menu-list">
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/multiseed.jpg" width="600" height="750" alt="Seed-crusted sourdough loaf cut open on parchment"></div>
+          <div class="info"><h4>Multi-Seed Mini</h4><p>A crunchy crust of mixed seeds, inside and out.</p><span class="price">$7</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/minis.jpg" width="600" height="750" alt="Basket of assorted mini sourdough loaves"></div>
+          <div class="info"><h4>Breaduccine Alfredo Mini</h4><p>Alfredo flavors folded into a mini loaf — rich and savory.</p><span class="price">$8</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/chocolate.jpg" width="600" height="750" alt="Sliced chocolate sourdough loaf on a plate"></div>
+          <div class="info"><h4>Chocolate Mini</h4><p>Dark chocolate chunks in a cocoa-kissed crumb.</p><span class="price">$7</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/blueberry-lemon.jpg" width="600" height="750" alt="Blueberry lemon sourdough loaf with fresh lemon halves"></div>
+          <div class="info"><h4>Blueberry Lemon Mini</h4><p>Burst blueberries and lemon zest, bright and soft.</p><span class="price">$7</span></div>
+        </article></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="group-title reveal">Focaccia, muffins &amp; shells</h3>
+      <ul class="menu-list">
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/focaccia.jpg" width="600" height="750" alt="Pan of herbed focaccia cut into squares"></div>
+          <div class="info"><h4>Herbed Focaccia</h4><p>Olive-oil dimples and garden herbs.</p><span class="price">$10</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/focaccia-garlic.jpg" width="600" height="750" alt="Focaccia studded with roasted garlic cloves"></div>
+          <div class="info"><h4>Roasted Garlic Focaccia</h4><p>Golden, caramelized garlic pressed into every bubble.</p><span class="price">$10</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/focaccia-pesto.jpg" width="600" height="750" alt="Focaccia swirled with green basil pesto"></div>
+          <div class="info"><h4>Pesto Focaccia</h4><p>Basil pesto swirled through a pillowy crumb.</p><span class="price">$11</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:90ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/muffins-shells.jpg" width="600" height="750" alt="Stack of English muffins next to round pizza shells"></div>
+          <div class="info"><h4>English Muffins (4-pack)</h4><p>Made for splitting, toasting, and buttering.</p><span class="price">$9</span></div>
+        </article></li>
+        <li class="item reveal" style="--d:0ms"><article>
+          <div class="ph"><img src="/samples/lucy-sourdough/images/rosemary.jpg" width="600" height="750" alt="Two pale pizza shells beside muffins and a rosemary loaf"></div>
+          <div class="info"><h4>Pizza Shells (2-pack)</h4><p>Sourdough shells, ready for your toppings.</p><span class="price">$8</span></div>
+        </article></li>
+      </ul>
+    </div>
+    <p class="foot-note">Menu from Lucy's own market board. Prices shown are sample prices — Lucy's real prices are posted at her booth.</p>
+  </div>
+</section>
+
+<section class="block" id="market" aria-labelledby="marketTitle" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Market</p><h2 id="marketTitle">Find Lucy on <em>Saturday</em></h2></div>
+    <article class="market-card reveal">
+      <figure><img src="/samples/lucy-sourdough/images/market-stall.jpg" width="800" height="1000" alt="Sourdough loaves stacked on wooden crates at an outdoor market stall"></figure>
+      <div class="market-info">
+        <p class="badge" id="badge">Every Saturday</p>
+        <h3>Mission Viejo Farmers Market &amp; Crafts</h3>
+        <p class="when">Every Saturday · 9 AM – 1 PM</p>
+        <address>North Paseo at LOS OSOS · 25282 Marguerite Pkwy, Mission Viejo</address>
+        <p class="booth">Find the booth near Panda Express, by the tamale stand.</p>
+        <p class="cap">Illustrative photography.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block dark" id="preorder" aria-labelledby="orderTitle">
+  <div class="wrap">
+    <p class="eyebrow">Pre-Order</p>
+    <h2 id="orderTitle">Save your <em>loaf.</em></h2>
+    <p class="lead">Pick your bread and where to collect it. Pre-orders close Thursday at 6 PM.</p>
+    <noscript><p class="lead">This sample form needs JavaScript. Call (949) 702-0584.</p></noscript>
+
+    <form class="order" id="form" novalidate>
+      <div class="panel">
+        <fieldset aria-describedby="itemsErr">
+          <legend>1. Your bread</legend>
+          <ul class="lines">
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/hero-loaf.jpg" width="900" height="1125" alt="">
+              <label for="q-country">Original Country Loaf<small>$12</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Original Country Loaf">−</button>
+                <input id="q-country" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Original Country Loaf" data-price="12">
+                <button type="button" data-step="1" aria-label="Add one Original Country Loaf">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/sandwich.jpg" width="600" height="750" alt="">
+              <label for="q-sandwich">Sandwich Loaf<small>$11</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Sandwich Loaf">−</button>
+                <input id="q-sandwich" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Sandwich Loaf" data-price="11">
+                <button type="button" data-step="1" aria-label="Add one Sandwich Loaf">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/hatch-cheddar.jpg" width="600" height="750" alt="">
+              <label for="q-hatch">Roasted Hatch Jalapeño Cheddar<small>$14</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Roasted Hatch Jalapeño Cheddar">−</button>
+                <input id="q-hatch" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Roasted Hatch Jalapeño Cheddar" data-price="14">
+                <button type="button" data-step="1" aria-label="Add one Roasted Hatch Jalapeño Cheddar">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/rosemary.jpg" width="600" height="750" alt="">
+              <label for="q-rosemary">Rosemary<small>$13</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Rosemary">−</button>
+                <input id="q-rosemary" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Rosemary" data-price="13">
+                <button type="button" data-step="1" aria-label="Add one Rosemary">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/multiseed.jpg" width="600" height="750" alt="">
+              <label for="q-multiseed">Multi-Seed Mini<small>$7</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Multi-Seed Mini">−</button>
+                <input id="q-multiseed" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Multi-Seed Mini" data-price="7">
+                <button type="button" data-step="1" aria-label="Add one Multi-Seed Mini">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/minis.jpg" width="600" height="750" alt="">
+              <label for="q-breaduccine">Breaduccine Alfredo Mini<small>$8</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Breaduccine Alfredo Mini">−</button>
+                <input id="q-breaduccine" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Breaduccine Alfredo Mini" data-price="8">
+                <button type="button" data-step="1" aria-label="Add one Breaduccine Alfredo Mini">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/chocolate.jpg" width="600" height="750" alt="">
+              <label for="q-chocolate">Chocolate Mini<small>$7</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Chocolate Mini">−</button>
+                <input id="q-chocolate" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Chocolate Mini" data-price="7">
+                <button type="button" data-step="1" aria-label="Add one Chocolate Mini">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/blueberry-lemon.jpg" width="600" height="750" alt="">
+              <label for="q-blueberry">Blueberry Lemon Mini<small>$7</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Blueberry Lemon Mini">−</button>
+                <input id="q-blueberry" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Blueberry Lemon Mini" data-price="7">
+                <button type="button" data-step="1" aria-label="Add one Blueberry Lemon Mini">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/focaccia.jpg" width="600" height="750" alt="">
+              <label for="q-focaccia">Herbed Focaccia<small>$10</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Herbed Focaccia">−</button>
+                <input id="q-focaccia" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Herbed Focaccia" data-price="10">
+                <button type="button" data-step="1" aria-label="Add one Herbed Focaccia">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/focaccia-garlic.jpg" width="600" height="750" alt="">
+              <label for="q-garlic">Roasted Garlic Focaccia<small>$10</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Roasted Garlic Focaccia">−</button>
+                <input id="q-garlic" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Roasted Garlic Focaccia" data-price="10">
+                <button type="button" data-step="1" aria-label="Add one Roasted Garlic Focaccia">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/focaccia-pesto.jpg" width="600" height="750" alt="">
+              <label for="q-pesto">Pesto Focaccia<small>$11</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Pesto Focaccia">−</button>
+                <input id="q-pesto" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Pesto Focaccia" data-price="11">
+                <button type="button" data-step="1" aria-label="Add one Pesto Focaccia">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/muffins-shells.jpg" width="600" height="750" alt="">
+              <label for="q-muffins">English Muffins (4-pack)<small>$9</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one English Muffins (4-pack)">−</button>
+                <input id="q-muffins" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="English Muffins (4-pack)" data-price="9">
+                <button type="button" data-step="1" aria-label="Add one English Muffins (4-pack)">+</button>
+              </div>
+            </li>
+            <li class="line">
+              <img src="/samples/lucy-sourdough/images/rosemary.jpg" width="600" height="750" alt="">
+              <label for="q-shells">Pizza Shells (2-pack)<small>$8</small></label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Remove one Pizza Shells (2-pack)">−</button>
+                <input id="q-shells" type="number" inputmode="numeric" min="0" max="99" value="0" data-name="Pizza Shells (2-pack)" data-price="8">
+                <button type="button" data-step="1" aria-label="Add one Pizza Shells (2-pack)">+</button>
+              </div>
+            </li>
+          </ul>
+          <p class="err" id="itemsErr" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2. Pickup</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="pickup" value="Friday porch pickup — Lake Forest" checked><span><b>Friday porch pickup</b><small>Lake Forest</small></span></label>
+            <label class="pick"><input type="radio" name="pickup" value="Saturday — Mission Viejo Farmers Market"><span><b>Saturday market</b><small>Mission Viejo Farmers Market</small></span></label>
+          </div>
+          <p class="cutoff">Pre-orders close Thursday at 6 PM.</p>
+        </fieldset>
+        <fieldset>
+          <legend>3. Your details</legend>
+          <div class="fields">
+            <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" maxlength="60" required aria-describedby="nameErr"><p class="err" id="nameErr" role="alert"></p></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="24" required aria-describedby="phoneErr"><p class="err" id="phoneErr" role="alert"></p></div>
+          </div>
+        </fieldset>
+        <button class="btn submit" id="send" type="submit" disabled>Send pre-order request</button>
+      </div>
+      <aside class="panel summary" aria-labelledby="sumTitle">
+        <h3 id="sumTitle">Your order</h3>
+        <p id="empty">Nothing added yet.</p>
+        <ul class="sum" id="sum"></ul>
+        <p class="total"><span>Total</span><output id="total" aria-live="polite">$0</output></p>
+      </aside>
+    </form>
+
+    <div class="panel confirm" id="confirm" hidden>
+      <h3 id="confirmTitle" tabindex="-1">Request received — Lucy will confirm by text.</h3>
+      <p class="who" id="who"></p>
+      <ul class="sum" id="confirmSum"></ul>
+      <p class="total"><span>Total</span><output id="confirmTotal"></output></p>
+      <p class="who">This is a concept sample: nothing was sent.</p>
+      <button class="btn" type="button" id="again">Start a new order</button>
+    </div>
+
+    <p class="sample">Sample pre-order flow for this concept. Today, Lucy's real pre-orders run through her Simply Bread page.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="wordmark">Lucy's</p>
+    <p class="tagline">Sourdough from a Lake Forest home kitchen, every Saturday in Mission Viejo.</p>
+    <div class="contact">
+      <a href="tel:+19497020584">(949) 702-0584</a>
+      <a href="https://www.instagram.com/lucys.sourdough.bakery/" rel="noopener">Instagram @lucys.sourdough.bakery</a>
+    </div>
+    <div class="honest">
+      <p>Concept sample built by Long La for Lucy's Sourdough Bakery — not Lucy's official site.</p>
+      <p>Photography is illustrative; menu prices shown are sample prices.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* market status: the visitor's current moment, read on the market's Pacific clock */
+function pacific(){
+  var p={};
+  try{
+    new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
+  }catch(e){
+    var d=new Date();p={year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),minute:d.getMinutes()};
+  }
+  return {y:p.year,m:p.month,d:p.day,min:(p.hour%24)*60+p.minute};
+}
+function paint(){
+  var n=pacific(), today=new Date(Date.UTC(n.y,n.m-1,n.d)), dow=today.getUTCDay();
+  var away=(6-dow+7)%7;
+  if(dow===6 && n.min>=780) away=7;
+  var date=new Date(today.getTime()+away*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  var text,badge;
+  if(away===0 && n.min>=540){text="At the Mission Viejo Farmers Market right now · until 1 PM";badge="Today · open until 1 PM"}
+  else if(away===0){text="Today: Mission Viejo Farmers Market · 9 AM–1 PM";badge="Today · opens 9 AM"}
+  else{text="Next market: Saturday, "+date+" — Mission Viejo · 9 AM–1 PM";badge="Next: Saturday, "+date}
+  $("status").textContent=text;
+  $("badge").textContent=badge;
+}
+paint(); setInterval(paint,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)paint()});
+
+/* pre-order (front-end sample: nothing leaves the page) */
+var form=$("form"), inputs=[].slice.call(form.querySelectorAll("[data-price]"));
+function clamp(v){return Math.min(99,Math.max(0,Math.floor(Number(v)||0)))}
+function rows(list){
+  var total=0;
+  list.textContent="";
+  inputs.forEach(function(i){
+    var q=clamp(i.value);
+    if(!q)return;
+    var cost=q*i.dataset.price, li=document.createElement("li");
+    [q+" × "+i.dataset.name,"$"+cost].forEach(function(t){var s=document.createElement("span");s.textContent=t;li.appendChild(s)});
+    list.appendChild(li);
+    total+=cost;
+  });
+  return total;
+}
+function render(){
+  var total=rows($("sum"));
+  inputs.forEach(function(i){i.closest(".line").classList.toggle("on",clamp(i.value)>0)});
+  $("total").textContent="$"+total;
+  $("empty").hidden=total>0;
+  if(total)$("itemsErr").textContent="";
+}
+form.addEventListener("click",function(e){
+  var b=e.target.closest("[data-step]");
+  if(!b)return;
+  var i=b.parentNode.querySelector("input");
+  i.value=clamp(clamp(i.value)+Number(b.dataset.step));
+  render();
+});
+form.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.dataset.price){render();return}
+  if(t.id==="name"||t.id==="phone"){t.removeAttribute("aria-invalid");$(t.id+"Err").textContent=""}
+});
+form.addEventListener("change",function(e){
+  if(e.target.dataset.price){e.target.value=clamp(e.target.value);render()}
+});
+function check(id,ok,msg){
+  $(id).setAttribute("aria-invalid",String(!ok));
+  $(id+"Err").textContent=ok?"":msg;
+  return ok;
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  inputs.forEach(function(i){i.value=clamp(i.value)});
+  render();
+  var has=inputs.some(function(i){return +i.value>0});
+  var name=$("name").value.trim(), phone=$("phone").value.trim(), digits=phone.replace(/\D/g,"").length;
+  $("itemsErr").textContent=has?"":"Add at least one item to your order.";
+  var okName=check("name",name!=="","Enter your name.");
+  var okPhone=check("phone",digits>=10&&digits<=15,"Enter a phone number with area code.");
+  if(!has){inputs[0].focus();return}
+  if(!okName){$("name").focus();return}
+  if(!okPhone){$("phone").focus();return}
+  $("confirmTotal").textContent="$"+rows($("confirmSum"));
+  $("who").textContent=name+" · "+phone+" · "+form.querySelector('[name="pickup"]:checked').value;
+  form.hidden=true;
+  $("confirm").hidden=false;
+  $("confirmTitle").focus({preventScroll:true});
+  $("confirm").scrollIntoView({block:"center"});
+});
+$("again").addEventListener("click",function(){
+  form.reset();
+  [].forEach.call(form.querySelectorAll(".err"),function(n){n.textContent=""});
+  [].forEach.call(form.querySelectorAll("[aria-invalid]"),function(n){n.removeAttribute("aria-invalid")});
+  render();
+  form.hidden=false;
+  $("confirm").hidden=true;
+  form.scrollIntoView();
+});
+render();
+$("send").disabled=false;
+})();
+</script>
+<script>
+/* scroll reveal, kept separate so an error elsewhere cannot affect it */
+(function(){
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var nodes=[].slice.call(document.querySelectorAll(".reveal"));
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+  },{rootMargin:"0px 0px -6% 0px"});
+  /* fallback sweep: anything in view (or already passed) gets shown even if the observer never fires */
+  var timer=0;
+  function sweep(){
+    timer=0;
+    nodes.forEach(function(n){if(n.getBoundingClientRect().top<innerHeight)n.classList.add("in")});
+  }
+  function later(){if(!timer)timer=setTimeout(sweep,1200)}
+  document.documentElement.classList.add("js");
+  nodes.forEach(function(n){io.observe(n)});
+  addEventListener("scroll",later,{passive:true});
+  addEventListener("resize",later);
+  addEventListener("hashchange",later);
+  later();
+})();
+</script>
+</body>
+</html>
