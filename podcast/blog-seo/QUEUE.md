@@ -213,7 +213,8 @@ _Queue refresh 2026-12-22. Claude-directed ranking per PROGRAM.md's quarterly re
    (https://www.thejoydigi.com/blog/value-created/how-to-find-my-most-valuable-customers).
    Target query: how to identify your best customers small business. Not every customer is worth the same, to them or to you. Rank buyers by what they pay, how much they cost to serve, and what they bring with them, then build the next offer around the top few. Siblings: sell-to-a-different-market-to-charge-more, how-to-find-a-customer-pain-point.
 
-10. How Do I Stay Focused When Every Idea Looks Good? (Ch 30) — slug: how-to-stay-focused-as-a-founder
+10. How Do I Stay Focused When Every Idea Looks Good? (Ch 30) — slug: how-to-stay-focused-as-a-founder **Published 2026-12-31**
+    (https://www.thejoydigi.com/blog/value-created/how-to-stay-focused-as-a-founder).
     Target query: how to stay focused as a founder. Choosing a mountain means saying no to many good ones. One page, one problem, a 90-day commitment, and a parking lot for the rest, so ideas get tested instead of chased. Siblings: how-to-choose-what-to-build-next, when-to-stop-adding-features.
 
 11. How Do I Get Better at My Craft While Running the Business? (Ch 8) — slug: improve-my-skills-while-running-a-business
@@ -274,3 +275,4 @@ _Post URLs nest under the publication (`/blog/value-created/<slug>` since
 - 2026-12-28: https://www.thejoydigi.com/blog/value-created/package-what-i-know-into-a-paid-product (Ch 32) — Ring 5 #7 (The Compass).
 - 2026-12-29: https://www.thejoydigi.com/blog/value-created/teach-customers-before-they-buy (Ch 32) — Ring 5 #8 (The Compass).
 - 2026-12-30: https://www.thejoydigi.com/blog/value-created/how-to-find-my-most-valuable-customers (Ch 23) — Ring 5 #9 (The Compass).
+- 2026-12-31: https://www.thejoydigi.com/blog/value-created/how-to-stay-focused-as-a-founder (Ch 30) — Ring 5 #10 (The Compass).
