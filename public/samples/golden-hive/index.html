@@ -247,6 +247,26 @@ footer{background:var(--brown);color:#e5d3b8;padding:0 0 3rem}
 .bar{position:fixed;left:.8rem;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:40;display:none;justify-content:space-between;white-space:nowrap;box-shadow:0 16px 30px -10px rgba(44,24,8,.6);transition:opacity .3s,transform .4s var(--ease),visibility .3s}
 .bar.off{opacity:0;visibility:hidden;transform:translateY(20px)}
 
+/* paper grain: inline SVG noise, felt not seen */
+body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.06;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* full-bleed photo break; tucks under the rounded top of #products */
+.band{--tuck:clamp(28px,5vw,56px);position:relative;height:calc(46vh + var(--tuck));margin-bottom:calc(-1 * var(--tuck));overflow:hidden;overflow:clip;background:var(--butter)}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;max-width:none;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(44,24,8,.72))}
+.band p{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--tuck) + 1.4rem);font:italic 400 clamp(1.6rem,3.6vw,2.8rem)/1.15 var(--serif);color:var(--paper);text-shadow:0 2px 14px rgba(44,24,8,.6)}
+
+/* scroll depth: progressive enhancement, transform properties only */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .band img{animation:drift 1ms linear both;animation-timeline:view()}
+    .arch{overflow:clip}
+    .arch img{animation:settle 1.8s var(--ease) both,depth 1ms linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100vh}
+    @keyframes drift{from{translate:0 -8%}to{translate:0 8%}}
+    @keyframes depth{to{scale:1.08;translate:0 3%}}
+  }
+}
+
 /* reveal (only when JS is running) */
 .js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
@@ -271,6 +291,7 @@ footer{background:var(--brown);color:#e5d3b8;padding:0 0 3rem}
   .story-art{max-width:520px}
 }
 @media (max-width:560px){
+  .band{height:calc(34vh + var(--tuck))}
   .wrap{width:calc(100% - 2rem)}
   .call span{display:none}
   .call{width:44px;padding:0;justify-content:center}
@@ -404,6 +425,11 @@ footer{background:var(--brown);color:#e5d3b8;padding:0 0 3rem}
     </div>
   </div>
 </section>
+
+<div class="band">
+  <img src="/samples/golden-hive/images/raw-comb-honey.jpg" width="1600" height="1600" alt="">
+  <p><span class="wrap" style="display:block">Never heated or filtered</span></p>
+</div>
 
 <section class="block" id="products" aria-labelledby="productsTitle">
   <div class="wrap">
