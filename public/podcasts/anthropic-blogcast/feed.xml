@@ -649,5 +649,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:11:32</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 71: The Golden Library: Teaching Claude to Formalize All of Mathematics</title>
+<description>Alex and Jordan break down David Jordan&#x27;s guest post on building a 77-million-line Lean library of quantum topology with Claude, and why definitions, not proofs, are where AI mathematics can quietly go wrong</description>
+<pubDate>Thu, 31 Dec 2026 09:49:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep71-tools-for-a-golden-library.mp3" length="11589216" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep71-2026-12-31</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:12:04</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
