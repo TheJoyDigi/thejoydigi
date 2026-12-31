@@ -103,6 +103,25 @@ h2.disp{font-size:clamp(32px,4.8vw,60px);text-wrap:balance}
 .pic:hover img{transform:scale(1.05)}
 .pics .pic+.pic{margin-top:36px}
 
+/* full-bleed photo break */
+.break{position:relative;margin:0;width:100%;height:32vh;overflow:hidden;overflow:clip;background:#14100d}
+.break img{width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.break figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px var(--pad) 18px;background:linear-gradient(transparent,rgba(20,16,13,.78));color:var(--cream);font:italic 400 clamp(18px,2.4vw,30px)/1.35 var(--disp);text-wrap:balance}
+@media (min-width:760px){
+  .break{height:44vh}
+  .break figcaption{padding-bottom:28px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .break img{animation:drift linear both;animation-timeline:view();animation-range:cover}
+  }
+}
+@keyframes drift{from{transform:translateY(-4%) scale(1.1)}to{transform:translateY(4%) scale(1.1)}}
+
+/* paper grain: static, tiled, inline */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media print{body::after{display:none}}
+
 /* menu */
 .menu-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
 .group+.group{margin-top:52px}
@@ -350,6 +369,11 @@ footer :focus-visible{outline-color:var(--copper-lt)}
   </div>
 </section>
 
+<figure class="break">
+  <img src="/samples/musa-coffee/images/beans.jpg" width="1000" height="1000" loading="lazy" alt="">
+  <figcaption>May MUSA elevate your coffee movement.</figcaption>
+</figure>
+
 <section id="menu" aria-labelledby="menu-h">
   <div class="wrap sec">
     <div class="head rv"><p class="lab">The menu</p><h2 class="disp" id="menu-h">On the cart.</h2></div>
@@ -405,7 +429,7 @@ footer :focus-visible{outline-color:var(--copper-lt)}
       </article>
     </div>
     <div class="mk-foot rv">
-      <div class="pic"><img src="/samples/musa-coffee/images/beans.jpg" width="1000" height="1000" loading="lazy" alt="Copper scoop resting in roasted coffee beans"></div>
+      <div class="pic"><img src="/samples/musa-coffee/images/pour-over.jpg" width="1000" height="1000" loading="lazy" alt="Water pouring from a copper kettle into a pour-over dripper"></div>
       <p>Plus pop-ups and events across LA &amp; OC — follow <a href="https://www.instagram.com/musaspecialtycoffee/" target="_blank" rel="noopener">@musaspecialtycoffee</a> for drops.<small>Dates follow the regular weekly schedule, in Pacific time. Check Instagram for holiday or weather changes.</small></p>
     </div>
   </div>
