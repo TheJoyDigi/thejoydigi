@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Websites in 72 Hours for Small Businesses — Long La, Irvine CA | The Joy Digi</title>
+<meta name="description" content="Clean, fast, mobile-first websites for small businesses and farmers market vendors, built in 72 hours by Long La — a front-end developer with 10+ years of experience, based in Irvine, California. Fixed prices from $200. You own everything.">
+<link rel="canonical" href="https://thejoydigi.com/services/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Websites in 72 Hours — Long La | The Joy Digi">
+<meta property="og:description" content="Small business and farmers market vendor websites, built in 72 hours. Fixed prices from $200. You own everything.">
+<meta property="og:url" content="https://thejoydigi.com/services/">
+<meta property="og:image" content="https://thejoydigi.com/og-the-joy-digi.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,450;1,9..144,550&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fffaf0;
+  --paper-2:#fdf3df;
+  --card:#fffdf8;
+  --ink:#2b1c10;
+  --ink-2:#5d4a36;
+  --gold:#ffc94a;
+  --gold-deep:#8f6300;
+  --gold-soft:#ffe9b0;
+  --line:#ecd9b8;
+  --radius:22px;
+  --radius-s:14px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --shadow:0 18px 40px -22px rgba(80,52,10,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html:focus-within{scroll-behavior:smooth}
+body{
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* film grain — felt, not seen (playbook #5) */
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;font-weight:550;line-height:1.12;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:450;color:var(--gold-deep)}
+.eyebrow{display:flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:1rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+section{padding:92px 0}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin-bottom:.6rem}
+.sec-head p{color:var(--ink-2);font-size:1.05rem}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,250,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand .mark{width:36px;height:36px;flex:none;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:650;font-size:1.05rem;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(43,28,16,.12)}
+.brand b{font-family:"Fraunces",serif;font-size:1.18rem;font-weight:650;letter-spacing:-.01em}
+.brand small{display:block;font-family:"Inter",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+nav.main{display:flex;align-items:center;gap:26px}
+nav.main a.nl{text-decoration:none;font-size:.92rem;font-weight:550;color:var(--ink-2);position:relative;padding:.25rem 0}
+nav.main a.nl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav.main a.nl:hover{color:var(--ink)}
+nav.main a.nl:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:.75rem 1.5rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:.98rem;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(43,28,16,.55)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--gold-soft)}
+.btn.small{min-height:44px;padding:.55rem 1.15rem;font-size:.9rem}
+.btn .arrow{transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);margin-bottom:1.1rem}
+.hero .lede{font-size:1.16rem;color:var(--ink-2);max-width:34rem;margin-bottom:1.8rem}
+.hero .lede b{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:1.6rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:.84rem;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;color:var(--ink-2)}
+.chips li b{color:var(--ink)}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.6}
+.hero-photo .tag{position:absolute;left:-14px;bottom:26px;background:var(--ink);color:var(--paper);border-radius:14px;padding:.7rem 1rem;font-size:.84rem;line-height:1.45;box-shadow:var(--shadow);max-width:230px}
+.hero-photo .tag b{color:var(--gold)}
+
+/* ---------- marquee (the one signature gesture) ---------- */
+.marquee{background:var(--ink);color:var(--gold-soft);overflow:hidden;padding:.95rem 0;transform:rotate(-1.1deg) scale(1.02);position:relative;z-index:2}
+.marquee .track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-family:"Fraunces",serif;font-size:1.02rem;letter-spacing:.02em;padding:0 1.4rem;white-space:nowrap}
+.marquee span i{font-style:normal;color:var(--gold);padding-right:1.4rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- work ---------- */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.work-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.work-card .ph{overflow:hidden;aspect-ratio:16/10}
+.work-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.work-card:hover .ph img{transform:scale(1.045)}
+.work-card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.work-card .kind{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+.work-card h3{font-size:1.32rem}
+.work-card p{font-size:.95rem;color:var(--ink-2);flex:1}
+.work-card .go{font-weight:650;font-size:.92rem;margin-top:.4rem}
+.work-card .go span{color:var(--gold-deep)}
+
+/* ---------- full-bleed break ---------- */
+.bleed{position:relative;padding:0}
+.bleed img{width:100%;height:min(52vh,440px);object-fit:cover}
+.bleed figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 0 26px;background:linear-gradient(transparent,rgba(30,18,4,.72));color:#fff7e6}
+.bleed .cap-in{font-family:"Fraunces",serif;font-size:clamp(1.3rem,3vw,1.8rem);font-style:italic}
+.bleed .cap-small{display:block;font-family:"Inter",sans-serif;font-style:normal;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:.3rem}
+
+/* ---------- pricing ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px 26px;display:flex;flex-direction:column;position:relative}
+.tier.hot{border:2px solid var(--gold);box-shadow:var(--shadow)}
+.tier .flag{position:absolute;top:-13px;left:24px;background:var(--gold);color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.3rem .8rem}
+.tier .tname{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+.tier h3{font-size:1.45rem;margin:.35rem 0 .2rem}
+.tier .price{font-family:"Fraunces",serif;font-size:2.5rem;font-weight:650;line-height:1;margin:.55rem 0 .1rem}
+.tier .price small{font-size:.95rem;font-family:"Inter",sans-serif;font-weight:500;color:var(--ink-2)}
+.tier .meta{font-size:.88rem;color:var(--ink-2);margin-bottom:1rem}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;font-size:.94rem;margin-bottom:1.4rem;flex:1}
+.tier ul li{padding-left:1.45rem;position:relative}
+.tier ul li::before{content:"";position:absolute;left:0;top:.42em;width:.62rem;height:.62rem;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 2px rgba(43,28,16,.15)}
+.tier ul li.off{color:#a08b6d}
+.tier ul li.off::before{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.extras{margin-top:26px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius-s);padding:18px 22px;font-size:.94rem;color:var(--ink-2)}
+.extras b{color:var(--ink)}
+.note-line{margin-top:16px;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- vendor band ---------- */
+.vendor{background:var(--ink);color:var(--paper);border-radius:34px;padding:56px 0 60px;margin:0 12px}
+.vendor .eyebrow{color:var(--gold)}
+.vendor .sec-head p{color:#d8c6a8}
+.vendor .tiers .tier{background:#382818;border-color:#57432a;color:var(--paper)}
+.vendor .tier .meta,.vendor .tier ul{color:#e6d7ba}
+.vendor .tier ul li.off{color:#8d795c}
+.vendor .tier .price small{color:#cbb48c}
+.vendor .extras{background:#382818;border-color:#57432a;color:#d8c6a8}
+.vendor .extras b{color:var(--paper)}
+.vendor .note-line{color:#c9b48c}
+.vendor h2 em{color:var(--gold)}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step .num{font-family:"Fraunces",serif;font-size:.95rem;font-weight:650;color:var(--gold-deep);background:var(--gold-soft);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:.9rem}
+.step h3{font-size:1.18rem;margin-bottom:.35rem}
+.step p{font-size:.94rem;color:var(--ink-2)}
+
+/* ---------- faq ---------- */
+.faq-list{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-family:"Fraunces",serif;font-size:1.14rem;font-weight:550;padding:16px 34px 16px 2px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:1.5rem;color:var(--gold-deep);transition:transform .3s var(--ease)}
+details[open ] summary::after{transform:rotate(45deg)}
+details p{padding:0 34px 18px 2px;color:var(--ink-2);font-size:.98rem;max-width:44rem}
+
+/* ---------- contact ---------- */
+.contact{background:var(--paper-2);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin-bottom:.7rem}
+.contact .direct{font-size:1.02rem;color:var(--ink-2);margin-bottom:1.2rem}
+.contact .direct a{font-weight:650;color:var(--gold-deep)}
+form.inquiry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+form.inquiry label{display:block;font-size:.82rem;font-weight:650;letter-spacing:.04em;margin:0 0 .35rem}
+form.inquiry input,form.inquiry select,form.inquiry textarea{width:100%;font:inherit;font-size:.98rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:.68rem .85rem;margin-bottom:1rem;transition:border-color .25s,box-shadow .25s}
+form.inquiry input:focus,form.inquiry select:focus,form.inquiry textarea:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px var(--gold-soft)}
+form.inquiry textarea{min-height:110px;resize:vertical}
+form.inquiry .fineprint{font-size:.82rem;color:var(--ink-2);margin-top:.8rem}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--ink);color:#e9dcc2;padding:64px 0 34px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;margin-bottom:44px}
+footer.site .big{font-family:"Fraunces",serif;font-size:clamp(1.7rem,3.6vw,2.4rem);color:var(--paper);line-height:1.2;margin-bottom:.8rem}
+footer.site .big em{color:var(--gold);font-style:italic}
+footer.site p{font-size:.94rem;color:#c9b48c;max-width:26rem}
+footer.site h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;font-family:"Inter",sans-serif}
+footer.site ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.95rem}
+footer.site ul a{color:#e9dcc2;text-decoration:none}
+footer.site ul a:hover{color:var(--gold)}
+.foot-base{border-top:1px solid #4a3823;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.84rem;color:#a68f66}
+
+/* ---------- reveal (progressive enhancement, impossible to trap) ---------- */
+.rv{opacity:1}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee .track{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-photo{max-width:440px}
+  .hero-photo img{aspect-ratio:4/3}
+  .work-grid,.tiers,.steps{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding:52px 0 48px}
+  nav.main a.nl{display:none}
+  .work-grid,.tiers,.steps,.foot-grid{grid-template-columns:1fr}
+  .vendor{margin:0;border-radius:0}
+  .hero-photo .tag{left:8px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="The Joy Digi — home">
+      <span class="mark">J</span>
+      <span><b>The Joy Digi</b><small>Web design · Irvine, CA</small></span>
+    </a>
+    <nav class="main" aria-label="Services">
+      <a class="nl" href="#work">Work</a>
+      <a class="nl" href="#prices">Prices</a>
+      <a class="nl" href="#vendors">For market vendors</a>
+      <a class="nl" href="#process">Process</a>
+      <a class="nl" href="#faq">FAQ</a>
+      <a class="btn small gold" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Websites for small businesses</p>
+      <h1>Your business, online in <em>72 hours.</em></h1>
+      <p class="lede">I'm <b>Long La</b>, a front-end developer in Irvine, California, with <b>10+ years of experience</b>. I build clean, fast, mobile-first websites for small businesses — personally, not through an agency — and I deliver in 72 hours, not 72 days. Fixed prices, and you own everything.</p>
+      <div class="cta-row">
+        <a class="btn gold" href="#prices">See fixed prices <span class="arrow">→</span></a>
+        <a class="btn ghost" href="#work">Look at the work</a>
+      </div>
+      <ul class="chips">
+        <li><b>Real person</b>, real name</li>
+        <li><b>From $200</b>, priced in writing</li>
+        <li><b>You own</b> your site &amp; files</li>
+        <li><b>No</b> ranking or traffic promises — ever</li>
+      </ul>
+    </div>
+    <div class="hero-photo" aria-hidden="false">
+      <div class="frame">
+        <img src="/samples/musa-coffee/images/hero-cart.jpg" alt="A mobile coffee cart at an Orange County farmers market — concept website built by Long La" width="880" height="1012" fetchpriority="high">
+      </div>
+      <p class="tag">Built for a real OC coffee cart — <b>see the concept site below.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Websites in 72 hours <i>·</i> Fixed prices <i>·</i> You own everything <i>·</i> Mobile-first <i>·</i> Irvine, California <i>·</i> Farmers market vendors welcome <i>·</i></span>
+    <span>Websites in 72 hours <i>·</i> Fixed prices <i>·</i> You own everything <i>·</i> Mobile-first <i>·</i> Irvine, California <i>·</i> Farmers market vendors welcome <i>·</i></span>
+  </div>
+</div>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The work</p>
+      <h2>Real sites, <em>real businesses.</em></h2>
+      <p>One live platform I co-founded and built, plus sample sites built to show exactly what a vendor website includes. Samples are labeled samples — no fake clients, no borrowed screenshots.</p>
+    </div>
+    <div class="work-grid">
+      <a class="work-card rv" href="/case-studies/the-blue-sock">
+        <span class="ph"><img src="/case-studies/bluesock-hero.webp" alt="The Blue Sock homepage — boutique dog sitting marketplace" width="880" height="550"></span>
+        <span class="body">
+          <span class="kind">Live client platform</span>
+          <h3>The Blue Sock</h3>
+          <p>A boutique dog-boarding marketplace for Orange County: sitter profiles, booking requests, payments, and portals for pet parents and sitters. I co-founded it and built the platform.</p>
+          <span class="go">Read the case study <span>→</span></span>
+        </span>
+      </a>
+      <a class="work-card rv" href="/samples/golden-hive/">
+        <span class="ph"><img src="/samples/golden-hive/images/raw-comb-honey.jpg" alt="Raw honeycomb — Golden Hive sample vendor store" width="880" height="550"></span>
+        <span class="body">
+          <span class="kind">Sample · Honey &amp; preserves vendor</span>
+          <h3>Golden Hive</h3>
+          <p>A sample vendor site in the Market Store format: products with prices, a weekly market schedule with live today/next status, and a working pre-order flow. Demo products, honestly labeled.</p>
+          <span class="go">Open the sample <span>→</span></span>
+        </span>
+      </a>
+      <a class="work-card rv" href="/samples/musa-coffee/">
+        <span class="ph"><img src="/samples/musa-coffee/images/hero-cart.jpg" alt="Musa Specialty Coffee cart — concept website" width="880" height="550"></span>
+        <span class="body">
+          <span class="kind">Concept · Mobile coffee cart</span>
+          <h3>Musa Specialty Coffee</h3>
+          <p>A concept homepage built for a real OC mobile coffee cart whose bookings ran on Instagram DMs alone: story, menu, market days, and an event-booking path.</p>
+          <span class="go">Open the concept <span>→</span></span>
+        </span>
+      </a>
+      <!-- LUCY CARD SLOT: when the Lucy sourdough concept is live at /samples/lucy-sourdough/, add her card here as the fourth work card (bakery category, concept label). -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= FULL-BLEED BREAK ================= -->
+<figure class="bleed">
+  <img src="/samples/golden-hive/images/orange-blossom-honey.jpg" alt="A jar of orange blossom honey in warm light" width="1600" height="700">
+  <figcaption>
+    <div class="wrap">
+      <span class="cap-in">Your products, photographed like they matter — because at the market, they do.</span>
+      <span class="cap-small">Photo polish is included in every vendor package</span>
+    </div>
+  </figcaption>
+</figure>
+
+<!-- ================= GENERAL PRICING ================= -->
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Fixed prices</p>
+      <h2>Three packages. <em>No hourly billing, no surprises.</em></h2>
+      <p>Every package: mobile-first design, your real business info, fast loading with no bloated page builders, and the full site files handed over — you own your website, no lock-in.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier rv">
+        <p class="tname">Basic</p>
+        <h3>One-Pager</h3>
+        <p class="price">$200 <small>one-time</small></p>
+        <p class="meta">Delivered in 3 days · 1 page · 1 revision round</p>
+        <ul>
+          <li>One-page website: hero, about, services, hours, contact</li>
+          <li>Tap-to-call button, your email, social links</li>
+          <li>Looks great on phones first</li>
+          <li>Full site files delivered — yours</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Start with Basic</a>
+      </article>
+      <article class="tier hot rv">
+        <span class="flag">Most popular</span>
+        <p class="tname">Standard</p>
+        <h3>Business Site</h3>
+        <p class="price">$350 <small>one-time</small></p>
+        <p class="meta">Delivered in 3 days · Up to 3 pages · 2 revision rounds</p>
+        <ul>
+          <li>Everything in Basic, up to 3 pages</li>
+          <li>Working contact / quote-request form</li>
+          <li>Google Maps embed for your location</li>
+          <li>Basic SEO setup — titles, descriptions, structure Google can read</li>
+          <li>Ready to link from your Google Business Profile</li>
+        </ul>
+        <a class="btn gold" href="#contact">Start with Standard</a>
+      </article>
+      <article class="tier rv">
+        <p class="tname">Premium</p>
+        <h3>Site + Booking</h3>
+        <p class="price">$500 <small>one-time</small></p>
+        <p class="meta">Delivered in 4 days · Up to 5 pages · 2 revision rounds</p>
+        <ul>
+          <li>Everything in Standard, up to 5 pages</li>
+          <li>Booking or online-ordering integration on your existing platform (Square, Toast, Shopify…)</li>
+          <li>Copy polish of your supplied text</li>
+          <li>Domain-to-site connection configured for you</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Start with Premium</a>
+      </article>
+    </div>
+    <div class="extras rv">
+      <b>Useful extras:</b> Blog Starter Pack — 4 publish-ready posts written for your business, <b>$100</b> · FAQ chat assistant trained on your business's answers, added to your site from <b>$95</b> · Extra page <b>$49</b> · <b>Care plan $49/mo</b> (optional, offered after launch — small updates handled for you; never required).
+    </div>
+    <p class="note-line">Payment is simple: 50% to start, 50% when your site goes live, by invoice. No marketplace fees, no commissions — you deal with me directly.</p>
+  </div>
+</section>
+
+<!-- ================= VENDOR BAND ================= -->
+<div class="vendor" id="vendors">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Farmers market vendors</p>
+      <h2>Sell all week, <em>not just on market day.</em></h2>
+      <p>Built for growers, bakers, and makers whose selling runs on market day alone: your products with prices, your weekly market schedule, and pre-orders customers can place between markets. Product photo polish is included in every tier — send your original phone photos; I clean them up for the web without ever changing the product itself.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier rv">
+        <p class="tname">Basic</p>
+        <h3>Market Page</h3>
+        <p class="price">$200 <small>one-time</small></p>
+        <p class="meta">Delivered in 3 days · 1 page · 1 revision round</p>
+        <ul>
+          <li>Your story, in a short section</li>
+          <li>Product list with prices</li>
+          <li>Weekly market schedule with map links</li>
+          <li>Pre-order request form, straight to your email</li>
+          <li>Photo polish included — up to 10 photos</li>
+        </ul>
+        <a class="btn gold" href="#contact">Start with Market Page</a>
+      </article>
+      <article class="tier hot rv">
+        <span class="flag">Most popular</span>
+        <p class="tname">Standard</p>
+        <h3>Market Site + Pre-Orders</h3>
+        <p class="price">$350 <small>one-time</small></p>
+        <p class="meta">Delivered in 3 days · Up to 3 pages · 2 revision rounds</p>
+        <ul>
+          <li>Everything in Market Page</li>
+          <li>Pre-order form with pickup-market choice</li>
+          <li>CSA / subscription signup form</li>
+          <li>Seasonal structure: in season now / coming soon / sold out</li>
+          <li>Photo polish included — up to 25 photos</li>
+          <li>Basic SEO setup, Google Business Profile link-ready</li>
+        </ul>
+        <a class="btn gold" href="#contact">Start with Standard</a>
+      </article>
+      <article class="tier rv">
+        <p class="tname">Premium</p>
+        <h3>Market Store</h3>
+        <p class="price">$500 <small>one-time</small></p>
+        <p class="meta">Delivered in 4 days · Up to 5 pages · 2 revision rounds</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Online store setup on your own platform (Square Online, Shopify…) — your account, your money</li>
+          <li>Email list signup + your first welcome email</li>
+          <li>Google Business Profile created or cleaned up</li>
+          <li>Photo polish included — up to 50 photos</li>
+          <li>Copy polish of your product descriptions and story</li>
+        </ul>
+        <a class="btn gold" href="#contact">Start with Market Store</a>
+      </article>
+    </div>
+    <p class="note-line">See the format live: the <a href="/samples/golden-hive/" style="color:var(--gold)">Golden Hive sample store</a> and the <a href="/samples/musa-coffee/" style="color:var(--gold)">Musa coffee cart concept</a>. Vendor care plan: <b>$49/mo</b> for seasonal product swaps and schedule changes — offered after you're happy with your site, never required.</p>
+  </div>
+</div>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How it works</p>
+      <h2>Six steps, <em>all in the open.</em></h2>
+      <p>The whole deal is in writing before any money moves. The clock starts when your materials land — that's how the 72-hour promise stays honest.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Say hello</h3><p>Email or use the form below. Tell me about your business and what you need. I reply personally — usually the same day.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Scope in writing</h3><p>After a short call, you get the exact plan and fixed price in an email, with a one-page plain-language agreement. No surprises later.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Deposit to start</h3><p>50% by invoice starts the build. The balance is due only when your site goes live.</p></div>
+      <div class="step rv"><div class="num">4</div><h3>Draft preview</h3><p>Within the delivery window you get a private preview link. Review it on your phone — that's how your customers will see it.</p></div>
+      <div class="step rv"><div class="num">5</div><h3>Your revisions</h3><p>Send one list with everything in it; I turn your included revision rounds around within 24 hours. Nothing launches until you approve the draft.</p></div>
+      <div class="step rv"><div class="num">6</div><h3>Launch — you own it</h3><p>Your site goes live on your domain, in your accounts, with the full files handed over and a short guide to what's where.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Honest answers</p>
+      <h2>Questions, <em>answered straight.</em></h2>
+    </div>
+    <div class="faq-list rv">
+      <details>
+        <summary>Do you provide hosting and a domain?</summary>
+        <p>Hosting and domain stay in your name, so you fully own your site — I never hold a client's website hostage. If you already have them, great. If not, I'll recommend affordable options (typically $5–15/month hosting, ~$15/year domain, paid by you directly to the provider) and walk you through setup. With Premium, I configure the domain connection as part of delivery.</p>
+      </details>
+      <details>
+        <summary>What do you need from me to start?</summary>
+        <p>About 10 minutes: your business name, what you offer, prices if you want them listed, hours, markets or location, phone/email, any photos and logo you have, and one or two sites you like the look of. The 72-hour clock starts when I have everything I need.</p>
+      </details>
+      <details>
+        <summary>What if I don't have a logo or photos?</summary>
+        <p>No problem. I build with clean typography and tasteful styling so the site looks complete, and show you exactly where real photos drop in later. Phone photos of your business usually work great — and for vendors, photo polish of your originals is already included. Real photos beat stock photos for local businesses.</p>
+      </details>
+      <details>
+        <summary>How do revisions work?</summary>
+        <p>Each package includes revision rounds (Basic 1, Standard and Premium 2). A round is one list of changes sent at once — text edits, photo swaps, color tweaks, section adjustments — turned around within 24 hours. A new page or a completely different design direction is new scope; we'd price it as an extra first. No surprises, ever.</p>
+      </details>
+      <details>
+        <summary>Will my site show up on Google?</summary>
+        <p>Standard and Premium include basic SEO setup: proper page titles, meta descriptions, and clean structure Google can read — the honest foundation, and your site will be ready to connect to your Google Business Profile, which matters most for local search. Rankings depend on your market, your reviews, and time. Nobody can guarantee them, and I won't pretend to.</p>
+      </details>
+      <details>
+        <summary>How does payment work?</summary>
+        <p>Directly with me — no marketplace in the middle. 50% by invoice to start, 50% when the site goes live. The price in your scope email is the price; the only other costs are your own hosting and domain, paid by you to your provider.</p>
+      </details>
+      <details>
+        <summary>Can you rebuild my existing website instead?</summary>
+        <p>Yes — a redesign of a simple existing site fits the same packages. Send me your current site first so I can confirm which package fits before anything is agreed.</p>
+      </details>
+      <details>
+        <summary>What happens after delivery?</summary>
+        <p>You get the complete site files and a short care guide. Many clients handle small updates themselves or come back for an extra when they need changes. If you'd rather I handle updates, the optional care plan is $49/mo — offered after your site is live, never required.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <p class="eyebrow">Start a project</p>
+      <h2>Tell me about <em>your business.</em></h2>
+      <p class="direct">Use the form — it opens a ready-to-send email in your mail app — or write to me directly at <a href="mailto:hello@thejoydigi.com">hello@thejoydigi.com</a>.</p>
+      <p class="direct">I'm in Irvine and build in the evenings and on weekends, which is how a 72-hour delivery stays a promise I can keep. I reply personally.</p>
+      <ul class="chips">
+        <li><b>Irvine</b>, Orange County, CA</li>
+        <li><b>10+ years</b> front-end development</li>
+        <li><b>Fixed prices</b> from $200</li>
+      </ul>
+    </div>
+    <form class="inquiry rv" id="inquiryForm" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+      <label for="f-biz">Business name</label>
+      <input id="f-biz" name="business" type="text" autocomplete="organization" required>
+      <label for="f-email">Your email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-type">What do you need?</label>
+      <select id="f-type" name="type">
+        <option>One-page website — $200</option>
+        <option>Business site (up to 3 pages) — $350</option>
+        <option>Site + booking / online ordering — $500</option>
+        <option>Farmers market vendor site</option>
+        <option>Rebuild of my existing site</option>
+        <option>Not sure yet — advise me</option>
+      </select>
+      <label for="f-msg">Anything I should know?</label>
+      <textarea id="f-msg" name="message" placeholder="Your markets or location, what you sell, links to your Instagram or current site…"></textarea>
+      <button class="btn gold" type="submit" style="width:100%">Send my inquiry <span class="arrow">→</span></button>
+      <p class="fineprint">This opens your email app with the message addressed to hello@thejoydigi.com — nothing is sent until you press send there. No spam, no list, no pressure.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="big">Let's build something <em>joyful</em> — and get it live this week.</p>
+        <p>The Joy Digi is Long La's studio in Irvine, California: podcasts, books, and now websites for the small businesses that make Orange County worth living in.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#prices">Small business websites</a></li>
+          <li><a href="#vendors">Farmers market vendor sites</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>See the work</h4>
+        <ul>
+          <li><a href="/case-studies/the-blue-sock">The Blue Sock — case study</a></li>
+          <li><a href="/samples/golden-hive/">Golden Hive — sample store</a></li>
+          <li><a href="/samples/musa-coffee/">Musa Coffee — concept site</a></li>
+          <li><a href="mailto:hello@thejoydigi.com">hello@thejoydigi.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 The Joy Digi · Long La, Irvine, California</span>
+      <span>Websites in 72 hours · You own everything</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Inquiry form → composes an email to hello@thejoydigi.com (the samples' mailto pattern). */
+document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = document.getElementById('f-name').value.trim();
+  var biz = document.getElementById('f-biz').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var type = document.getElementById('f-type').value;
+  var msg = document.getElementById('f-msg').value.trim();
+  if (!name || !biz || !email) {
+    alert('Please add your name, business name, and email so I can reply.');
+    return;
+  }
+  var subject = 'Website inquiry — ' + biz;
+  var body = 'Hi Long,\n\n' +
+    'Name: ' + name + '\n' +
+    'Business: ' + biz + '\n' +
+    'Email: ' + email + '\n' +
+    'Interested in: ' + type + '\n\n' +
+    (msg ? msg + '\n\n' : '') +
+    '— sent from thejoydigi.com/services';
+  window.location.href = 'mailto:hello@thejoydigi.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+
+/* Reveal safety net: reveals are CSS-only progressive enhancement and content is
+   visible by default. This net only rescues an element that is IN the viewport
+   yet still stuck transparent after its entry animation should have finished —
+   it never touches below-fold elements, so their reveals and hover states stay
+   intact for visitors who linger at the top. */
+setTimeout(function () {
+  document.querySelectorAll('.rv').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    var inView = r.top < window.innerHeight && r.bottom > 0;
+    if (inView && parseFloat(getComputedStyle(el).opacity) < 0.99) {
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }
+  });
+}, 3500);
+</script>
+</body>
+</html>
