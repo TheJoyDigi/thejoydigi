@@ -658,5 +658,14 @@
 <itunes:author>TheJoyDigi</itunes:author>
 <itunes:duration>0:12:04</itunes:duration>
 <itunes:episodeType>full</itunes:episodeType>
+</item><item>
+<title>Episode 72: Will Claude Discover Dark Matter? Designing the Experiment That Might</title>
+<description>Alex and Jordan unpack Ben Safdi&#x27;s guest post on using Claude to design a cheaper axion detector and hunt for dark matter</description>
+<pubDate>Fri, 01 Jan 2027 09:57:00 -0800</pubDate>
+<enclosure url="https://www.thejoydigi.com/podcasts/anthropic-blogcast/ab-ep72-will-claude-discover-dark-matter.mp3" length="13186656" type="audio/mpeg"/>
+<guid isPermaLink="false">ab-ep72-2027-01-01</guid>
+<itunes:author>TheJoyDigi</itunes:author>
+<itunes:duration>0:13:44</itunes:duration>
+<itunes:episodeType>full</itunes:episodeType>
 </item></channel>
 </rss>
